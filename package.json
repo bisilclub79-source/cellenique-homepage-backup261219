@@ -1,0 +1,15 @@
+{
+  "name": "cellenique-sanbon",
+  "version": "1.0.0",
+  "private": true,
+  "description": "산본 에스테틱 세레니끄 산본점 공식 홈페이지",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js",
+    "lint": "node --check server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
