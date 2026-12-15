@@ -562,18 +562,31 @@ def page_hero(cur, title=None):
 def subnav(cur):
     info = PAGE_INFO[cur]
     cat = CAT[info['cat']]
-    if info['is_hub']:
-        back = '<a class="subnav__back" href="index.html">%s 홈으로</a>' % icon('left')
-        links = ''.join('<a href="%s"%s>%s</a>' % (
-            c[1], ' class="is-current" aria-current="page"' if c[1] == cur else '', E(c[2])) for c in CATEGORIES)
+    subs = subs_in(info['cat'])
+    if subs:
+        links = '<a href="%s"%s>전체</a>' % (
+            cat[1], ' class="is-current" aria-current="page"' if cur == cat[1] else '')
+        links += ''.join('<a href="%s"%s>%s</a>' % (
+            s[0], ' class="is-current" aria-current="page"' if s[0] == cur else '', E(s[2])) for s in subs)
+    elif info['cat'] == 'event':
+        links = ('<a href="#monthly-event" class="is-current">이달의 이벤트</a>'
+                 '<a href="#membership-benefit">멤버십 상시 혜택</a>')
+    elif info['cat'] == 'inquiry':
+        links = ('<a href="#contact" class="is-current">1:1 상담 · 예약</a>'
+                 '<a href="#faq-list">자주 묻는 질문</a>')
+    elif info['cat'] == 'sns':
+        links = (
+            '<a href="%s" target="_blank" rel="noopener">블로그 채널</a>'
+            '<a href="%s" target="_blank" rel="noopener">유튜브 채널</a>'
+            '<a href="%s" target="_blank" rel="noopener">인스타그램</a>'
+            '<a href="%s" target="_blank" rel="noopener">카카오톡 채널</a>'
+        ) % (SITE['blog'], SITE['youtube'], SITE['insta'], SITE['kakao'])
     else:
-        back = '<a class="subnav__back" href="%s">%s %s</a>' % (cat[1], icon('left'), E(cat[2]))
-        links = ''.join('<a href="%s"%s>%s</a>' % (
-            s[0], ' class="is-current" aria-current="page"' if s[0] == cur else '', E(s[2])) for s in subs_in(info['cat']))
+        return ''
     return '''
-<nav class="subnav" aria-label="단계별 이동"><div class="container subnav__inner">
-  %s%s
-</div></nav>''' % (back, links)
+<nav class="subnav" aria-label="하위 카테고리"><div class="container subnav__inner">
+  %s
+</div></nav>''' % links
 
 
 def back_strip(cur):
@@ -799,8 +812,11 @@ def build_program(f):
     <article class="course%s">
       <div>
         <span class="course__label">COURSE 0%d · %s</span>
-        <h3>%s</h3>
-        <div class="course__keywords"><span>%s 소요시간 %s</span>%s</div>
+        <div class="course__head">
+          <h3>%s</h3>
+          <span class="course__time">%s 소요시간 %s</span>
+        </div>
+        <div class="course__keywords">%s</div>
         <dl class="course__prices" style="--cols:%d">%s</dl>
         <div class="course__rec"><b>추천 대상</b><span>%s</span></div>
         <p class="course__desc">%s</p>
@@ -811,18 +827,11 @@ def build_program(f):
           <a class="btn btn--line" href="%s" target="_blank" rel="noopener">카카오톡 문의</a>
         </div>
       </div>
-      <div class="course__sheet">
-        <a class="sheet-thumb" href="assets/img/%s" data-lightbox="assets/img/%s">
-          <img src="assets/img/%s" alt="%s 상세 안내" loading="lazy">
-          <span class="sheet-thumb__cap">%s 상세 안내 크게 보기</span>
-        </a>
-      </div>
     </article>''' % (' is-on' if i == 0 else '', i + 1, c['en'].upper(), E(c['name']),
                      icon('clock'), E(c['time']), ''.join('<span>#%s</span>' % E(k) for k in c['kw']),
                      len(c['price']), prices, E(c['rec']), E(c['desc']), steps,
                      ''.join('<span>%s%s</span>' % (icon('check'), E(x)) for x in c['icons']),
-                     SITE['booking'], icon('arrow'), SITE['kakao'],
-                     c['sheet'], c['sheet'], c['sheet'], E(c['name']), icon('zoom'))
+                     SITE['booking'], icon('arrow'), SITE['kakao'])
 
     inner = '''
 <section class="section--tight">
@@ -991,7 +1000,7 @@ def build_faq():
       </div>''' % (topic, i + 1, E(q), E(a), ex)
 
     inner = '''
-<section class="section--tight">
+<section class="section--tight" id="contact">
   <div class="container">
     <div class="sec-head sec-head--center reveal" style="margin-bottom:44px">
       <span class="eyebrow eyebrow--center">Contact & Reservation</span>
@@ -1018,7 +1027,7 @@ def build_faq():
     </div>
   </div>
 </section>
-<section class="section bg-cream">
+<section class="section bg-cream" id="faq-list">
   <div class="container">
     <div class="sec-head sec-head--split reveal" style="margin-bottom:36px">
       <div>
@@ -1067,7 +1076,7 @@ def build_sns():
 
 def build_event():
     inner = '''
-<section class="section">
+<section class="section" id="monthly-event">
   <div class="container">
     <div class="event-hero reveal">
       <img src="assets/img/event-bg.webp" alt="이달의 이벤트">
@@ -1083,7 +1092,7 @@ def build_event():
     </div>
   </div>
 </section>
-<section class="section bg-cream">
+<section class="section bg-cream" id="membership-benefit">
   <div class="container">
     <div class="sec-head sec-head--center reveal"><span class="eyebrow eyebrow--center">Membership Benefit</span><h2 class="title">멤버십 회원 <em>상시 혜택</em></h2></div>
     <div class="features">
