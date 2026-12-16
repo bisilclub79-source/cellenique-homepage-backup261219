@@ -3,6 +3,77 @@
   var body = document.body;
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+  // Retain Korean originals so language changes keep the active tab and scroll position.
+  var language = document.getElementById('language');
+  var originals = new WeakMap();
+  var messages = {};
+  var locale = 'ko';
+  var titles = { title: document.title, description: document.querySelector('meta[name="description"]').content };
+
+  function translate(value) {
+    return value.replace(/^(\s*)([\s\S]*?)(\s*)$/, function (_, before, key, after) {
+      return before + (Object.hasOwn(messages, key) ? messages[key] : key) + after;
+    });
+  }
+
+  function localize(root) {
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    var node;
+    while ((node = walker.nextNode())) {
+      if (node.parentElement.closest('script, style, select, .dock__language')) continue;
+      if (!originals.has(node) && /[가-힣]/.test(node.data)) originals.set(node, node.data);
+      if (originals.has(node)) node.data = translate(originals.get(node));
+    }
+    root.querySelectorAll('[alt], [title], [aria-label], [data-tip], [data-pmodal-name]').forEach(function (el) {
+      if (el === language || el.hasAttribute('data-play')) return;
+      Array.from(el.attributes).forEach(function (attr) {
+        if (!/^(alt|title|aria-label|data-tip|data-pmodal-.+)$/.test(attr.name)) return;
+        if (!originals.has(attr) && /[가-힣]/.test(attr.value)) originals.set(attr, attr.value);
+        if (originals.has(attr)) attr.value = translate(originals.get(attr));
+      });
+    });
+    document.title = translate(titles.title);
+    document.querySelector('meta[name="description"]').content = translate(titles.description);
+  }
+
+  async function changeLanguage(code) {
+    if (!['ko','en','ja','zh','es'].includes(code)) return;
+    language.value = code;
+    var next = {};
+    try {
+      if (code !== 'ko') {
+        var response = await fetch('assets/i18n/' + code + '.json');
+        if (!response.ok) throw new Error('Missing translation');
+        next = await response.json();
+      }
+    } catch (error) {
+      if (language.value !== code) return;
+      language.value = locale;
+      window.alert('언어를 불러오지 못했습니다. Please try again.');
+      return;
+    }
+    if (language.value !== code) return;
+    messages = next;
+    locale = code;
+    document.documentElement.lang = code === 'zh' ? 'zh-Hans' : code;
+    language.previousElementSibling.textContent = code.toUpperCase();
+    localize(body);
+    var play = document.querySelector('[data-play]');
+    if (play) play.setAttribute('aria-label', translate(play.closest('.is-paused') ? '슬라이드 재생' : '슬라이드 일시정지'));
+    centerCurrentSubTab(null, false);
+    try { localStorage.setItem('cellenique-language', code); } catch (_) {}
+  }
+
+  language.addEventListener('change', function () { changeLanguage(language.value); });
+  function restoreLanguage() {
+    var code = 'ko';
+    try { code = localStorage.getItem('cellenique-language') || 'ko'; } catch (_) {}
+    if (code !== locale) changeLanguage(code);
+    else language.value = locale;
+  }
+  restoreLanguage();
+  window.addEventListener('pageshow', function (e) { if (e.persisted) restoreLanguage(); });
+
   /* header solid on scroll */
   var header = document.querySelector('.header');
   var topBtn = document.querySelector('.dock__top');
@@ -87,7 +158,7 @@
     function schedule() {
       clearTimeout(timer);
       hero.classList.toggle('is-paused', paused);
-      play.setAttribute('aria-label', paused ? '슬라이드 재생' : '슬라이드 일시정지');
+      play.setAttribute('aria-label', translate(paused ? '슬라이드 재생' : '슬라이드 일시정지'));
       bar.classList.remove('run');
       if (paused || document.hidden) return;
       void bar.offsetWidth;
@@ -263,10 +334,9 @@
           history.replaceState({ subnavSwap: true, scrollY: window.scrollY }, '', window.location.href);
         }
 
-        document.title = doc.title || document.title;
-        var newDesc = doc.querySelector('meta[name="description"]');
-        var curDesc = document.querySelector('meta[name="description"]');
-        if (newDesc && curDesc) curDesc.setAttribute('content', newDesc.getAttribute('content') || '');
+        titles.title = doc.title;
+        titles.description = doc.querySelector('meta[name="description"]').content;
+        localize(newMain);
         body.className = doc.body.className;
 
         /* sync top GNB active highlight */
@@ -338,7 +408,7 @@
       pm.querySelector('.pmodal__vol').textContent = pCard.getAttribute('data-pmodal-vol');
       pm.querySelector('.pmodal__name').textContent = pCard.getAttribute('data-pmodal-name');
       pm.querySelector('.pmodal__desc').textContent = pCard.getAttribute('data-pmodal-desc');
-      pm.querySelector('.pmodal__price .m').textContent = '회원가 ' + pCard.getAttribute('data-pmodal-m');
+      pm.querySelector('.pmodal__price .m').textContent = translate('회원가') + ' ' + pCard.getAttribute('data-pmodal-m');
       pm.querySelector('.pmodal__price .n').textContent = pCard.getAttribute('data-pmodal-n');
       openPanel(pm, pCard);
       return;

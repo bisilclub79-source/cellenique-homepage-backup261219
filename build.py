@@ -473,30 +473,39 @@ def footer():
           <span><b>HOURS</b>평일 11:00–21:00 · 토/공휴일 10:00–19:00</span>
         </p>
       </div>
-      <div class="footer__sns">
-        <a href="%s" target="_blank" rel="noopener" aria-label="네이버 블로그">%s</a>
-        <a href="%s" target="_blank" rel="noopener" aria-label="인스타그램">%s</a>
-        <a href="%s" target="_blank" rel="noopener" aria-label="유튜브">%s</a>
-        <a href="%s" target="_blank" rel="noopener" aria-label="카카오톡 채널">%s</a>
-      </div>
     </div>
     <div class="footer__bottom">
       <p>© CELLENIQUE SANBON. All rights reserved.</p>
     </div>
   </div>
-</footer>''' % (logo(), icon('location'), E(SITE['addr']), SITE['tel'], SITE['tel'], SITE['email'], SITE['email'],
-                SITE['blog'], icon('blog'), SITE['insta'], icon('insta'), SITE['youtube'], icon('youtube'), SITE['kakao'], icon('chat'))
+</footer>''' % (logo(), icon('location'), E(SITE['addr']), SITE['tel'], SITE['tel'], SITE['email'], SITE['email'])
 
 
 def dock():
     return '''
 <nav class="dock" aria-label="빠른 문의 및 예약">
   <button class="dock__btn dock__btn--quick" type="button" data-open-overlay data-tip="바로가기" aria-label="전체 메뉴 바로가기">%s</button>
+  <label class="dock__btn dock__language" lang="en">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></svg>
+    <span aria-hidden="true">KO</span>
+    <select id="language" aria-label="언어 선택 / Language">
+      <option lang="ko" value="ko">한국어</option>
+      <option lang="en" value="en">English</option>
+      <option lang="ja" value="ja">日本語</option>
+      <option lang="zh-Hans" value="zh">简体中文</option>
+      <option lang="es" value="es">Español</option>
+    </select>
+  </label>
   <a class="dock__btn dock__btn--tel" href="tel:%s" data-tip="전화 문의" aria-label="전화 문의">%s<span>전화 문의</span></a>
   <a class="dock__btn dock__btn--kakao" href="%s" target="_blank" rel="noopener" data-tip="카카오톡 상담" aria-label="카카오톡 상담"><img src="assets/img/btn-kakao.png" alt=""><span>카톡 상담</span></a>
-  <a class="dock__btn dock__btn--naver" href="%s" target="_blank" rel="noopener" data-tip="네이버 예약" aria-label="네이버 예약">%s<span>네이버 예약</span></a>
+  <a class="dock__btn dock__btn--naver" href="%s" target="_blank" rel="noopener" data-tip="네이버 예약" aria-label="네이버 예약">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path fill-rule="evenodd" d="M5 3V1h2v2h10V1h2v2h3v19H2V3zM4.5 8v11.5h15V8z"/>
+      <path d="M8.5 10H11l2 3.5V10h2.5v7.5H13l-2-3.6v3.6H8.5z"/>
+    </svg>
+    <span>네이버 예약</span></a>
   <button class="dock__top" type="button" aria-label="맨 위로">%s TOP</button>
-</nav>''' % (icon('grid'), SITE['tel'], icon('phone'), SITE['kakao'], SITE['booking'], icon('calendar'), icon('up'))
+</nav>''' % (icon('grid'), SITE['tel'], icon('phone'), SITE['kakao'], SITE['booking'], icon('up'))
 
 
 def layout(cur, title, desc, content, is_home=False):

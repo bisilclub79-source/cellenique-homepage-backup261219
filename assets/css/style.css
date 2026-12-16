@@ -509,10 +509,6 @@ body.is-home .header:not(.is-solid) { background: var(--white); }
 .footer__info { display: grid; gap: 4px; line-height: 1.7; }
 .footer__info b { color: #fff; font-weight: 500; margin-right: 6px; }
 .footer__bottom { padding-top: 22px; font-size: 12.5px; color: rgba(251,248,243,.42); }
-.footer__sns { display: flex; gap: 10px; }
-.footer__sns a { width: 38px; height: 38px; border: 1px solid rgba(255,255,255,.18); border-radius: 50%; display: grid; place-items: center; transition: .3s; }
-.footer__sns a:hover { background: var(--gold); border-color: var(--gold); color: #fff; }
-.footer__sns svg { width: 16px; height: 16px; }
 
 /* ---------- Floating dock ---------- */
 .dock { position: fixed; right: 22px; bottom: 24px; z-index: 90; display: flex; flex-direction: column; gap: 10px; align-items: center; }
@@ -557,11 +553,11 @@ body.is-home .header:not(.is-solid) { background: var(--white); }
 @keyframes heroZoom { from { transform: scale(1.1); } to { transform: scale(1); } }
 .phero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255,255,255,.92) 0%, rgba(255,255,255,.6) 45%, rgba(255,255,255,.05) 80%); }
 .phero__content { position: relative; z-index: 2; padding-bottom: 70px; }
-.crumb { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--ink-soft); letter-spacing: .04em; }
-.crumb svg { width: 14px; height: 14px; }
-.crumb a { display: inline-flex; align-items: center; gap: 5px; }
+.crumb { display: flex; align-items: center; gap: 15px; font-size: 19.5px; line-height: 1.4; color: var(--ink-soft); letter-spacing: .04em; }
+.crumb svg { width: 21px; height: 21px; }
+.crumb a { display: inline-flex; align-items: center; gap: 7px; }
 .crumb a:hover { color: var(--wine); }
-.crumb i { width: 4px; height: 4px; background: var(--gold); transform: rotate(45deg); }
+.crumb i { width: 6px; height: 6px; background: var(--gold); transform: rotate(45deg); }
 .phero__title { font-family: var(--serif-ko); font-size: clamp(34px, 4.4vw, 56px); font-weight: 500; letter-spacing: -0.04em; margin-top: 18px; line-height: 1.25; }
 .phero__en { font-family: var(--serif-en); font-style: italic; color: var(--gold); font-size: 22px; margin-top: 8px; }
 
@@ -925,7 +921,7 @@ body.is-home .header:not(.is-solid) { background: var(--white); }
   /* Reserve the bottom edge for actions instead of covering prices and links. */
   .dock {
     inset: auto 0 0; display: grid; align-items: center;
-    grid-template-columns: 1fr 1fr 2.25fr .8fr; gap: 4px;
+    grid-template-columns: .9fr 1fr 1fr 1.14fr .88fr; gap: 4px;
     background: var(--white); border-top: 1px solid var(--line);
     height: var(--dock-h); padding: 0 max(2vw, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(2vw, env(safe-area-inset-left));
     box-shadow: 0 -4px 16px rgba(42,36,33,.045);
@@ -940,11 +936,7 @@ body.is-home .header:not(.is-solid) { background: var(--white); }
   .dock__btn:hover { box-shadow: none; transform: none; }
   .dock__btn > span, .dock__top svg { display: block; }
   .dock__btn svg, .dock__top svg, .dock__btn img { width: 22px; height: 22px; }
-  .dock__btn--naver {
-    background: var(--wine); border-radius: 6px; color: #fff; font-size: 16px;
-    font-weight: 600; flex-direction: row; gap: 8px;
-  }
-  .dock__btn--naver:active { background: var(--wine-deep); }
+  .dock__btn--naver svg { color: #03b75a; }
   .dock__btn--quick, .dock__btn[data-tip]::before, .step-back__cta, .course__cta { display: none; }
   .step-back { padding: 12px 0; }
   .step-back__inner { justify-content: center; }
@@ -955,7 +947,6 @@ body.is-home .header:not(.is-solid) { background: var(--white); }
   .footer__info { min-width: 0; gap: 8px; }
   .footer__info p:first-child span { display: block; }
   .footer__bottom { padding-top: 16px; color: rgba(251,248,243,.66); }
-  .footer__sns a { width: 44px; height: 44px; }
   .footer__contact { gap: 6px 16px; }
 
   /* Scale the visual by available width, keeping text independent of image crop. */
@@ -1140,7 +1131,7 @@ body.is-home .header:not(.is-solid) { background: var(--white); }
   .phero__content { padding-block: 20px; }
   .phero__title { font-size: clamp(23px, 6.6vw, 30px); margin-top: 8px; }
   .phero__en { font-size: 17px; }
-  .crumb { font-size: 12px; gap: 7px; letter-spacing: 0; }
+  .crumb { font-size: 18px; gap: 10px; letter-spacing: 0; }
   .crumb a { min-height: 32px; }
   .crumb > i:last-of-type, .crumb > span { display: none; }
   .subnav a { padding-inline: 11px; }
@@ -1247,7 +1238,6 @@ body.is-home .header:not(.is-solid) { background: var(--white); }
   .footer__bar { gap: 4px; }
   .footer__map { gap: 3px; font-size: 12px; }
   .dock__btn, .dock__top { font-size: 11px; }
-  .dock__btn--naver { font-size: 14px; gap: 4px; }
   .ch-btn { font-size: 12.5px; }
   .hero__bar { display: none; }
   .csel { padding-inline: 8px; gap: 4px; }
@@ -1261,9 +1251,6 @@ body.is-home .header:not(.is-solid) { background: var(--white); }
 }
 @media (max-height: 480px) and (orientation: landscape) and (max-width: 960px) {
   :root { --header-h: 48px; --bar-h: 48px; --nav-h: 44px; }
-  .dock { grid-template-columns: 1fr 1fr 1.5fr .8fr; }
-  .dock__btn, .dock__top { flex-direction: row; font-size: 13px; gap: 6px; }
-  .dock__btn--naver { min-height: 40px; }
   .course-tabs { position: static; }
   .csel-grid { grid-auto-flow: column; grid-template-columns: none; }
   .csel { display: flex; padding: 8px 2px; gap: 2px; text-align: center; }
@@ -1279,4 +1266,50 @@ body.is-home .header:not(.is-solid) { background: var(--white); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
+}
+
+/* The whole globe control opens the device's native language picker. */
+.dock__language { order: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+.dock__language > span { display: flex; align-items: center; gap: 4px; font: 600 12px/1.3 var(--sans); }
+.dock__language span::after { content: ""; width: 5px; height: 5px; border: solid currentColor; border-width: 0 1px 1px 0; transform: translateY(-1px) rotate(45deg); }
+.dock__language select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+.dock__language:focus-within { outline: 2px solid var(--wine); }
+@media (min-width: 961px) {
+  .dock__language { order: 1; }
+  .dock__btn--naver { width: 48px; height: 48px; }
+}
+html:not(:lang(ko)) body { word-break: normal; }
+html:not(:lang(ko)) :is(.btn, .text-link, .ch-btn, .course__rec b, .csel__price b, .csel__price small) { white-space: normal; }
+html:not(:lang(ko)) .btn { text-align: center; line-height: 1.3; }
+html:not(:lang(ko)) .course__rec b { flex: none; max-width: 32%; }
+html:not(:lang(ko)) .hero__copy { width: 56%; }
+html:not(:lang(ko)) .hero__title { font-size: clamp(30px, 3.8vw, 52px); }
+html:not(:lang(ko)) .prod__price .m { white-space: normal; }
+html:not(:lang(ko)) .prod__price small { display: block; }
+html:not(:lang(ko)) .price-table { font-family: var(--sans); }
+html:not(:lang(ko)) .price-table td { white-space: normal; }
+html:not(:lang(ko)) .course__prices > div { flex-wrap: wrap; }
+html:not(:lang(ko)) .gnb__link { padding-inline: 9px; }
+@media (max-width: 1400px) {
+  html:not(:lang(ko)) .header__tel { display: none; }
+}
+@media (max-width: 960px) {
+  html:not(:lang(ko)) .course__prices { flex: auto; justify-content: flex-start; }
+  html:not(:lang(ko)) .course__prices > div { gap: 2px 5px; }
+  html:not(:lang(ko)) .course-tab { text-wrap: balance; }
+  html:not(:lang(ko)) .csel__price small { display: block; margin-left: 0; }
+  html:not(:lang(ko)) .price-table--membership { table-layout: fixed; }
+  html:not(:lang(ko)) .price-table--membership td { font-size: 12px; }
+}
+@media (max-width: 640px) {
+  html:not(:lang(ko)) .hero__title { font-size: clamp(19px, 5.65vw, 30px); }
+  html:not(:lang(ko)) .hero__sub { font-size: clamp(12px, 3.2vw, 15px); }
+  html:not(:lang(ko)) .cat-card__title { font-size: clamp(12px, 3.6vw, 16px); }
+  html:not(:lang(ko)) .csel { grid-template-columns: minmax(0,1fr) auto 40%; padding-inline: 8px; gap: 4px; }
+  html:not(:lang(ko)) .csel__price { font-size: 12px; min-width: 0; }
+  html:not(:lang(ko)) .csel__price small { font-size: 11.5px; }
+  html:not(:lang(ko)) .csel__name { font-size: 14px; }
+  html:not(:lang(ko)) .course-tab { font-size: clamp(11.5px, 3.3vw, 14px); padding-inline: 3px; }
+  html:not(:lang(ko)) .pcard__meta { flex-wrap: wrap; }
+  html:not(:lang(ko)) .price-table .packages span { white-space: normal; }
 }
