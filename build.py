@@ -78,10 +78,10 @@ def subs_in(cat_key):
 # ICONS (24x24 line icons)
 # =========================================================
 IC = {
-    'story': '<path d="M12 20c-4 0-7-3-7-7 2 0 4 .8 5.2 2.2M12 20c4 0 7-3 7-7-2 0-4 .8-5.2 2.2M12 20c-1.8-1.6-3-3.8-3-6.3 0-2.6 1.2-5 3-6.7 1.8 1.7 3 4.1 3 6.7 0 2.5-1.2 4.7-3 6.3z"/>',
+    'story': '<path d="M12 19c-3.6-3.7-4.1-8.5 0-15 4.1 6.5 3.6 11.3 0 15ZM8.6 9.7A11 11 0 0 0 4.5 7c-.1 5.2 1.5 9.5 7.5 12 6-2.5 7.6-6.8 7.5-12a11 11 0 0 0-4.1 2.7"/><path d="M5.1 12.1 1.5 11c1 5.7 4.2 8.4 10.5 8 6.3.4 9.5-2.3 10.5-8l-3.6 1.1"/><path class="accent" d="M5.5 21h13M12 1v.6"/>',
     'history': '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
     'location': '<path d="M12 21s-6.5-6.2-6.5-11.2A6.5 6.5 0 0 1 12 3.3a6.5 6.5 0 0 1 6.5 6.5C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/>',
-    'face': '<path d="M12 3c-3.6 0-6 2.9-6 6.8 0 4.6 2.8 8.7 6 10.2 3.2-1.5 6-5.6 6-10.2C18 5.9 15.6 3 12 3z"/><path d="M9.3 10.6c.4-.4 1-.4 1.4 0M13.3 10.6c.4-.4 1-.4 1.4 0M10.3 15c1 .8 2.4.8 3.4 0"/>',
+    'face': '<path d="M5.4 11.4C5.2 5.7 8.7 2.5 13 2.5c3.4 0 6 2.3 6 5.3 0 1.4-.7 2.9 1.2 5.3l-1.8.7-.5 2.2c-.2 1.9-.8 2.3-4 1.6-.6 1.3-.6 2.5 0 4M16.4 6c-1.5 2-5.6 1.9-6.8 4.9M15.8 10.9q.7.6 1.5.1M4 21.5c4.8-1.6 5.5-3.7 5.5-5.8"/><path class="accent" d="M6.1 12c0 2.3-.9 3.2-3.3 3.6 2.4.5 3.3 1.4 3.3 3.6 0-2.2.9-3.1 3.3-3.6C7 15.2 6.1 14.3 6.1 12Z"/>',
     'body': '<path d="M10 3h4v3h-4zM9 6h6l1 3v10a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V9z"/><path d="M12 12.3c-1 1.2-1.6 2.1-1.6 2.8a1.6 1.6 0 0 0 3.2 0c0-.7-.6-1.6-1.6-2.8z"/>',
     'total': '<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 16.5l9 5 9-5"/>',
     'slim': '<path d="M7 3c0 4 3 5.5 3 9s-3 5-3 9M17 3c0 4-3 5.5-3 9s3 5 3 9"/><path d="M4.5 12h3M16.5 12h3"/>',
@@ -89,11 +89,13 @@ IC = {
     'wedding': '<circle cx="9" cy="14.5" r="5"/><circle cx="15" cy="14.5" r="5"/><path d="M10.2 5.8L12 3.2l1.8 2.6L12 7.6z"/>',
     'basic': '<path d="M12 3.5c-3.5 4.3-5.5 7.4-5.5 10a5.5 5.5 0 0 0 11 0c0-2.6-2-5.7-5.5-10z"/><path d="M9.6 14.2a2.5 2.5 0 0 0 2.4 2.3"/>',
     'functional': '<path d="M9.5 3h5M10.5 3v5.5L5.5 18a2 2 0 0 0 1.8 3h9.4a2 2 0 0 0 1.8-3l-5-9.5V3"/><path d="M7.6 14.5h8.8"/>',
-    'premium': '<path d="M6.5 4h11l3.5 5-9 11L3 9z"/><path d="M3 9h18M9.5 4L8 9l4 11 4-11-1.5-5"/>',
-    'faq': '<path d="M4 4.5h16v11.5H9.5L4 20z"/><path d="M9.8 8.6a2.2 2.2 0 1 1 3.1 2c-.6.3-.9.7-.9 1.3M12 13.9v.1"/>',
-    'sns': '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 15.3s-3.2-1.9-3.2-4.1a1.7 1.7 0 0 1 3.2-.8 1.7 1.7 0 0 1 3.2.8c0 2.2-3.2 4.1-3.2 4.1z"/>',
-    'event': '<rect x="3.5" y="8" width="17" height="4"/><path d="M5 12v8.5h14V12M12 8v12.5M12 8C10.5 4.5 6.5 4 6.5 6.5S10 8 12 8zm0 0c1.5-3.5 5.5-4 5.5-1.5S14 8 12 8z"/>',
+    'premium': '<path d="M11.5 12V9.6c0-1.4-1.8-1.7-1.8-3.4h-5c0 1.7-1.8 2-1.8 3.4V20a1 1 0 0 0 1 1h4.6M4.7 6.2V4.5h5v1.7m-2.5-2V2h5v1M10.5 14h11v2.5h-11zM11 16.5V20a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-3.5"/><path class="accent" d="M3 11h8.4M3 17.8h5.3M17.7 4.4c-1 1.9-2.2 3.2-2.2 4.4a2.2 2.2 0 0 0 4.4 0c0-1.2-1.2-2.5-2.2-4.4Z"/>',
+    'faq': '<path d="M10.3 3.3c-4.6 0-8.1 2.8-8.1 6.5 0 2.2 1.2 4 3.3 5.2l-.9 3.5 4.1-2.4 1.6.1c4.7 0 8.1-2.9 8.1-6.4 0-3.7-3.4-6.5-8.1-6.5Z"/><path d="M20.5 11.6a4.8 4.8 0 0 1-1 7l.7 2.9-3.5-1.9c-2.7.4-5-.1-6.4-1.6"/><path class="accent" stroke-width="1.6" d="M6.8 9.9h.1m3.4 0h.1m3.4 0h.1"/>',
+    'sns': '<rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.6"/><circle class="accent" cx="17.4" cy="6.7" r=".65"/>',
+    'event': '<path d="M2.8 8.4h18.4v3.5H2.8zM4.4 12v9h15.2v-9M12 8.4c0-6.7-6.8-7.8-6.8-3.5C5.2 7.5 9 8 12 8.4Zm0 0c0-6.7 6.8-7.8 6.8-3.5 0 2.6-3.8 3.1-6.8 3.5Z"/><path class="accent" d="M10.6 8.6V21m2.8-12.4V21"/>',
     'arrow': '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    'pause': '<path stroke-width="2.8" d="M8 6v12M16 6v12"/>',
+    'play': '<path fill="currentColor" d="M7 5l11 7-11 7z"/>',
     'left': '<path d="M15 5l-7 7 7 7"/>',
     'right': '<path d="M9 5l7 7-7 7"/>',
     'down': '<path d="M6 9l6 6 6-6"/>',
@@ -407,10 +409,11 @@ def header(cur):
     <div class="header__util">
       <a class="header__tel" href="tel:%s">%s%s</a>
       <a class="btn btn--dark btn--sm" href="%s" target="_blank" rel="noopener">예약하기</a>
-      <button class="menu-btn" type="button" aria-label="전체 메뉴" data-open-overlay><span></span><span></span><span></span></button>
+      <a class="header__map" href="location.html" aria-label="오시는 길">%s</a>
+      <button class="menu-btn" type="button" aria-controls="overlay" aria-haspopup="dialog" aria-label="전체 메뉴" data-open-overlay><span></span><span></span><span></span></button>
     </div>
   </div>
-</header>''' % (logo(), ''.join(items), SITE['tel'], icon('phone'), SITE['tel'], SITE['booking'])
+</header>''' % (logo(), ''.join(items), SITE['tel'], icon('phone'), SITE['tel'], SITE['booking'], icon('location'))
 
 
 def overlay():
@@ -423,9 +426,9 @@ def overlay():
         <div class="omenu__item">
           <div class="omenu__row">
             <a class="omenu__main" href="%s"><span class="omenu__num">0%d</span><span><b>%s</b><small>%s</small></span></a>
-            <button class="omenu__toggle" type="button" data-omenu-toggle aria-expanded="false" aria-label="%s 세부 메뉴 펼치기">세부 메뉴 %s</button>
+            <button class="omenu__toggle" type="button" data-omenu-toggle aria-expanded="false" aria-label="%s 세부 메뉴">세부 메뉴 %s</button>
           </div>
-          <div class="omenu__sub"><div><div class="omenu__sub-inner"><a class="omenu__hub" href="%s">%s 전체 보기 %s</a>%s</div></div></div>
+          <div class="omenu__sub" inert><div><div class="omenu__sub-inner"><a class="omenu__hub" href="%s">%s 전체 보기 %s</a>%s</div></div></div>
         </div>''' % (hub, idx, E(ko), en, E(ko), icon('down'), hub, E(ko), icon('arrow'), sub_links))
         else:
             cards.append('''
@@ -436,7 +439,7 @@ def overlay():
           </div>
         </div>''' % (hub, idx, E(ko), en, hub, E(ko), icon('arrow')))
     return '''
-<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="카테고리 바로가기">
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="카테고리 바로가기" aria-hidden="true">
   <div class="container">
     <div class="overlay__top">%s<button class="overlay__close" type="button" aria-label="닫기" data-close-overlay></button></div>
     <div class="overlay__body">
@@ -454,18 +457,21 @@ def overlay():
 
 
 def footer():
-    nav = ''.join('<a href="%s">%s</a>' % (c[1], E(c[2])) for c in CATEGORIES)
     return '''
 <footer class="footer">
   <div class="container">
     <div class="footer__bar">
       %s
-      <nav class="footer__links" aria-label="주요 카테고리">%s</nav>
+      <a class="footer__map" href="location.html">%s 오시는 길</a>
     </div>
     <div class="footer__meta">
       <div class="footer__info">
-        <p><b>세레니끄 산본점</b> · %s</p>
-        <p><b>TEL</b>%s &nbsp;&nbsp; <b>E-MAIL</b>%s &nbsp;&nbsp; <b>HOURS</b>평일 11:00–21:00 · 토/공휴일 10:00–19:00</p>
+        <p><b>세레니끄 산본점</b> <span>%s</span></p>
+        <p class="footer__contact">
+          <span><b>TEL</b><a href="tel:%s">%s</a></span>
+          <span><b>E-MAIL</b><a href="mailto:%s">%s</a></span>
+          <span><b>HOURS</b>평일 11:00–21:00 · 토/공휴일 10:00–19:00</span>
+        </p>
       </div>
       <div class="footer__sns">
         <a href="%s" target="_blank" rel="noopener" aria-label="네이버 블로그">%s</a>
@@ -478,19 +484,19 @@ def footer():
       <p>© CELLENIQUE SANBON. All rights reserved.</p>
     </div>
   </div>
-</footer>''' % (logo(), nav, E(SITE['addr']), SITE['tel'], SITE['email'],
+</footer>''' % (logo(), icon('location'), E(SITE['addr']), SITE['tel'], SITE['tel'], SITE['email'], SITE['email'],
                 SITE['blog'], icon('blog'), SITE['insta'], icon('insta'), SITE['youtube'], icon('youtube'), SITE['kakao'], icon('chat'))
 
 
 def dock():
     return '''
-<div class="dock">
+<nav class="dock" aria-label="빠른 문의 및 예약">
   <button class="dock__btn dock__btn--quick" type="button" data-open-overlay data-tip="바로가기" aria-label="전체 메뉴 바로가기">%s</button>
-  <a class="dock__btn dock__btn--kakao" href="%s" target="_blank" rel="noopener" data-tip="카카오톡 상담" aria-label="카카오톡 상담"><img src="assets/img/btn-kakao.png" alt=""></a>
-  <a class="dock__btn dock__btn--naver" href="%s" target="_blank" rel="noopener" data-tip="네이버 예약" aria-label="네이버 예약">%s</a>
-  <a class="dock__btn dock__btn--tel" href="tel:%s" data-tip="전화 연결" aria-label="전화 연결">%s</a>
-  <button class="dock__top" type="button" aria-label="맨 위로">TOP</button>
-</div>''' % (icon('grid'), SITE['kakao'], SITE['booking'], icon('calendar'), SITE['tel'], icon('phone'))
+  <a class="dock__btn dock__btn--tel" href="tel:%s" data-tip="전화 문의" aria-label="전화 문의">%s<span>전화 문의</span></a>
+  <a class="dock__btn dock__btn--kakao" href="%s" target="_blank" rel="noopener" data-tip="카카오톡 상담" aria-label="카카오톡 상담"><img src="assets/img/btn-kakao.png" alt=""><span>카톡 상담</span></a>
+  <a class="dock__btn dock__btn--naver" href="%s" target="_blank" rel="noopener" data-tip="네이버 예약" aria-label="네이버 예약">%s<span>네이버 예약</span></a>
+  <button class="dock__top" type="button" aria-label="맨 위로">%s TOP</button>
+</nav>''' % (icon('grid'), SITE['tel'], icon('phone'), SITE['kakao'], SITE['booking'], icon('calendar'), icon('up'))
 
 
 def layout(cur, title, desc, content, is_home=False):
@@ -498,14 +504,15 @@ def layout(cur, title, desc, content, is_home=False):
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>%s</title>
 <meta name="description" content="%s">
 <link rel="icon" href="assets/img/favicon.webp">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body class="%s">
@@ -516,19 +523,21 @@ def layout(cur, title, desc, content, is_home=False):
 %s
 %s
 %s
-<div class="lightbox" id="lightbox" aria-hidden="true"><button class="lightbox__close" type="button" aria-label="닫기"></button><img alt="상세 이미지"></div>
-<div class="pmodal" id="pmodal" role="dialog" aria-modal="true" aria-hidden="true">
+<div class="lightbox" id="lightbox" role="dialog" aria-label="상세 이미지" aria-modal="true" aria-hidden="true"><button class="lightbox__close" type="button" aria-label="닫기"></button><img alt="상세 이미지"></div>
+<div class="pmodal" id="pmodal" aria-labelledby="product-title" role="dialog" aria-modal="true" aria-hidden="true">
   <div class="pmodal__box">
     <button class="pmodal__close" type="button" aria-label="닫기" data-close-pmodal></button>
-    <div class="pmodal__img"><img alt=""></div>
-    <div class="pmodal__body">
-      <span class="pmodal__vol"></span>
-      <h3 class="pmodal__name"></h3>
-      <p class="pmodal__desc"></p>
-      <div class="pmodal__price"><span class="m"></span><del class="n"></del></div>
-      <div class="pmodal__btns">
-        <a class="btn btn--wine btn--sm" href="%s" target="_blank" rel="noopener">스마트스토어 구매 %s</a>
-        <a class="btn btn--line btn--sm" href="%s" target="_blank" rel="noopener">카카오톡 제품 문의</a>
+    <div class="pmodal__content">
+      <div class="pmodal__img"><img alt=""></div>
+      <div class="pmodal__body">
+        <span class="pmodal__vol"></span>
+        <h3 class="pmodal__name" id="product-title"></h3>
+        <p class="pmodal__desc"></p>
+        <div class="pmodal__price"><span class="m"></span><del class="n"></del></div>
+        <div class="pmodal__btns">
+          <a class="btn btn--wine btn--sm" href="%s" target="_blank" rel="noopener">스마트스토어 구매 %s</a>
+          <a class="btn btn--line btn--sm" href="%s" target="_blank" rel="noopener">카카오톡 제품 문의</a>
+        </div>
       </div>
     </div>
   </div>
@@ -627,7 +636,7 @@ def subpage(cur, inner, desc, title=None):
 # =========================================================
 def build_home():
     slides = ''.join('<div class="hero__slide%s"><img src="assets/img/hero%d.webp" alt=""%s></div>'
-                     % (' is-active' if i == 1 else '', i, '' if i == 1 else ' loading="lazy"') for i in range(1, 5))
+                     % (' is-active' if i == 1 else '', i, ' fetchpriority="high"' if i == 1 else ' loading="lazy" fetchpriority="low"') for i in range(1, 5))
 
     cards = ''
     for idx, (key, hub, ko, en, ic, hero, desc, hint) in enumerate(CATEGORIES, 1):
@@ -650,14 +659,18 @@ def build_home():
   %s
   <div class="hero__content"><div class="container">
     <div class="hero__copy">
-      <span class="eyebrow">Everyday Esthetic · Sanbon</span>
+      <span class="eyebrow">Everyday Esthetic<span> · Sanbon</span></span>
       <h1 class="hero__title">아름다움과 균형이<br><strong>머무는 공간</strong></h1>
-      <p class="hero__sub">건강과 아름다움을 드리기 위해 최선을 다하겠습니다.</p>
+      <p class="hero__sub">건강과 아름다움을 드리기 위해 <br>최선을 다하겠습니다.</p>
     </div>
   </div></div>
   <div class="hero__ctrl"><div class="container">
     <span class="hero__count"><b>01</b> / 04</span><span class="hero__bar"><i></i></span>
-    <span class="hero__arrows"><button type="button" data-prev aria-label="이전 슬라이드">%s</button><button type="button" data-next aria-label="다음 슬라이드">%s</button></span>
+    <span class="hero__arrows">
+      <button type="button" data-prev aria-label="이전 슬라이드">%s</button>
+      <button type="button" data-play aria-label="슬라이드 일시정지">%s%s</button>
+      <button type="button" data-next aria-label="다음 슬라이드">%s</button>
+    </span>
   </div></div>
 </section>
 
@@ -671,7 +684,7 @@ def build_home():
     </div>
   </div>
 </section>
-''' % (slides, icon('left'), icon('right'), cards)
+''' % (slides, icon('left'), icon('pause'), icon('play'), icon('right'), cards)
     return layout('index.html', '산본피부관리 · 림프관리 · 아로마바디 · 웨딩케어 · 다이어트 | 세레니끄 산본점',
                   '산본 에스테틱 세레니끄 산본점 — 세레니끄 소개, 관리 프로그램, 홈케어 화장품, 이벤트, SNS, 문의사항', content, is_home=True)
 
@@ -781,43 +794,42 @@ def build_homecare_hub():
 def build_program(f):
     d = PROGRAMS[f]
     cols = d['cols']
-    member_idx = 1 if cols[1] == '회원가' else -1
+    has_membership = cols[1] == '회원가'
     note = '<p class="lead" style="font-size:14px;margin-top:16px">※ %s</p>' % E(d['note']) if d.get('note') else ''
 
-    # Step 3: Clean course selector cards
     selector_cards = ''
-    for i, c in enumerate(d['courses']):
-        main_price = ('회원 ' + c['price'][1]) if member_idx == 1 else ('4회 ' + c['price'][1])
-        sub_price = ('1회 ' + c['price'][0]) if member_idx == 1 else ('1회 ' + c['price'][0])
-        selector_cards += '''
-      <button class="csel%s" type="button" data-course="%d" aria-pressed="%s">
-        <span class="csel__top"><span class="csel__num">COURSE 0%d</span><span class="csel__time">%s</span></span>
-        <strong class="csel__name">%s</strong>
-        <span class="csel__rec">%s</span>
-        <span class="csel__price"><b>%s</b> <small>(%s)</small></span>
-      </button>''' % (' is-on' if i == 0 else '', i, 'true' if i == 0 else 'false',
-                      i + 1, E(c['time']), E(c['name']), E(c['rec']), E(main_price), E(sub_price))
-
-    # Step 4: Selected course detail panel
+    tabs = ''
     courses = ''
     for i, c in enumerate(d['courses']):
-        prices = ''.join('<div class="%s"><dt>%s</dt><dd>%s</dd></div>' % ('m' if k == member_idx else '', E(cols[k]),
-                         E(v).replace('만원', '<small>만원</small>')) for k, v in enumerate(c['price']))
+        selected = ' is-on' if i == 0 else ''
+        active = 'true' if i == 0 else 'false'
+        main_price = ('회원 ' if has_membership else '4회 ') + c['price'][1]
+        selector_cards += '''
+      <button class="csel%s" type="button" data-course="%d" aria-pressed="%s" aria-controls="course-%d">
+        <strong class="csel__name">%s</strong>
+        <span class="csel__time">%s</span>
+        <span class="csel__rec">%s</span>
+        <span class="csel__price"><b>%s</b> <small>1회 %s</small></span>
+      </button>''' % (selected, i, active, i, E(c['name']), E(c['time']), E(c['rec']), E(main_price), E(c['price'][0]))
+        tabs += '''
+      <button type="button" role="tab" id="tab-%d" data-course="%d" class="course-tab%s"
+              aria-controls="course-%d" aria-selected="%s" tabindex="%d">%s</button>''' % (
+            i, i, selected, i, active, 0 if i == 0 else -1, E(c['name']))
+        prices = ''.join('<div%s><dt>%s</dt><dd>%s</dd></div>' % (
+            ' class="m"' if col == '회원가' else '', E(col), E(price))
+            for col, price in zip(cols, c['price']))
         steps = ''
         if c['steps']:
-            steps = '<p class="course__steps-title">관리 순서</p><ol class="flow">%s</ol>' % ''.join('<li><span>%s</span></li>' % E(s) for s in c['steps'])
+            steps = '<p class="course__steps-title">관리 순서</p><ol class="flow">%s</ol>' % ''.join('<li>%s</li>' % E(s) for s in c['steps'])
         if c.get('points'):
             steps += '<p class="course__steps-title">이런 분께 추천</p><ul class="checklist">%s</ul>' % ''.join('<li>%s%s</li>' % (icon('check'), E(s)) for s in c['points'])
         courses += '''
-    <article class="course%s">
-      <div>
-        <span class="course__label">COURSE 0%d · %s</span>
-        <div class="course__head">
-          <h3>%s</h3>
-          <span class="course__time">%s 소요시간 %s</span>
+    <article class="course%s" role="tabpanel" id="course-%d" aria-labelledby="tab-%d" tabindex="0">
+        <div class="course__summary">
+          <span class="course__time">%s %s</span>
+          <dl class="course__prices">%s</dl>
         </div>
         <div class="course__keywords">%s</div>
-        <dl class="course__prices" style="--cols:%d">%s</dl>
         <div class="course__rec"><b>추천 대상</b><span>%s</span></div>
         <p class="course__desc">%s</p>
         %s
@@ -826,31 +838,29 @@ def build_program(f):
           <a class="btn btn--wine" href="%s" target="_blank" rel="noopener">이 코스 예약하기 %s</a>
           <a class="btn btn--line" href="%s" target="_blank" rel="noopener">카카오톡 문의</a>
         </div>
-      </div>
-    </article>''' % (' is-on' if i == 0 else '', i + 1, c['en'].upper(), E(c['name']),
-                     icon('clock'), E(c['time']), ''.join('<span>#%s</span>' % E(k) for k in c['kw']),
-                     len(c['price']), prices, E(c['rec']), E(c['desc']), steps,
+    </article>''' % (selected, i, i, icon('clock'), E(c['time']), prices,
+                     ''.join('<span>#%s</span>' % E(k) for k in c['kw']),
+                     E(c['rec']), E(c['desc']), steps,
                      ''.join('<span>%s%s</span>' % (icon('check'), E(x)) for x in c['icons']),
                      SITE['booking'], icon('arrow'), SITE['kakao'])
 
     inner = '''
-<section class="section--tight">
+<section class="section--tight program-detail">
   <div class="container">
-    <div class="sec-head reveal" style="margin-bottom:36px">
-      <span class="eyebrow">%s</span>
+    <div class="sec-head reveal">
       <h2 class="title">%s</h2>
       <p class="lead">%s</p>
-      %s
+%s
     </div>
-    <div class="csel-grid reveal" role="tablist" aria-label="코스 선택">%s
+    <div class="csel-grid" role="group" aria-label="코스별 시간과 가격">%s
+    </div>
+    <div id="courses">
+      <div class="course-tabs" role="tablist" aria-label="코스 상세 보기">%s
+      </div>
+%s
     </div>
   </div>
-</section>
-<section class="section bg-cream" id="courses">
-  <div class="container">
-    %s
-  </div>
-</section>''' % (d['en'], d['headline'], E(d['lead']), note, selector_cards, courses)
+</section>''' % (d['headline'], E(d['lead']), note, selector_cards, tabs, courses)
     return subpage(f, inner, '세레니끄 산본점 %s — %s' % (d['title'], d['short']))
 
 
@@ -866,7 +876,7 @@ def build_homecare(f):
         <div class="prod__img"><span class="prod__vol">%s</span><img src="%s" alt="세레니끄 %s" loading="lazy"></div>
         <div class="prod__body">
           <h3>%s</h3>
-          <div class="prod__price"><span class="m"><small>회원가</small>%s</span><span class="prod__more">상세보기 %s</span></div>
+          <div class="prod__price"><span class="m"><small>회원가</small>%s원</span><span class="prod__more">상세보기 %s</span></div>
         </div>
       </button>''' % ((i - 1) % 3 + 1, E(name), E(vol), E(m), E(n), E(desc), img_src,
                       E(vol), img_src, E(name), E(name), E(m), icon('arrow'))
@@ -954,13 +964,13 @@ def build_location():
     <div class="loc-cards">
       <div class="loc-card reveal">%s<h3>매장 위치</h3><p>%s</p><p style="font-size:14px">%s</p></div>
       <div class="loc-card reveal reveal-d1">%s<h3>운영 시간</h3><ul>%s</ul><p style="font-size:14px">%s</p></div>
-      <div class="loc-card reveal reveal-d2">%s<h3>연락처</h3><ul><li><b>전화</b><a href="tel:%s">%s</a></li><li><b>이메일</b>%s</li></ul></div>
+      <div class="loc-card reveal reveal-d2">%s<h3>연락처</h3><ul><li><b>전화</b><a href="tel:%s">%s</a></li><li><b>이메일</b><a href="mailto:%s">%s</a></li></ul></div>
     </div>
     <div class="reveal" style="margin-top:50px">%s</div>
   </div>
 </section>''' % (icon('arrow'), SITE['map'], icon('location'), E(SITE['addr']), E(SITE['addr2']),
                  icon('clock'), ''.join('<li><b>%s</b>%s</li>' % (E(a), E(b)) for a, b in SITE['hours']), E(SITE['parking']),
-                 icon('phone'), SITE['tel'], SITE['tel'], SITE['email'], channel_btns())
+                 icon('phone'), SITE['tel'], SITE['tel'], SITE['email'], SITE['email'], channel_btns())
     return subpage('location.html', inner, '세레니끄 산본점 오시는 길 — 군포시 산본천로 43-6 한숲스포츠센터')
 
 
@@ -968,7 +978,7 @@ def membership_tables_html():
     def mtable(rows, first):
         head = '<tr><th>등급</th><th>적립금</th><th>추가 서비스</th><th>이용가</th></tr>'
         body = ''.join('<tr style="cursor:default"><td class="n">%s</td><td class="p">%s</td><td>%s</td><td>%s</td></tr>' % r for r in rows)
-        return '<div><p style="font-weight:600;color:var(--ink)">%s</p><div class="table-scroll"><table class="price-table" style="margin-top:12px"><thead>%s</thead><tbody>%s</tbody></table></div></div>' % (first, head, body)
+        return '<div><p style="font-weight:600;color:var(--ink)">%s</p><div class="table-scroll"><table class="price-table price-table--membership" style="margin-top:12px"><thead>%s</thead><tbody>%s</tbody></table></div></div>' % (first, head, body)
     return (mtable(MEMBERSHIP_NEW, '신규 멤버십') + mtable(MEMBERSHIP_RE, '재연장 혜택 (잔액 30만원 이상일 때 충전)') +
             '<p style="font-size:14px">※ 현금 사용 시 결제액의 10%%가 적립됩니다. &nbsp;<a class="text-link" href="#" data-lightbox="assets/img/faq-1.jpg">원본 안내 이미지 보기 %s</a></p>' % icon('zoom'))
 
@@ -983,7 +993,9 @@ def build_faq():
                 if d['cols'][1] == '회원가':
                     out += '<tr style="cursor:default"><td>%s <small style="color:var(--taupe)">(%s)</small></td><td class="p"><del>%s</del></td><td class="p m">%s</td></tr>' % (E(c['name']), E(c['time']), c['price'][0], c['price'][1])
                 else:
-                    out += '<tr style="cursor:default"><td>%s <small style="color:var(--taupe)">(%s)</small></td><td colspan="2">4회 %s · 8회 %s · 10회 %s</td></tr>' % (E(c['name']), E(c['time']), c['price'][1], c['price'][2], c['price'][3])
+                    packages = ''.join('<span>%s %s</span>' % (E(label), E(price))
+                                       for label, price in zip(d['cols'][1:], c['price'][1:]))
+                    out += '<tr style="cursor:default"><td>%s <small style="color:var(--taupe)">(%s)</small></td><td colspan="2" class="packages">%s</td></tr>' % (E(c['name']), E(c['time']), packages)
         return '<div class="table-scroll"><table class="price-table"><thead><tr><th>프로그램</th><th>1회 이용가</th><th>회원가</th></tr></thead><tbody>%s</tbody></table></div>' % out
 
     items = ''
@@ -1002,7 +1014,7 @@ def build_faq():
     inner = '''
 <section class="section--tight" id="contact">
   <div class="container">
-    <div class="sec-head sec-head--center reveal" style="margin-bottom:44px">
+    <div class="sec-head sec-head--center reveal">
       <span class="eyebrow eyebrow--center">Contact & Reservation</span>
       <h2 class="title">1:1 상담 및 예약 채널</h2>
       <p class="lead">편하신 방법으로 문의해 주시면 전문 컨설턴트가 친절히 안내해 드립니다.</p>
@@ -1029,13 +1041,13 @@ def build_faq():
 </section>
 <section class="section bg-cream" id="faq-list">
   <div class="container">
-    <div class="sec-head sec-head--split reveal" style="margin-bottom:36px">
+    <div class="sec-head sec-head--split reveal">
       <div>
         <span class="eyebrow">Frequently Asked Questions</span>
         <h2 class="title">자주 묻는 <em>질문</em></h2>
         <p class="lead">질문을 클릭하시면 상세 답변이 펼쳐집니다.</p>
       </div>
-      <div class="faq-filters" role="tablist" aria-label="질문 분류">
+      <div class="faq-filters" role="group" aria-label="질문 분류">
         <button type="button" class="is-on" data-faq-filter="all">전체</button>
         <button type="button" data-faq-filter="consult">상담 · 예약</button>
         <button type="button" data-faq-filter="price">멤버십 · 가격</button>
@@ -1102,7 +1114,7 @@ def build_event():
     </div>
     <div class="acc acc--card reveal" style="margin-top:36px">
       <div class="acc__item">
-        <button class="acc__q" type="button" aria-expanded="false"><span class="q" style="font-size:15px;letter-spacing:.14em">GUIDE</span><span>멤버십 등급별 상세 적립 · 혜택표 보기</span><span class="pm"></span></button>
+        <button class="acc__q" type="button" aria-expanded="false"><span class="q q--guide">GUIDE</span><span>멤버십 등급별 상세 적립 · 혜택표 보기</span><span class="pm"></span></button>
         <div class="acc__a"><div><div class="acc__a-inner">%s</div></div></div>
       </div>
     </div>

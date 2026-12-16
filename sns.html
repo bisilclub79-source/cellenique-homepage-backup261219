@@ -2,14 +2,15 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SNS | 세레니끄 산본점</title>
 <meta name="description" content="세레니끄 산본점 SNS — 블로그, 유튜브, 인스타그램, 카카오톡 채널">
 <link rel="icon" href="assets/img/favicon.webp">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body class="is-sub">
@@ -21,7 +22,8 @@
     <div class="header__util">
       <a class="header__tel" href="tel:031-395-1580"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.6 6.6l1.4-2.3 4.5 1.8V19a1.5 1.5 0 0 1-1.5 1.5A16.5 16.5 0 0 1 3.5 5 1.5 1.5 0 0 1 5 3.5z"/></svg>031-395-1580</a>
       <a class="btn btn--dark btn--sm" href="https://booking.naver.com/booking/13/bizes/191576" target="_blank" rel="noopener">예약하기</a>
-      <button class="menu-btn" type="button" aria-label="전체 메뉴" data-open-overlay><span></span><span></span><span></span></button>
+      <a class="header__map" href="location.html" aria-label="오시는 길"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11.2A6.5 6.5 0 0 1 12 3.3a6.5 6.5 0 0 1 6.5 6.5C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/></svg></a>
+      <button class="menu-btn" type="button" aria-controls="overlay" aria-haspopup="dialog" aria-label="전체 메뉴" data-open-overlay><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
@@ -62,12 +64,16 @@
   <div class="container">
     <div class="footer__bar">
       <a href="index.html" class="logo" aria-label="세레니끄 산본점 홈"><span class="logo__mark"></span><span class="logo__text"><span class="logo__tag">Everyday Esthetic</span><span class="logo__name">CELLENIQUE</span></span><span class="logo__branch">SANBON</span></a>
-      <nav class="footer__links" aria-label="주요 카테고리"><a href="brand.html">세레니끄 소개</a><a href="programs.html">관리 프로그램</a><a href="homecare.html">홈케어 화장품</a><a href="event.html">이벤트</a><a href="sns.html">SNS</a><a href="faq.html">문의사항</a></nav>
+      <a class="footer__map" href="location.html"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11.2A6.5 6.5 0 0 1 12 3.3a6.5 6.5 0 0 1 6.5 6.5C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/></svg> 오시는 길</a>
     </div>
     <div class="footer__meta">
       <div class="footer__info">
-        <p><b>세레니끄 산본점</b> · 경기도 군포시 산본천로 43-6 한숲스포츠센터 B1</p>
-        <p><b>TEL</b>031-395-1580 &nbsp;&nbsp; <b>E-MAIL</b>cellclinic7@naver.com &nbsp;&nbsp; <b>HOURS</b>평일 11:00–21:00 · 토/공휴일 10:00–19:00</p>
+        <p><b>세레니끄 산본점</b> <span>경기도 군포시 산본천로 43-6 한숲스포츠센터 B1</span></p>
+        <p class="footer__contact">
+          <span><b>TEL</b><a href="tel:031-395-1580">031-395-1580</a></span>
+          <span><b>E-MAIL</b><a href="mailto:cellclinic7@naver.com">cellclinic7@naver.com</a></span>
+          <span><b>HOURS</b>평일 11:00–21:00 · 토/공휴일 10:00–19:00</span>
+        </p>
       </div>
       <div class="footer__sns">
         <a href="https://blog.naver.com/bisilclub" target="_blank" rel="noopener" aria-label="네이버 블로그"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8.5 15.5v-7l7 7v-7"/></svg></a>
@@ -82,15 +88,15 @@
   </div>
 </footer>
 
-<div class="dock">
+<nav class="dock" aria-label="빠른 문의 및 예약">
   <button class="dock__btn dock__btn--quick" type="button" data-open-overlay data-tip="바로가기" aria-label="전체 메뉴 바로가기"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7"/><rect x="13.5" y="3.5" width="7" height="7"/><rect x="3.5" y="13.5" width="7" height="7"/><rect x="13.5" y="13.5" width="7" height="7"/></svg></button>
-  <a class="dock__btn dock__btn--kakao" href="https://pf.kakao.com/_lnxkKxb/chat" target="_blank" rel="noopener" data-tip="카카오톡 상담" aria-label="카카오톡 상담"><img src="assets/img/btn-kakao.png" alt=""></a>
-  <a class="dock__btn dock__btn--naver" href="https://booking.naver.com/booking/13/bizes/191576" target="_blank" rel="noopener" data-tip="네이버 예약" aria-label="네이버 예약"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></a>
-  <a class="dock__btn dock__btn--tel" href="tel:031-395-1580" data-tip="전화 연결" aria-label="전화 연결"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.6 6.6l1.4-2.3 4.5 1.8V19a1.5 1.5 0 0 1-1.5 1.5A16.5 16.5 0 0 1 3.5 5 1.5 1.5 0 0 1 5 3.5z"/></svg></a>
-  <button class="dock__top" type="button" aria-label="맨 위로">TOP</button>
-</div>
+  <a class="dock__btn dock__btn--tel" href="tel:031-395-1580" data-tip="전화 문의" aria-label="전화 문의"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.6 6.6l1.4-2.3 4.5 1.8V19a1.5 1.5 0 0 1-1.5 1.5A16.5 16.5 0 0 1 3.5 5 1.5 1.5 0 0 1 5 3.5z"/></svg><span>전화 문의</span></a>
+  <a class="dock__btn dock__btn--kakao" href="https://pf.kakao.com/_lnxkKxb/chat" target="_blank" rel="noopener" data-tip="카카오톡 상담" aria-label="카카오톡 상담"><img src="assets/img/btn-kakao.png" alt=""><span>카톡 상담</span></a>
+  <a class="dock__btn dock__btn--naver" href="https://booking.naver.com/booking/13/bizes/191576" target="_blank" rel="noopener" data-tip="네이버 예약" aria-label="네이버 예약"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>네이버 예약</span></a>
+  <button class="dock__top" type="button" aria-label="맨 위로"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg> TOP</button>
+</nav>
 
-<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="카테고리 바로가기">
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="카테고리 바로가기" aria-hidden="true">
   <div class="container">
     <div class="overlay__top"><a href="index.html" class="logo" aria-label="세레니끄 산본점 홈"><span class="logo__mark"></span><span class="logo__text"><span class="logo__tag">Everyday Esthetic</span><span class="logo__name">CELLENIQUE</span></span><span class="logo__branch">SANBON</span></a><button class="overlay__close" type="button" aria-label="닫기" data-close-overlay></button></div>
     <div class="overlay__body">
@@ -99,23 +105,23 @@
         <div class="omenu__item">
           <div class="omenu__row">
             <a class="omenu__main" href="brand.html"><span class="omenu__num">01</span><span><b>세레니끄 소개</b><small>About Cellenique</small></span></a>
-            <button class="omenu__toggle" type="button" data-omenu-toggle aria-expanded="false" aria-label="세레니끄 소개 세부 메뉴 펼치기">세부 메뉴 <svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <button class="omenu__toggle" type="button" data-omenu-toggle aria-expanded="false" aria-label="세레니끄 소개 세부 메뉴">세부 메뉴 <svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
           </div>
-          <div class="omenu__sub"><div><div class="omenu__sub-inner"><a class="omenu__hub" href="brand.html">세레니끄 소개 전체 보기 <svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="about.html">브랜드 스토리<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="history.html">연혁<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="location.html">오시는 길<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div>
+          <div class="omenu__sub" inert><div><div class="omenu__sub-inner"><a class="omenu__hub" href="brand.html">세레니끄 소개 전체 보기 <svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="about.html">브랜드 스토리<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="history.html">연혁<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="location.html">오시는 길<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div>
         </div>
         <div class="omenu__item">
           <div class="omenu__row">
             <a class="omenu__main" href="programs.html"><span class="omenu__num">02</span><span><b>관리 프로그램</b><small>Care Programs</small></span></a>
-            <button class="omenu__toggle" type="button" data-omenu-toggle aria-expanded="false" aria-label="관리 프로그램 세부 메뉴 펼치기">세부 메뉴 <svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <button class="omenu__toggle" type="button" data-omenu-toggle aria-expanded="false" aria-label="관리 프로그램 세부 메뉴">세부 메뉴 <svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
           </div>
-          <div class="omenu__sub"><div><div class="omenu__sub-inner"><a class="omenu__hub" href="programs.html">관리 프로그램 전체 보기 <svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="program-face.html">얼굴관리<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="program-body.html">바디순환관리<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="program-total.html">얼굴·바디 종합관리<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="program-slim.html">슬림바디관리<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="program-maternity.html">산전·산후관리<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="program-wedding.html">스페셜 웨딩케어<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div>
+          <div class="omenu__sub" inert><div><div class="omenu__sub-inner"><a class="omenu__hub" href="programs.html">관리 프로그램 전체 보기 <svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="program-face.html">얼굴관리<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="program-body.html">바디순환관리<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="program-total.html">얼굴·바디 종합관리<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="program-slim.html">슬림바디관리<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="program-maternity.html">산전·산후관리<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="program-wedding.html">스페셜 웨딩케어<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div>
         </div>
         <div class="omenu__item">
           <div class="omenu__row">
             <a class="omenu__main" href="homecare.html"><span class="omenu__num">03</span><span><b>홈케어 화장품</b><small>Homecare Cosmetics</small></span></a>
-            <button class="omenu__toggle" type="button" data-omenu-toggle aria-expanded="false" aria-label="홈케어 화장품 세부 메뉴 펼치기">세부 메뉴 <svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <button class="omenu__toggle" type="button" data-omenu-toggle aria-expanded="false" aria-label="홈케어 화장품 세부 메뉴">세부 메뉴 <svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
           </div>
-          <div class="omenu__sub"><div><div class="omenu__sub-inner"><a class="omenu__hub" href="homecare.html">홈케어 화장품 전체 보기 <svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="homecare-basic.html">베이직 라인<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="homecare-functional.html">고기능성 라인<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="homecare-premium.html">프리미엄 라인<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div>
+          <div class="omenu__sub" inert><div><div class="omenu__sub-inner"><a class="omenu__hub" href="homecare.html">홈케어 화장품 전체 보기 <svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="homecare-basic.html">베이직 라인<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="homecare-functional.html">고기능성 라인<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="homecare-premium.html">프리미엄 라인<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div>
         </div>
         <div class="omenu__item">
           <div class="omenu__row">
@@ -143,19 +149,21 @@
     </div>
   </div>
 </div>
-<div class="lightbox" id="lightbox" aria-hidden="true"><button class="lightbox__close" type="button" aria-label="닫기"></button><img alt="상세 이미지"></div>
-<div class="pmodal" id="pmodal" role="dialog" aria-modal="true" aria-hidden="true">
+<div class="lightbox" id="lightbox" role="dialog" aria-label="상세 이미지" aria-modal="true" aria-hidden="true"><button class="lightbox__close" type="button" aria-label="닫기"></button><img alt="상세 이미지"></div>
+<div class="pmodal" id="pmodal" aria-labelledby="product-title" role="dialog" aria-modal="true" aria-hidden="true">
   <div class="pmodal__box">
     <button class="pmodal__close" type="button" aria-label="닫기" data-close-pmodal></button>
-    <div class="pmodal__img"><img alt=""></div>
-    <div class="pmodal__body">
-      <span class="pmodal__vol"></span>
-      <h3 class="pmodal__name"></h3>
-      <p class="pmodal__desc"></p>
-      <div class="pmodal__price"><span class="m"></span><del class="n"></del></div>
-      <div class="pmodal__btns">
-        <a class="btn btn--wine btn--sm" href="https://smartstore.naver.com/beauticlinic" target="_blank" rel="noopener">스마트스토어 구매 <svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn--line btn--sm" href="https://pf.kakao.com/_lnxkKxb/chat" target="_blank" rel="noopener">카카오톡 제품 문의</a>
+    <div class="pmodal__content">
+      <div class="pmodal__img"><img alt=""></div>
+      <div class="pmodal__body">
+        <span class="pmodal__vol"></span>
+        <h3 class="pmodal__name" id="product-title"></h3>
+        <p class="pmodal__desc"></p>
+        <div class="pmodal__price"><span class="m"></span><del class="n"></del></div>
+        <div class="pmodal__btns">
+          <a class="btn btn--wine btn--sm" href="https://smartstore.naver.com/beauticlinic" target="_blank" rel="noopener">스마트스토어 구매 <svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn--line btn--sm" href="https://pf.kakao.com/_lnxkKxb/chat" target="_blank" rel="noopener">카카오톡 제품 문의</a>
+        </div>
       </div>
     </div>
   </div>
