@@ -77,9 +77,30 @@
   /* header solid on scroll */
   var header = document.querySelector('.header');
   var topBtn = document.querySelector('.dock__top');
+  var desktopHeader = window.matchMedia('(min-width: 961px)');
+  // Move the same picker so the selected language survives viewport changes.
+  var picker = language.closest('.dock__language');
+  var mobileSlot = picker.nextElementSibling;
+  var desktopSlot = header.querySelector('.header__map');
+  function placeLanguage() {
+    (desktopHeader.matches ? desktopSlot : mobileSlot).before(picker);
+  }
+  placeLanguage();
+  desktopHeader.addEventListener('change', placeLanguage);
+  desktopHeader.addEventListener('change', onScroll);
+  if (header) {
+    header.addEventListener('focusin', onScroll);
+    header.addEventListener('focusout', function () { requestAnimationFrame(onScroll); });
+  }
+
   function onScroll() {
     var y = window.scrollY;
-    if (header) header.classList.toggle('is-solid', y > 40);
+    if (header) {
+      header.classList.toggle('is-solid', y > 40);
+      // Keep keyboard navigation visible while the header has focus.
+      var hidden = desktopHeader.matches && y > 0 && !header.querySelector(':focus-visible');
+      document.documentElement.classList.toggle('header-hidden', hidden);
+    }
     if (topBtn) topBtn.classList.toggle('is-show', y > 120);
   }
   window.addEventListener('scroll', onScroll, { passive: true });

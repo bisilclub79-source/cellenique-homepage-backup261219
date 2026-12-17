@@ -490,13 +490,13 @@ def header(cur):
     %s
     <nav aria-label="주 메뉴"><ul class="gnb">%s</ul></nav>
     <div class="header__util">
-      <a class="header__tel" href="tel:%s">%s%s</a>
+      <span class="header__tel">%s%s</span>
       <a class="btn btn--dark btn--sm" href="%s" target="_blank" rel="noopener">예약하기</a>
       <a class="header__map" href="location.html" aria-label="오시는 길">%s</a>
       <button class="menu-btn" type="button" aria-controls="overlay" aria-haspopup="dialog" aria-label="전체 메뉴" data-open-overlay><span></span><span></span><span></span></button>
     </div>
   </div>
-</header>''' % (logo(), ''.join(items), SITE['tel'], icon('phone'), SITE['tel'], SITE['booking'], icon('location'))
+</header>''' % (logo(), ''.join(items), icon('phone'), SITE['tel'], SITE['booking'], icon('location'))
 
 
 def overlay():
