@@ -715,9 +715,9 @@ body.is-home .header:not(.is-solid) { background: var(--white); }
 .prod__body {
   font-feature-settings: "lnum" 1; padding: 28px 30px 32px; display: flex; flex-direction: column; flex: 1; }
 .prod__body h3 { font-family: var(--serif-ko); font-size: 21px; font-weight: 500; letter-spacing: -0.03em; }
-.prod__body p { margin-top: 12px; font-size: 14.5px; color: var(--ink-soft); line-height: 1.7; }
+.prod__body p { margin-bottom: 18px; overflow-wrap: anywhere; font-size: 14.5px; color: var(--ink-soft); line-height: 1.7; }
 .prod__price { margin-top: auto; padding-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; border-top: 1px solid var(--line); }
-.prod__body h3 { margin-bottom: 18px; }
+.prod__body h3 { margin-bottom: 8px; }
 .prod__price .m { font-family: var(--serif-en); font-size: 25px; color: var(--wine); font-weight: 600; }
 .prod__price .m small { font-family: var(--sans); font-size: 12px; font-weight: 500; margin-right: 6px; color: var(--ink-soft); }
 .prod--btn { text-align: left; border: 1px solid var(--line); cursor: pointer; width: 100%; }
@@ -1279,6 +1279,7 @@ main:has(#slim-gallery:target, #channels:target) #skin-gallery { display: none; 
   .prod__img { aspect-ratio: 1; padding: 22px 14px 10px; }
   .prod__img img { position: absolute; width: 80%; height: 77%; object-fit: contain; bottom: 6%; }
   .prod__vol { left: 10px; top: 5px; font-size: 13px; }
+  .prod__body p { font-size: 13px; line-height: 1.55; margin-bottom: 12px; }
   .prod__body { padding: 12px; width: 100%; }
   .prod__body h3 { font: 500 14px/1.45 var(--sans); margin-bottom: 8px; }
   .prod__price { padding: 0; border: 0; line-height: 1.4; gap: 0; }
