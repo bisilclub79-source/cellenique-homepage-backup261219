@@ -12,6 +12,15 @@ app.disable('x-powered-by');
 app.use('/assets', express.static(path.join(ROOT_DIR, 'assets')));
 app.use('/assets', (_req, res) => res.status(404).end());
 
+// Explicit allowlist for crawler files, without exposing project sources.
+for (const file of ['robots.txt', 'sitemap.xml']) {
+  app.get('/' + file, (_req, res) => res.sendFile(path.join(ROOT_DIR, file)));
+}
+app.get('/index.html', (req, res) => {
+  const query = req.originalUrl.indexOf('?');
+  res.redirect(301, '/' + (query < 0 ? '' : req.originalUrl.slice(query)));
+});
+
 // Allow only root and .html pages from the project root
 app.use((req, res, next) => {
   if (req.method !== 'GET' && req.method !== 'HEAD') {

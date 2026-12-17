@@ -191,6 +191,76 @@
   }
   initHero();
 
+  /* The two sides of each example remain aligned when viewed individually. */
+  function initGallery() {
+    var viewer = document.querySelector('.skin-viewer');
+    if (!viewer) return;
+    var cards = [];
+    var photo = viewer.querySelector('.skin-photo');
+    var image = photo.querySelector('img');
+    var modes = viewer.querySelectorAll('.skin-mode button');
+    var index = 0;
+    function syncGalleryTab() {
+      var links = document.querySelectorAll('.subnav a[href^="#"]');
+      var current = Array.from(links).find(function (link) { return link.hash === location.hash; });
+      links.forEach(function (link) {
+        var active = link === (current || links[0]);
+        link.classList.toggle('is-current', active);
+        if (active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+      if (viewer.open) viewer.close();
+    }
+    syncGalleryTab();
+    window.addEventListener('hashchange', syncGalleryTab);
+    function setView(mode) {
+      photo.dataset.view = mode;
+      modes.forEach(function (btn) {
+        btn.setAttribute('aria-pressed', String(btn.dataset.view === mode));
+      });
+    }
+    function showExample(i) {
+      index = (i + cards.length) % cards.length;
+      var card = cards[index];
+      var thumb = card.querySelector('img');
+      var labels = card.querySelectorAll('.skin-labels span');
+      photo.querySelectorAll('.skin-labels span').forEach(function (label, side) {
+        label.textContent = labels[side].textContent;
+        modes[side + 1].textContent = labels[side].textContent;
+      });
+      image.src = thumb.src;
+      image.alt = thumb.alt;
+      viewer.querySelector('.skin-index').textContent = (index + 1) + ' / ' + cards.length;
+      viewer.querySelector('h3').textContent = card.querySelector('h3').textContent;
+      viewer.querySelector('p').textContent = card.querySelector('p').textContent;
+      viewer.scrollTop = 0;
+    }
+    document.querySelectorAll('.skin-card').forEach(function (card) {
+      card.querySelector('button').addEventListener('click', function () {
+        setView('pair');
+        cards = Array.from(card.closest('.skin-grid').querySelectorAll('.skin-card'));
+        showExample(cards.indexOf(card));
+        viewer.showModal();
+        body.classList.add('panel-open');
+      });
+    });
+    modes.forEach(function (btn) {
+      btn.addEventListener('click', function () { setView(btn.dataset.view); });
+    });
+    viewer.querySelectorAll('[data-dir]').forEach(function (btn) {
+      btn.addEventListener('click', function () { showExample(index + Number(btn.dataset.dir)); });
+    });
+    viewer.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') showExample(index - 1);
+      if (e.key === 'ArrowRight') showExample(index + 1);
+    });
+    viewer.addEventListener('click', function (e) {
+      if (e.target === viewer || e.target.closest('.overlay__close')) viewer.close();
+    });
+    viewer.addEventListener('close', function () { body.classList.remove('panel-open'); });
+  }
+  initGallery();
+
   /* Course buttons and the compact detail tabs control the same panels. */
   function showCourse(i) {
     document.querySelectorAll('[data-course]').forEach(function (b) {
@@ -334,6 +404,11 @@
           history.replaceState({ subnavSwap: true, scrollY: window.scrollY }, '', window.location.href);
         }
 
+        // Keep the document head in sync with the HTML served at the new URL.
+        document.head.querySelectorAll('[data-seo]').forEach(function (node) { node.remove(); });
+        doc.head.querySelectorAll('[data-seo]').forEach(function (node) {
+          document.head.appendChild(document.importNode(node, true));
+        });
         titles.title = doc.title;
         titles.description = doc.querySelector('meta[name="description"]').content;
         localize(newMain);
@@ -371,6 +446,7 @@
           history.pushState({ subnavSwap: true, scrollY: targetY }, '', url);
         }
 
+        document.dispatchEvent(new Event('sanbon:page'));
         centerCurrentSubTab(savedSubLeft, true);
         observeReveals(true);
 

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cellenique-sanbon-preview.lovablearia5.chatgpt.site/sitemap.xml

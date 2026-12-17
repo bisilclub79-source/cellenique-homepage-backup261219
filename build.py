@@ -4,6 +4,7 @@ CELLENIQUE SANBON — static site generator (Step-by-step progressive hierarchy)
 Run:  python build.py   -> writes all *.html files next to this script.
 """
 import os, html
+import seo
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 E = html.escape
@@ -16,7 +17,6 @@ SITE = {
     'tel': '031-395-1580',
     'email': 'cellclinic7@naver.com',
     'addr': '경기도 군포시 산본천로 43-6 한숲스포츠센터 B1',
-    'addr2': '(군포시 광정로 11 · 한숲스포츠센터 지하 1층 운동센터)',
     'hours': [('평 일', '오전 11:00 – 오후 9:00'), ('토요일 · 공휴일', '오전 10:00 – 오후 7:00')],
     'parking': '건물 전용 주차장 · 관리 시간 동안 3시간 무료 주차',
     'kakao': 'https://pf.kakao.com/_lnxkKxb/chat',
@@ -39,8 +39,8 @@ CATEGORIES = [
      '관리 효과를 일상에서도 이어가는 에스테틱 전용 화장품입니다.', '베이직 · 고기능성 · 프리미엄 라인'),
     ('event', 'event.html', '이벤트', 'Monthly Event', 'event', 'hero3.webp',
      '매월 준비되는 산본점 특별 프로모션과 멤버십 혜택을 확인하세요.', '이달의 프로모션 · 멤버십 상시 혜택'),
-    ('sns', 'sns.html', 'SNS', 'Official Channels', 'sns', 'hero3.webp',
-     '블로그, 유튜브, 인스타그램에서 산본점의 새로운 소식을 만나보세요.', '블로그 · 유튜브 · 인스타그램'),
+    ('gallery', 'sns.html', '갤러리', 'Gallery', 'gallery', 'hero3.webp',
+     '피부 고민별 관리와 슬리밍 전후의 모습을 비교해 보세요.', '피부 관리 · 슬리밍'),
     ('inquiry', 'faq.html', '문의사항', 'Inquiry & FAQ', 'faq', 'hero2.webp',
      '1:1 상담 및 예약 방법과 고객님들이 자주 묻는 질문을 모았습니다.', '1:1 상담 · 예약 안내 · 자주 묻는 질문'),
 ]
@@ -91,7 +91,7 @@ IC = {
     'functional': '<path d="M9.5 3h5M10.5 3v5.5L5.5 18a2 2 0 0 0 1.8 3h9.4a2 2 0 0 0 1.8-3l-5-9.5V3"/><path d="M7.6 14.5h8.8"/>',
     'premium': '<path d="M11.5 12V9.6c0-1.4-1.8-1.7-1.8-3.4h-5c0 1.7-1.8 2-1.8 3.4V20a1 1 0 0 0 1 1h4.6M4.7 6.2V4.5h5v1.7m-2.5-2V2h5v1M10.5 14h11v2.5h-11zM11 16.5V20a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-3.5"/><path class="accent" d="M3 11h8.4M3 17.8h5.3M17.7 4.4c-1 1.9-2.2 3.2-2.2 4.4a2.2 2.2 0 0 0 4.4 0c0-1.2-1.2-2.5-2.2-4.4Z"/>',
     'faq': '<path d="M10.3 3.3c-4.6 0-8.1 2.8-8.1 6.5 0 2.2 1.2 4 3.3 5.2l-.9 3.5 4.1-2.4 1.6.1c4.7 0 8.1-2.9 8.1-6.4 0-3.7-3.4-6.5-8.1-6.5Z"/><path d="M20.5 11.6a4.8 4.8 0 0 1-1 7l.7 2.9-3.5-1.9c-2.7.4-5-.1-6.4-1.6"/><path class="accent" stroke-width="1.6" d="M6.8 9.9h.1m3.4 0h.1m3.4 0h.1"/>',
-    'sns': '<rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.6"/><circle class="accent" cx="17.4" cy="6.7" r=".65"/>',
+    'gallery': '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 16 5-5 4 4 5-6 6 7"/><circle class="accent" cx="10.5" cy="8.5" r="1.5"/>',
     'event': '<path d="M2.8 8.4h18.4v3.5H2.8zM4.4 12v9h15.2v-9M12 8.4c0-6.7-6.8-7.8-6.8-3.5C5.2 7.5 9 8 12 8.4Zm0 0c0-6.7 6.8-7.8 6.8-3.5 0 2.6-3.8 3.1-6.8 3.5Z"/><path class="accent" d="M10.6 8.6V21m2.8-12.4V21"/>',
     'arrow': '<path d="M5 12h14M13 6l6 6-6 6"/>',
     'pause': '<path stroke-width="2.8" d="M8 6v12M16 6v12"/>',
@@ -125,6 +125,11 @@ def icon(name, cls=''):
 # =========================================================
 # DATA — programs
 # =========================================================
+# Aroma and slimming share the same coverage at each duration.
+BODY_BACK = ['하체 후면(발바닥부터)', '상체 후면(목·어깨까지)']
+BODY_90 = BODY_BACK + ['상체 전면']
+BODY_120 = BODY_90 + ['하체 전면']
+
 PROGRAMS = {
     'program-face.html': {
         'title': '얼굴관리', 'menu': '얼굴관리 (목·가슴 포함)', 'en': 'Facial Care', 'card': 'prog-face.webp',
@@ -134,28 +139,40 @@ PROGRAMS = {
         'from': '회원 7만원~',
         'cols': ['1회 이용가', '회원가'],
         'courses': [
-            dict(name='기초유지관리', en='Basic Care', price=['8만원', '7만원'], time='40분', sheet='face-1.jpg',
+            dict(name='기초유지관리', en='Basic Care', price=['8만원', '7만원'], time='50분', sheet='face-1.jpg',
                  rec='현재는 좋지만 꾸준히 기초관리를 하실 분',
                  kw=['건강한 피부 유지', '노화예방', '피로회복'],
-                 desc='건강한 피부 유지를 위한 기초 보습 케어 프로그램으로, 꾸준한 관리를 통해 피부 노화의 속도를 늦추고 더욱 생기 있는 피부를 유지할 수 있게 도와 드립니다.',
+                 desc=(
+                     '세안 후 볼이 살짝 당기거나 유독 화장이 들뜨는 날이 있죠. 평소 피부에 큰 고민이 없다면, 기초유지관리로 들뜬 각질을 정돈하고 수분을 보충해 매끄러운 피부결을 지켜 보세요.',
+                     '먼저 피부 상태를 살핀 뒤 효소 필링으로 들뜬 각질을 부드럽게 정돈합니다. 얼굴 순환 관리에 이어 고보습 콜라겐 마스크로 수분을 채우고, 긴장하기 쉬운 목까지 부드럽게 풀어드립니다.',
+                 ),
                  steps=['클렌징', '피부진단', '효소필링', '활성강화 사전 부스터', '페이스 순환관리', '고보습 콜라겐마스크', '넥 림프관리', '마무리(토너, 크림, 선에센스)'],
                  icons=['수분 관리', '피부결 정리']),
             dict(name='맞춤개선관리', en='Custom Solution', price=['11만원', '9만원'], time='1시간', sheet='face-2.jpg',
-                 rec='요즘 피부가 많이 안 좋아져서 고민인 분',
-                 kw=['건조·칙칙', '주름·탄력', '미백·잡티', '민감·자극', '트러블'],
-                 desc='건조함, 주름, 탄력 저하, 붉은 피부 등 피부 전반적인 고민 개선에 도움을 주는 집중 케어입니다. 피부 진피층까지 흡수되는 코리아나만의 특화 제품과 숙련된 리프팅 테크닉으로 건강한 피부 회복을 도와드립니다.',
+                 rec='계절이나 컨디션에 따라 달라지는 피부 고민을 함께 관리하고 싶은 분',
+                 kw=['미백', '탄력', '보습', '진정', '트러블'],
+                 desc=(
+                     '맞춤개선관리는 피부 타입과 계절, 그날의 피부 컨디션을 종합적으로 살피는 피부 맞춤 전문관리입니다. 미백·탄력·보습·트러블·진정 중 지금 내 피부에 필요한 관리를 함께 정합니다.',
+                     '같은 피부라도 환절기에 볼이 붉고 당기는 날은 진정과 보습을, 피지가 늘고 턱에 트러블이 올라오는 날은 피지와 각질 관리를 우선합니다. 부위별 민감도에 맞춰 필링 강도를 조절하고, 칙칙한 피부 톤이나 탄력 저하 등 함께 고민되는 부분에 맞춰 앰플을 고릅니다.',
+                 ),
                  steps=['클렌징', '피부진단', '피부타입별 필링', '활성강화 사전 부스터', '페이스 리프팅관리', '피부타입별 맞춤앰플', '고보습 콜라겐마스크', '가슴 데콜테', '넥 림프관리', '마무리(토너, 크림, 선에센스)'],
-                 icons=['미백/보습', '탄력/리프팅', '진정/시술 후', '트러블(홍조·여드름·블랙헤드)']),
+                 icons=['피부 타입', '계절 변화', '당일 컨디션', '맞춤 앰플']),
             dict(name='작은얼굴관리', en='Small Face', price=['13만원', '11만원'], time='1시간', sheet='face-3.jpg',
                  rec='작고 부드러운 입체 라인을 갖고 싶은 분',
                  kw=['피부관리 & 작은얼굴', '비대칭관리'],
-                 desc='얼굴의 부기와 노폐물 배출을 도와 한층 가벼워진 페이스라인, 목 · 어깨 · 등의 긴장을 풀어 얼굴선의 균형과 입체감을 주는 프로그램입니다. 뭉친 근육과 림프 순환을 케어해 매끄럽고 탄력 있는 얼굴 라인 완성을 도와드립니다.',
+                 desc=(
+                     '아침마다 얼굴이 잘 붓거나 사진에서 양쪽 턱선이 다르게 보여 신경 쓰인다면 작은얼굴관리를 권해드립니다. 볼에서 턱으로 이어지는 선과 목, 어깨의 긴장을 함께 살피며 얼굴 윤곽을 중심으로 관리합니다.',
+                     '저자극 필링 후에는 얼굴의 자연스러운 곡선을 따라 손으로 부드럽게 풀어드립니다. 피부 타입에 맞는 앰플과 고보습 콜라겐 마스크를 더해 윤곽과 보습을 함께 관리합니다.',
+                 ),
                  steps=['클렌징', '피부진단', '스페셜 저자극 필링', '활성강화 사전 부스터', '특수 윤곽라인 관리', '피부타입별 맞춤앰플', '고보습 콜라겐마스크', '가슴 데콜테', '넥 림프관리', '마무리(토너, 크림, 선에센스)'],
                  icons=['작은 얼굴', '화이트닝', 'V리프팅', '탄력/리프팅']),
             dict(name='윤곽스페셜', en='Contour Special', price=['16만원', '13만원'], time='1시간 10분', sheet='face-4.jpg',
                  rec='생기 있고 볼륨감 있는 얼굴을 원하시는 분',
                  kw=['피부관리 & 작은얼굴', '꺼진 부위 볼륨업', '주름관리'],
-                 desc='시간의 흐름으로 인한 볼륨 꺼짐, 탄력 저하, 얼굴 비대칭 등 복합적인 고민을 효과적으로 케어해주는 프로그램입니다. 작은 얼굴, 동안 얼굴, 피부 톤 개선, V라인 리프팅을 위한 특수 테크닉으로 눈에 띄는 변화를 경험하실 수 있습니다.',
+                 desc=(
+                     '사진 속 앞볼이 예전보다 밋밋해 보이거나 턱선이 흐릿해 보여 고민이신가요? 윤곽스페셜은 볼의 입체감과 턱선의 탄력을 함께 살피며 리프팅과 윤곽 관리를 병행합니다.',
+                     '저자극 필링으로 피부결을 정돈한 뒤 얼굴 전체에 리프팅 관리를 진행합니다. 이어 볼에서 턱 끝까지 얼굴선을 따라 윤곽을 세심하게 다듬습니다. 고영양 시트 마스크로 피부에 촉촉함을 더하고 목과 쇄골 주변의 긴장까지 부드럽게 풀어드립니다.',
+                 ),
                  steps=['클렌징', '피부진단', '스페셜 저자극 필링', '활성강화 사전 부스터', '페이스 리프팅관리', '특수 윤곽라인 관리', '고영양 시트마스크', '가슴 데콜테', '넥 림프관리', '마무리(토너, 크림, 선에센스)'],
                  icons=['꺼짐 볼륨업', '화이트닝', 'V리프팅', '작은 얼굴']),
         ],
@@ -163,70 +180,112 @@ PROGRAMS = {
     'program-body.html': {
         'title': '바디순환관리', 'menu': '바디순환관리', 'en': 'Aroma Body', 'card': 'prog-body.webp',
         'headline': '지친 일상 속, 전문가의 손끝으로<br>깊은 <em>이완</em>을 선사하는 힐링 테라피',
-        'lead': '피부에 좋은 오일과 1:1 수기 림프순환 케어. 부분 집중부터 전신까지, 원하시는 코스를 선택해 상세 내용을 확인하세요.',
-        'short': '피부에 좋은 오일과 전문가의 손끝으로 깊은 이완을 선사하는 아로마 힐링 테라피.',
+        'lead': '어깨가 뭉치거나 다리가 붓고 근육이 뻐근할 때, 아로마 오일과 부드러운 손길로 긴장을 풀어드립니다. 모든 코스에서 발바닥부터 목과 어깨까지 관리하며, 코스에 따라 앞쪽 관리 범위가 달라집니다.',
+        'short': '아로마 오일과 수기 관리로 뭉친 어깨와 붓고 무거운 다리를 부드럽게 풀어드립니다.',
         'from': '회원 9만원~',
         'cols': ['1회 이용가', '회원가'],
         'courses': [
             dict(name='아로마 부분집중 50', en='Aroma Focus 50', price=['11만원', '9만원'], time='50분', sheet='body-1.jpg',
-                 rec='짧은 시간 안에 불편한 부위를 빠르게 해소하고 싶은 분', kw=['부분 집중', '빠른 피로 해소'],
-                 desc='시간 내 하체, 상체 전신관리가 가능하지만 딱 필요한 부위를 골라 집중 케어를 추천드립니다. 제한된 시간 내에 확실한 릴렉싱으로 피로를 빠르게 풀어드립니다.',
-                 steps=['하체 후면관리', '상체 후면관리 또는 특정 부위 집중케어'], icons=['상체 관리', '허벅지', '복부', '종아리']),
+                 rec='몸 뒷면을 고루 풀고 특히 뭉친 곳에 집중하고 싶은 분',
+                 kw=['후면 관리', '부위 집중', '근육 이완'],
+                 desc=(
+                     '하루 종일 마우스를 잡고 일한 날에는 한쪽 어깨가 유난히 뭉치고, 오래 서서 손님을 맞은 날에는 종아리가 묵직할 때가 있습니다.',
+                     '아로마 오일로 발바닥부터 다리 뒤쪽과 등을 거쳐 목과 어깨까지 몸의 뒷면을 관리합니다. 뒷면 전체를 고루 풀어드리되, 유독 뭉친 곳이 있다면 그 부위를 집중적으로 관리하는 것을 추천합니다.',
+                 ),
+                 steps=BODY_BACK,
+                 icons=['발바닥', '종아리', '등', '목·어깨']),
             dict(name='아로마 전신 90', en='Aroma Full 90', price=['18만원', '15만원'], time='1시간 30분', sheet='body-2.jpg',
-                 rec='정체된 몸의 혈류와 림프의 흐름을 원활하게, 깊은 이완과 회복이 필요한 분', kw=['후면 집중', '근육 이완', '건강 회복'],
-                 desc='등, 허리, 다리까지 꼼꼼하게 풀어주는 후면 집중 관리! 긴장된 근육을 부드럽게 이완해 일상의 피로를 가볍게 하고 건강 회복을 도와드립니다.',
-                 steps=['하체 후면관리', '상체 후면관리 또는 필요한 부위 집중관리'], icons=['상체 관리', '하체 관리', '복부', '종아리']),
+                 rec='다리 뒤쪽부터 등과 상체 앞쪽까지 관리받고 싶은 분',
+                 kw=['하체 후면', '상체 후면', '상체 전면'],
+                 desc=(
+                     '장거리 운전을 마치고 차에서 내릴 때 다리가 무겁고 허리가 뻣뻣하신가요? 한참 운전대를 잡고 있다 보면 어깨가 앞으로 말려 기지개를 켤 때 가슴 앞쪽까지 당기는 날이 있습니다.',
+                     '발바닥과 다리 뒤쪽부터 시작해 허리와 등, 목과 어깨까지 아로마 오일로 천천히 풀어드립니다. 이어서 편하게 돌아누우시면 복부를 비롯한 상체 앞쪽까지 함께 관리해 드립니다.',
+                 ),
+                 steps=BODY_90,
+                 icons=['다리 뒤쪽', '등', '목·어깨', '복부']),
             dict(name='아로마 전신 120', en='Aroma Full 120', price=['27만원', '22만원'], time='2시간', sheet='body-3.jpg',
-                 rec='상체·하체, 전면·후면까지 꼼꼼한 관리로 깊은 이완을 원하시는 분', kw=['전신 케어', '노폐물 관리', '깊은 휴식'],
-                 desc='상체부터 하체, 전면과 후면까지 전신을 빈틈없이 케어해 드리는 깊이 있는 힐링 프로그램입니다. 시간이 흐를수록 쌓이는 피로를 풀어주고, 노폐물 관리까지 도와주는 진짜 쉼과 회복을 경험하실 수 있습니다.',
-                 steps=['하체 후면관리', '상체 후면관리', '상체 전면관리 또는 필요한 부위 집중관리'], icons=['상체 관리', '하체 관리', '복부', '종아리']),
+                 rec='다리 앞쪽까지 온몸을 여유 있게 관리받고 싶은 분',
+                 kw=['전신 앞뒤', '다리 앞쪽', '깊은 휴식'],
+                 desc=(
+                     '배낭을 메고 한참 걸은 다음 날, 계단을 내려갈 때마다 허벅지 앞쪽이 뻐근하신가요? 배낭 끈이 닿았던 어깨도 뭉치고 발까지 부어 평소 신던 신발이 꽉 끼는 날이 있습니다.',
+                     '상체와 하체의 앞뒤를 모두 관리합니다. 발바닥부터 다리 뒤쪽과 등을 거쳐 목과 어깨까지 아로마 오일로 풀어드린 뒤, 돌아누우시면 상체 앞쪽은 물론 허벅지를 비롯한 다리 앞쪽까지 천천히 관리해 드립니다.',
+                 ),
+                 steps=BODY_120,
+                 icons=['상체 앞뒤', '하체 앞뒤', '목·어깨', '다리 앞쪽']),
         ],
     },
     'program-total.html': {
         'title': '얼굴·바디 종합관리', 'menu': '얼굴·바디 종합관리', 'en': 'Face & Body', 'card': 'prog-total.webp',
         'headline': '얼굴과 바디를 동시에,<br>목적에 따라 선택하는 <em>토탈 케어</em>',
-        'lead': '얼굴관리 시간과 바디관리 시간의 비중을 달리하여 목적에 맞게 선택할 수 있는 복합 프로그램입니다.',
-        'short': '얼굴과 바디의 비중을 달리하며 목적에 따라 선택하는 1:1 토탈 윤곽 케어.',
+        'lead': '등과 어깨 또는 몸 전체를 먼저 관리한 뒤, 얼굴은 보습 중심의 기초유지관리나 피부 상태에 맞춘 맞춤개선관리로 이어집니다.',
+        'short': '등·어깨 관리부터 아로마 바디관리까지, 필요한 범위에 맞춰 얼굴관리를 함께 받으세요.',
         'from': '회원 10만원~',
         'cols': ['1회 이용가', '회원가'],
         'courses': [
             dict(name='힐링패키지', en='Healing Package', price=['12만원', '10만원'], time='1시간', sheet='total-1.jpg',
-                 rec='짧은 시간 내 얼굴과 몸을 동시에 케어하고 싶은 분', kw=['기초피부관리', '등관리 (다리 변경 가능)'],
-                 desc='등 관리를 통한 피로 회복과 얼굴 보습 관리를 효율적인 시간과 합리적인 가격으로 동시에 받을 수 있는 가성비 높은 프로그램입니다.',
-                 steps=['어깨관리', '등관리(허리라인까지)', '클렌징', '피부진단', '효소필링', '활성강화 사전 부스터', '페이스 순환관리', '고보습 콜라겐마스크', '넥 림프관리', '마무리(토너, 크림, 선에센스)'],
-                 icons=['세미 등관리', '두피 관리', '보습관리', '옆목관리']),
-            dict(name='스페셜페이스', en='Special Face', price=['19만원', '15만원'], time='1시간 30분', sheet='total-2.jpg',
-                 rec='얼굴 고민 개선과 등 전체 관리로 회복이 필요하신 분', kw=['피부고민 개선', '등관리 (다리 변경 가능)'],
-                 desc='등 전체와 힙라인까지 깊이 있게 풀어주어, 마치 전신관리를 받은 듯한 피로 회복과 순환 개선 효과를 선사합니다. 여기에 얼굴 진피 관리와 리프팅까지 더해져, 몸과 얼굴을 동시에 케어하는 토탈 프로그램입니다.',
-                 steps=['어깨·등관리(힙라인까지)', '클렌징', '피부진단', '피부타입별 필링', '활성강화 사전 부스터', '페이스 리프팅관리', '피부타입별 앰플', '고보습 콜라겐마스크', '가슴 데콜테', '넥 림프관리', '마무리(토너, 크림, 선에센스)'],
-                 icons=['풀 등관리', '두피 관리', '리프팅관리', '옆목 & 가슴관리']),
+                 rec='등과 어깨를 풀고 얼굴 보습도 받고 싶은 분',
+                 kw=['등·어깨', '허리선까지', '얼굴 보습'],
+                 desc=(
+                     '오후가 되면 어깨가 뻐근해 자꾸 기지개를 켜고, 아침에 크림을 발랐는데도 볼이 당길 때가 있습니다. 힐링패키지로 등과 어깨의 긴장을 풀고 건조한 얼굴에 수분을 채워 보세요.',
+                     '먼저 어깨와 등을 허리선까지 손으로 부드럽게 풀어드립니다. 이어서 얼굴은 기초유지관리로 보습에 집중합니다. 효소 필링으로 들뜬 각질을 정돈한 뒤 고보습 콜라겐 마스크로 수분을 더해 드립니다.',
+                 ),
+                 steps=['등·어깨(허리선까지)', '기초유지관리', '클렌징', '피부진단', '효소필링', '활성강화 사전 부스터', '페이스 순환관리', '고보습 콜라겐마스크', '넥 림프관리', '마무리(토너, 크림, 선에센스)'],
+                 icons=['등·어깨', '효소필링', '보습관리']),
+            dict(name='스페셜포인트', en='Special Point', price=['19만원', '15만원'], time='1시간 30분', sheet='total-2.jpg',
+                 rec='등 전체 관리와 맞춤 얼굴관리를 원하는 분',
+                 kw=['힙 라인까지', '맞춤 앰플', '얼굴 리프팅'],
+                 desc=(
+                     '의자에서 일어날 때마다 허리와 등이 뻣뻣한데, 요즘은 피부까지 신경 쓰이시나요? 볼이 쉽게 건조해지거나 턱선의 탄력이 예전 같지 않다면 상담할 때 말씀해 주세요.',
+                     '스페셜포인트는 어깨에서 허리를 지나 힙 라인까지 등 전체를 풀어드린 뒤 얼굴 맞춤개선관리로 이어집니다. 그날의 피부 상태에 맞춰 필링 제품과 앰플을 고르고, 얼굴선을 따라 리프팅 관리를 해 드립니다.',
+                 ),
+                 steps=['등 전체(힙 라인까지)', '맞춤개선관리', '클렌징', '피부진단', '피부타입별 필링', '활성강화 사전 부스터', '페이스 리프팅관리', '피부타입별 앰플', '고보습 콜라겐마스크', '가슴 데콜테', '넥 림프관리', '마무리(토너, 크림, 선에센스)'],
+                 icons=['힙 라인까지', '맞춤 앰플', '리프팅관리']),
             dict(name='스페셜바디', en='Special Body', price=['24만원', '20만원'], time='2시간', sheet='total-3.jpg',
-                 rec='전신의 피로 해소와 피부 기초케어가 함께 필요한 분', kw=['상·하체 바디관리', '기초피부관리'],
-                 desc='상·하체 전신 아로마관리를 통해 신체 밸런스를 회복하고, 림프 자극과 순환관리로 노폐물 배출을 도와줍니다. 바디 관리와 함께 피부 보습 케어까지 더해진, 효과적인 토탈 힐링 프로그램입니다.',
-                 steps=['하체 림프 바디관리', '상체 림프 바디관리', '얼굴 클렌징', '피부진단', '효소필링', '활성강화 사전 부스터', '페이스 순환관리', '고보습 콜라겐마스크', '넥 림프관리', '마무리(토너, 크림, 선에센스)'],
-                 icons=['하체 관리', '상체 관리', '얼굴 보습관리', '옆목관리']),
+                 rec='발바닥부터 어깨까지 풀고 얼굴 보습도 받고 싶은 분',
+                 kw=['발바닥·다리 뒤쪽', '상체 앞뒤', '얼굴 보습'],
+                 desc=(
+                     '여행 내내 많이 걸어 발바닥이 얼얼하고 가방을 멘 어깨까지 뻐근하신가요? 돌아오는 비행기 안에서 피부까지 건조해졌다면 몸을 충분히 풀면서 얼굴 보습도 함께 받으실 수 있습니다.',
+                     '발바닥에서 다리 뒤쪽을 따라 올라가며 등과 목, 어깨를 풀어드리고 상체 앞쪽까지 아로마 오일로 관리합니다. 이어서 얼굴은 기초유지관리로 피부결을 정돈하고 고보습 콜라겐 마스크로 수분을 채워드립니다.',
+                 ),
+                 steps=BODY_90 + ['기초유지관리', '얼굴 클렌징', '피부진단', '효소필링', '활성강화 사전 부스터', '페이스 순환관리', '고보습 콜라겐마스크', '넥 림프관리', '마무리(토너, 크림, 선에센스)'],
+                 icons=['다리 뒤쪽', '상체 앞뒤', '얼굴 보습관리']),
         ],
     },
     'program-slim.html': {
         'title': '슬림바디관리', 'menu': '슬림바디 (붓기·라인관리)', 'en': 'Slimming', 'card': 'prog-slim.webp',
-        'headline': '붓기 제거부터 군살 정리,<br><em>탄력 개선</em>까지!',
-        'lead': '관리 범위에 따라 더욱 선명하고 균형 잡힌 바디라인이 될 수 있게 도와드립니다.',
-        'short': '고주파 석션과 수기 테크닉으로 붓기·군살을 정리하는 1:1 맞춤 슬리밍.',
+        'headline': '부기와 바디라인을 함께 돌보는<br><em>슬리밍 관리</em>',
+        'lead': '손으로 부드럽게 쓸어 순환을 돕고 부기를 관리합니다. 지방 분해를 돕기 위한 고주파 석션 기기 관리를 더해 다이어트 중 신경 쓰이는 부위의 라인을 집중적으로 관리합니다.',
+        'short': '부기와 순환을 위한 수기 관리에 고주파 석션을 더한 바디라인 관리입니다.',
         'from': '회원 13만원~',
         'cols': ['1회 이용가', '회원가'],
         'courses': [
             dict(name='슬리밍 부분집중', en='Slim Focus 60', price=['16만원', '13만원'], time='1시간', sheet='slim-1.jpg',
-                 rec='원하는 부위의 군살과 부종을 빠르게 집중 관리하고 싶은 분', kw=['고주파 석션', '사이즈 감소', '부종 완화'],
-                 desc='고주파 석션으로 원하는 부위를 집중 케어하여 사이즈 감소에 도움을 줍니다. 짧은 시간에도 탄력 개선과 부종 완화 효과를 경험하실 수 있습니다.',
-                 steps=['하체관리', '상체관리 또는 특정 부위 집중케어'], icons=['허리·복부', '허벅지', '팔뚝', '탄력개선']),
+                 rec='몸 뒷면을 중심으로 다리 부기와 라인을 관리하고 싶은 분',
+                 kw=['몸 뒷면', '다리 부기', '부위 집중'],
+                 desc=(
+                     '오래 서서 일하면 종아리가 묵직하고 양말 자국이 깊게 남으시나요? 다이어트 중에 허벅지 뒤쪽 라인도 신경 쓰인다면 다리를 중심으로 관리받아 보세요.',
+                     '발바닥부터 다리 뒤쪽과 등을 거쳐 목·어깨까지 몸의 뒷면을 관리합니다. 유독 피로한 곳이 있다면 그 부위에 집중하는 편을 권합니다. 손으로 순환을 돕고 부기를 관리하며 고주파 석션으로 라인을 다듬어 드립니다.',
+                 ),
+                 steps=BODY_BACK,
+                 icons=['종아리', '허벅지 뒤쪽', '허리', '등']),
             dict(name='슬리밍 전신 90', en='Slim Full 90', price=['22만원', '18만원'], time='1시간 30분', sheet='slim-2.jpg',
-                 rec='몸의 순환과 부종 완화에 효과적인 실속형 프로그램이 필요한 분', kw=['라인 정리', '순환 촉진', '수기 테크닉'],
-                 desc='상체 또는 하체 중심의 집중 관리로 라인을 정리하고 순환 촉진을 도와줍니다. 고주파 석션과 수기 테크닉이 결합돼 슬리밍 효과를 더욱 높여줍니다.',
-                 steps=['하체 후면관리', '상체 후면관리 또는 필요한 부위 집중관리'], icons=['허리·복부', '허벅지', '팔뚝', '탄력개선']),
+                 rec='다리 부기와 등·복부 라인을 함께 관리하고 싶은 분',
+                 kw=['하체 뒷면', '상체 앞뒤', '복부 라인'],
+                 desc=(
+                     '오래 앉아 일한 날에는 다리가 붓고 아침에 잘 맞던 바지도 허리께가 답답하게 느껴지곤 합니다. 다리 부기도 신경 쓰이고 옷을 입었을 때 드러나는 등과 복부 라인도 함께 관리하고 싶을 때 추천합니다.',
+                     '발바닥부터 다리 뒤쪽과 등, 목·어깨까지 관리한 뒤 복부를 포함한 상체 앞쪽까지 이어집니다. 손으로 다리를 부드럽게 쓸어 순환을 돕고, 고주파 석션으로 허리와 복부 라인을 관리해 드립니다.',
+                 ),
+                 steps=BODY_90,
+                 icons=['허벅지 뒤쪽', '등', '허리·복부', '팔뚝']),
             dict(name='슬리밍 전신 120', en='Slim Full 120', price=['29만원', '24만원'], time='2시간', sheet='slim-3.jpg',
-                 rec='전체 바디라인 정리와 일상의 피로까지 모두 해소하고 싶은 분', kw=['전신 슬리밍', '군살 제거', '바디라인 정돈'],
-                 desc='고주파 석션과 수기 테크닉을 활용한 전신 집중 슬리밍 프로그램입니다. 군살 제거부터 순환 개선, 바디라인 정돈까지 한 번에 관리받고 싶은 분께 추천드립니다.',
-                 steps=['하체 후면관리', '상체 후면관리', '상체 전면관리 또는 필요한 부위 집중관리'], icons=['허리·복부', '허벅지', '팔뚝', '탄력개선']),
+                 rec='다이어트와 함께 전신의 부기와 라인을 관리하고 싶은 분',
+                 kw=['전신 앞뒤', '허벅지 앞쪽', '다이어트 보조'],
+                 desc=(
+                     '식단을 조절하고 꾸준히 걸으면서 몸매 관리도 함께 시작해 보고 싶으신가요? 바지를 입을 때 허리와 허벅지 앞쪽이 모두 신경 쓰이고 저녁이면 발목까지 잘 붓는 분께 추천합니다.',
+                     '발바닥부터 목·어깨까지 상체와 하체의 앞뒤를 모두 관리합니다. 손으로 부드럽게 쓸어 순환을 돕고 부기를 관리한 뒤, 고주파 석션으로 복부와 허벅지처럼 평소 신경 쓰이던 부위의 라인을 꼼꼼히 다듬어 드립니다.',
+                 ),
+                 steps=BODY_120,
+                 icons=['허리·복부', '허벅지', '팔뚝', '종아리']),
         ],
     },
     'program-maternity.html': {
@@ -240,37 +299,58 @@ PROGRAMS = {
         'courses': [
             dict(name='산모산전관리', en='Prenatal Care', price=['18만원', '15만원'], time='1시간 30분', sheet='maternity-1.jpg',
                  rec='임신 중 붓기와 피로, 몸의 무거움을 부드럽게 완화하고 싶은 예비맘', kw=['허리·골반 완화', '다리 부종', '혈액순환'],
-                 desc='호르몬의 변화와 신체 변화로 인해 발생하는 허리·골반 등의 문제 완화, 다리 부종, 혈액순환 개선을 도와드립니다. 림프 순환을 도와 노폐물 배출과 부종 감소를 유도하여 산모가 편안하게 출산할 수 있게 도와드립니다.',
+                 desc=(
+                     '임신 중에는 아침에 잘 맞던 신발이 저녁이면 꽉 끼거나 잠깐만 앉아 있어도 허리가 뻐근할 때가 있습니다. 상담할 때 요즘 어떤 순간에 몸이 가장 불편한지 편하게 말씀해 주세요.',
+                     '산전관리는 다리에서 시작해 전신으로 이어지는 부드러운 순환 관리로, 허리와 골반 주변을 특히 세심하게 돌봐 드립니다. 임신 중 달라진 피부 상태에 맞춘 얼굴 관리까지 받으며 편안하게 쉬어 보세요.',
+                 ),
                  steps=['하체 순환관리', '허리·골반 통증 완화 케어', '상체 순환관리', '얼굴 피부관리'], icons=['트러블관리', '심신안정', '전신순환관리', '하체부종관리']),
             dict(name='출산산후관리', en='Postnatal Care', price=['18만원', '15만원'], time='1시간 30분', sheet='maternity-2.jpg',
                  rec='출산 후 붓기, 체형 변화와 육아로 지친 몸에 회복이 필요하신 분', kw=['골반 균형', '부종 제거', '체형 교정'],
-                 desc='출산으로 무너진 골반 균형과 처진 몸의 탄력을 집중 회복하고 부종 제거, 체형 교정, 순환 개선으로 빠른 일상 복귀를 지원합니다. 전문 테크닉으로 지친 산모의 몸과 마음에 활력을 찾게 도와드립니다.',
+                 desc=(
+                     '잠든 아기를 조심스레 내려놓고 나서야 등에 잔뜩 힘이 들어가 있었다는 걸 느끼는 날이 있습니다. 산후관리에서는 아기를 오래 안느라 긴장한 등과 출산 후 변화가 큰 골반 주변을 함께 돌봅니다.',
+                     '몸의 앞쪽은 출산 후 탄력이 신경 쓰이는 복부와 가슴을 중심으로 관리해 드립니다. 얼굴 보습 관리로 마무리하는 동안 잠시 눈을 감고 어깨에 힘을 빼 보세요.',
+                 ),
                  steps=['하체 후면관리', '골반관리 & 상체 후면관리', '상체 전면관리', '얼굴 보습관리'], icons=['체형관리', '가슴관리', '피부색소관리', '복부관리']),
         ],
     },
     'program-wedding.html': {
         'title': '스페셜 웨딩케어', 'menu': '스페셜 웨딩케어', 'en': 'Wedding Care', 'card': 'prog-wedding.webp',
         'headline': '특별한 날을 앞둔 당신을 위한<br>세레니끄의 <em>웨딩 관리 선물</em>',
-        'lead': '얼굴 윤곽부터 드레스 핏까지, 원하는 라인과 피부 컨디션의 완벽한 준비를 도와드립니다.',
+        'lead': '얼굴에 집중하는 페이스핏, 전신을 관리하는 드레스핏, 얼굴과 바디를 같은 비중으로 관리하는 토탈케어 중 촬영과 예식 준비에 맞는 코스를 골라 보세요.',
         'short': '얼굴 윤곽부터 드레스 핏까지, 예비 신부·신랑을 위한 웨딩 패키지.',
         'from': '4회 72만원~',
         'cols': ['1회', '4회', '8회', '10회'],
         'courses': [
             dict(name='웨딩 페이스핏', en='Wedding Face Fit', price=['18만원', '72만원', '136만원', '160만원'], time='1시간 30분', sheet='wedding-1.jpg',
-                 rec='빛나는 얼굴 라인과 함께 노출되는 부위의 가벼운 바디관리를 받고 싶은 분', kw=['얼굴 윤곽 라인 중심', '바디 1부위 집중'],
-                 desc='얼굴 라인을 예쁘게 잡아주는 브이라인·윤곽 관리입니다. 윤곽 + 리프팅 테크닉으로 붓기 제거 & 턱선 정리와 함께 노출이 많은 부위(승모, 복부, 팔뚝 등) 중 1부위를 선택하여 집중 관리해 드립니다.',
-                 steps=[], points=['사진 찍을 때 얼굴이 크게 나오는 게 고민인 분', '얼굴 위주의 집중 관리가 필요한 예비신부'],
-                 icons=['작은얼굴', '꺼진 볼 볼륨업', '승모근관리', '1곳 집중케어']),
+                 rec='얼굴을 중심으로 바디 한 부위도 관리받고 싶은 분',
+                 kw=['얼굴 관리 중심', '얼굴 윤곽', '바디 1부위 선택'],
+                 desc=(
+                     '웨딩 촬영을 앞두고 가장 신경 쓰이는 건 턱선인데, 드레스를 입어 보니 어깨도 눈에 들어오시나요? 얼굴 관리에 집중하면서 드레스 밖으로 드러나는 한 부위도 함께 챙기고 싶은 분께 추천합니다.',
+                     '얼굴 윤곽과 리프팅을 중심으로 관리합니다. 바디는 오프숄더 드레스라면 목과 어깨를 잇는 승모근, 민소매라면 팔뚝처럼 원하시는 한 부위를 정해 관리해 드립니다.',
+                 ),
+                 steps=[],
+                 points=['옆모습을 찍을 때 볼에서 턱 끝까지 이어지는 선이 신경 쓰이는 분', '얼굴 관리에 승모근이나 팔뚝 등 한 부위만 더하고 싶은 분'],
+                 icons=['얼굴 윤곽', '리프팅관리', '승모근 또는 팔뚝 등 1부위']),
             dict(name='웨딩 드레스핏', en='Wedding Dress Fit', price=['18만원', '72만원', '136만원', '160만원'], time='1시간 30분', sheet='wedding-2.jpg',
-                 rec='아름다운 바디라인에 관심이 많고 가벼운 얼굴관리를 받고 싶은 분', kw=['바디라인 관리 중심', '얼굴 기초관리'],
-                 desc='팔뚝, 등살, 복부, 옆구리, 승모근 등 드레스 노출 부위의 붓기와 탄력 개선으로 아름다운 핏 완성을 도와 드립니다. 얼굴은 진정·보습 중심의 기본 케어로 간단히 진행됩니다.',
-                 steps=[], points=['드레스를 입었을 때 특정 부위가 부각될까 고민인 분', '본식이나 촬영을 앞두고 바디라인 정리가 급한 분'],
-                 icons=['허리·복부', '허벅지', '팔뚝', '피부기초관리']),
+                 rec='전신 관리에 얼굴 보습을 더하고 싶은 분',
+                 kw=['전신 관리 중심', '드레스 라인', '기초유지관리'],
+                 desc=(
+                     '드레스를 입고 부케를 들었을 때는 팔뚝이, 뒤돌아섰을 때는 어깨와 등이 눈에 들어오시나요? 허리부터 허벅지까지 몸에 꼭 맞는 드레스라면 옆에서 본 실루엣도 신경 쓰이실 수 있습니다.',
+                     '전신을 고루 관리하면서 드레스를 입었을 때 신경 쓰였던 부위는 더 세심하게 살핍니다. 이어서 얼굴은 기초유지관리로 피부결을 정돈하고 보습에 집중합니다.',
+                 ),
+                 steps=['전신 바디관리', '기초유지관리'],
+                 points=['팔뚝과 등부터 허리와 허벅지까지 전반적으로 관리받고 싶은 분', '전신 관리에 얼굴 기초 보습을 더하고 싶은 분'],
+                 icons=['전신 바디관리', '기초유지관리', '보습관리']),
             dict(name='웨딩 토탈케어', en='Wedding Total Care', price=['24만원', '96만원', '184만원', '220만원'], time='2시간', sheet='wedding-3.jpg',
-                 rec='얼굴 라인과 바디 핏 모두 완성하여 자신 있는 웨딩을 준비하는 예비신부', kw=['피부고민', '얼굴 윤곽', '전신 바디관리'],
-                 desc='얼굴 윤곽, 리프팅, 미백, 보습을 풀코스로 진행하고 바디 또한 드레스 노출 부위를 모두 포함한 라인관리입니다. 예식 / 촬영 전 완벽한 컨디션 관리에 도움을 드립니다.',
-                 steps=[], points=['얼굴과 바디 모두 신경 쓰이는 예비신부', '특별한 날을 위해 제대로 관리받고 싶은 분'],
-                 icons=['상체관리', '하체관리', '승모·목라인', '윤곽라인']),
+                 rec='얼굴과 상·하체 뒷면을 같은 비중으로 관리받고 싶은 분',
+                 kw=['얼굴 윤곽', '얼굴·바디 반반', '상·하체 후면만'],
+                 desc=(
+                     '웨딩 앨범에 담길 두 분의 모습을 떠올려 보세요. 얼굴을 가까이 맞댄 사진에서는 볼과 턱선이, 나란히 걸어가는 뒷모습에서는 어깨부터 등으로 이어지는 선이 신경 쓰이시나요?',
+                     '바디와 얼굴을 절반씩 나누어 관리합니다. 먼저 어깨와 등, 허벅지 뒤쪽과 종아리까지 상·하체 뒷면을 풀어드립니다. 이어서 볼과 턱선을 따라 얼굴 윤곽을 관리하고 피부에 촉촉함을 더해 드립니다.',
+                 ),
+                 steps=['상·하체 후면', '얼굴 관리'],
+                 points=['촬영 전에 얼굴 윤곽과 뒷모습을 같은 비중으로 챙기고 싶은 분', '등과 어깨뿐 아니라 허벅지 뒤쪽과 종아리도 관리받고 싶은 분'],
+                 icons=['상·하체 후면', '얼굴 윤곽', '보습관리']),
         ],
     },
 }
@@ -344,7 +424,7 @@ FAQ = [
     ('주차는 가능한가요? 주차권은 제공되나요?',
      '네, 매장 건물 전용 주차장을 이용하실 수 있습니다. 관리 시간 동안 무료 주차권을 제공해 드리니, 방문 시 말씀해 주세요. (3시간 무료 주차)', None, 'guide'),
     ('관리 시간은 얼마나 걸리나요?',
-     '프로그램별로 상이하지만, 일반적으로 얼굴 관리는 60~90분, 바디 관리는 50분~2시간 소요됩니다. 첫 방문 시 상담 시간까지 고려하여 여유 있게 시간을 비워두시는 것이 좋습니다.', None, 'guide'),
+     '얼굴관리는 기초유지관리 50분부터 윤곽스페셜 70분까지, 아로마는 50~120분, 슬리밍은 60~120분입니다. 첫 방문 시에는 상담 시간도 고려해 주세요.', None, 'guide'),
     ('세레니끄만의 차별점은 무엇이고, 어떤 제품을 사용하나요?',
      '세레니끄는 코리아나화장품의 30년 에스테틱 노하우를 바탕으로 한 전문 시스템과 독자적인 기술력, 그리고 고품격 프리미엄 제품만을 사용합니다. 고객님의 피부 타입과 고민에 맞춰 세레니끄 전문 제품을 활용하여 최상의 효과를 제공합니다.', None, 'guide'),
     ('특정 피부 고민(여드름, 건조함, 탄력 등)에 맞는 관리가 있나요?',
@@ -508,7 +588,11 @@ def dock():
 </nav>''' % (icon('grid'), SITE['tel'], icon('phone'), SITE['kakao'], SITE['booking'], icon('up'))
 
 
-def layout(cur, title, desc, content, is_home=False):
+def layout(cur, content, is_home=False):
+    title, desc = seo.PAGES[cur[:-5]]
+    title += ' | ' + SITE['name']
+    image = 'hero1.webp' if is_home else PAGE_INFO[cur]['hero']
+    social = seo.metadata(cur, SITE, title, desc, image)
     return '''<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -516,6 +600,7 @@ def layout(cur, title, desc, content, is_home=False):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>%s</title>
 <meta name="description" content="%s">
+%s
 <link rel="icon" href="assets/img/favicon.webp">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -551,11 +636,26 @@ def layout(cur, title, desc, content, is_home=False):
     </div>
   </div>
 </div>
+<script src="assets/js/analytics.js"></script>
 <script src="assets/js/main.js"></script>
 </body>
 </html>
-''' % (E(title), E(desc), 'is-home' if is_home else 'is-sub', header(cur), content, footer(), dock(), overlay(),
+''' % (E(title), E(desc), social, 'is-home' if is_home else 'is-sub', header(cur), content, footer(), dock(), overlay(),
        SITE['store'], icon('arrow'), SITE['kakao'])
+
+
+PHOTO_ALT = {
+    'hero1.webp': '손으로 볼을 감싼 여성',
+    'hero2.webp': '관리사가 등과 어깨를 마사지하는 모습',
+    'hero3.webp': '함께 책을 살펴보는 두 사람',
+    'hero4.webp': '옆으로 누워 어깨 관리를 받는 모습',
+    'prog2-face.webp': '얼굴선을 따라 양손으로 마사지하는 모습',
+    'prog2-body.webp': '종아리와 발목을 풀어주는 아로마 바디관리',
+    'prog2-total.webp': '전신 관리 침대에서 받는 하체 관리',
+    'prog2-slim.webp': '줄자로 허리둘레를 측정하는 모습',
+    'prog2-wedding.webp': '부케를 든 웨딩드레스 차림의 신부',
+    'prog2-maternity.webp': '옆으로 누워 편안하게 등 관리를 받는 모습',
+}
 
 
 def page_hero(cur, title=None):
@@ -568,13 +668,13 @@ def page_hero(cur, title=None):
             icon('home'), cat[1], E(cat[2]), E(info['ko']))
     return '''
 <section class="phero">
-  <div class="phero__bg"><img src="assets/img/%s" alt=""></div>
+  <div class="phero__bg"><img src="assets/img/%s" alt="%s" fetchpriority="high"></div>
   <div class="container phero__content">
     <nav class="crumb" aria-label="현재 위치">%s</nav>
     <h1 class="phero__title">%s</h1>
     <p class="phero__en">%s</p>
   </div>
-</section>''' % (info['hero'], crumb, E(title or info['ko']), info['en'])
+</section>''' % (info['hero'], E(PHOTO_ALT[info['hero']]), crumb, E(title or info['ko']), info['en'])
 
 
 def subnav(cur):
@@ -592,13 +692,10 @@ def subnav(cur):
     elif info['cat'] == 'inquiry':
         links = ('<a href="#contact" class="is-current">1:1 상담 · 예약</a>'
                  '<a href="#faq-list">자주 묻는 질문</a>')
-    elif info['cat'] == 'sns':
-        links = (
-            '<a href="%s" target="_blank" rel="noopener">블로그 채널</a>'
-            '<a href="%s" target="_blank" rel="noopener">유튜브 채널</a>'
-            '<a href="%s" target="_blank" rel="noopener">인스타그램</a>'
-            '<a href="%s" target="_blank" rel="noopener">카카오톡 채널</a>'
-        ) % (SITE['blog'], SITE['youtube'], SITE['insta'], SITE['kakao'])
+    elif info['cat'] == 'gallery':
+        links = ('<a href="#skin-gallery" class="is-current">피부 관리</a>'
+                 '<a href="#slim-gallery">슬리밍</a>'
+                 '<a href="#channels">공식 채널</a>')
     else:
         return ''
     return '''
@@ -634,18 +731,17 @@ def channel_btns():
 </div>''' % (SITE['kakao'], SITE['booking'], icon('calendar'), SITE['store'], icon('bag'))
 
 
-def subpage(cur, inner, desc, title=None):
-    ko = PAGE_INFO[cur]['ko']
+def subpage(cur, inner, title=None):
     content = page_hero(cur, title) + subnav(cur) + inner + back_strip(cur)
-    return layout(cur, '%s | 세레니끄 산본점' % ko, desc, content)
+    return layout(cur, content)
 
 
 # =========================================================
-# STEP 1 : HOME (6 Major Categories ONLY)
+# STEP 1 : HOME
 # =========================================================
 def build_home():
-    slides = ''.join('<div class="hero__slide%s"><img src="assets/img/hero%d.webp" alt=""%s></div>'
-                     % (' is-active' if i == 1 else '', i, ' fetchpriority="high"' if i == 1 else ' loading="lazy" fetchpriority="low"') for i in range(1, 5))
+    slides = ''.join('<div class="hero__slide%s"><img src="assets/img/hero%d.webp" alt="%s"%s></div>'
+                     % (' is-active' if i == 1 else '', i, E(PHOTO_ALT['hero%d.webp' % i]), ' fetchpriority="high"' if i == 1 else ' loading="lazy" fetchpriority="low"') for i in range(1, 5))
 
     cards = ''
     for idx, (key, hub, ko, en, ic, hero, desc, hint) in enumerate(CATEGORIES, 1):
@@ -670,7 +766,7 @@ def build_home():
     <div class="hero__copy">
       <span class="eyebrow">Everyday Esthetic<span> · Sanbon</span></span>
       <h1 class="hero__title">아름다움과 균형이<br><strong>머무는 공간</strong></h1>
-      <p class="hero__sub">건강과 아름다움을 드리기 위해 <br>최선을 다하겠습니다.</p>
+      <p class="hero__sub">군포 산본에서 만나는 <br>맞춤 피부관리와 바디케어</p>
     </div>
   </div></div>
   <div class="hero__ctrl"><div class="container">
@@ -694,8 +790,8 @@ def build_home():
   </div>
 </section>
 ''' % (slides, icon('left'), icon('pause'), icon('play'), icon('right'), cards)
-    return layout('index.html', '산본피부관리 · 림프관리 · 아로마바디 · 웨딩케어 · 다이어트 | 세레니끄 산본점',
-                  '산본 에스테틱 세레니끄 산본점 — 세레니끄 소개, 관리 프로그램, 홈케어 화장품, 이벤트, SNS, 문의사항', content, is_home=True)
+    content += comparison_gallery(preview=True)
+    return layout('index.html', content, is_home=True)
 
 
 # =========================================================
@@ -734,7 +830,7 @@ def build_brand_hub():
     </div>
   </div>
 </section>''' % cards
-    return subpage('brand.html', inner, '세레니끄 산본점 소개 — 브랜드 스토리, 연혁, 오시는 길')
+    return subpage('brand.html', inner)
 
 
 def build_programs_hub():
@@ -757,20 +853,20 @@ def build_programs_hub():
     <div class="sec-head sec-head--center reveal">
       <span class="eyebrow eyebrow--center">Signature Programs</span>
       <h2 class="title">1:1 맞춤 상담으로 완성하는<br>세레니끄 <em>관리 프로그램</em></h2>
-      <p class="lead">원하시는 관리 분야를 선택하시면 코스별 소요시간, 회원가, 관리 순서를 확인하실 수 있습니다.</p>
+      <p class="lead">세레니끄 산본점의 얼굴관리, 아로마 바디, 슬리밍과 웨딩케어 등 6개 분야에서 코스별 가격과 관리 순서를 비교해 보세요.</p>
     </div>
     <div class="programs">%s
     </div>
   </div>
 </section>''' % pcards
-    return subpage('programs.html', inner, '세레니끄 산본점 관리 프로그램 — 얼굴, 바디순환, 종합, 슬림바디, 산전산후, 웨딩케어')
+    return subpage('programs.html', inner)
 
 
 def build_homecare_hub():
     lines = ''
     for i, f in enumerate(['homecare-basic.html', 'homecare-functional.html', 'homecare-premium.html']):
         d = HOMECARE[f]
-        imgs = ''.join('<img src="assets/img/prod-%s-%d.jpg" alt="" loading="lazy">' % (d['img'], k) for k in (1, 2, 3))
+        imgs = ''.join('<img src="assets/img/prod-%s-%d.jpg" alt="%s" loading="lazy">' % (d['img'], k, E(d['items'][k-1][0])) for k in (1, 2, 3))
         lines += '''
       <a class="line-card reveal reveal-d%d" href="%s">
         <span class="line-card__tag">%s</span>
@@ -794,7 +890,7 @@ def build_homecare_hub():
     </div>
   </div>
 </section>''' % (SITE['store'], icon('arrow'), lines)
-    return subpage('homecare.html', inner, '세레니끄 홈케어 화장품 — 베이직 라인, 고기능성 라인, 프리미엄 라인')
+    return subpage('homecare.html', inner)
 
 
 # =========================================================
@@ -805,6 +901,8 @@ def build_program(f):
     cols = d['cols']
     has_membership = cols[1] == '회원가'
     note = '<p class="lead" style="font-size:14px;margin-top:16px">※ %s</p>' % E(d['note']) if d.get('note') else ''
+    if f == 'program-slim.html':
+        note += '<a class="text-link slim-gallery-link" href="sns.html#slim-gallery">슬리밍 전후 사진 보기 %s</a>' % icon('arrow')
 
     selector_cards = ''
     tabs = ''
@@ -840,7 +938,7 @@ def build_program(f):
         </div>
         <div class="course__keywords">%s</div>
         <div class="course__rec"><b>추천 대상</b><span>%s</span></div>
-        <p class="course__desc">%s</p>
+        <div class="course__desc">%s</div>
         %s
         <div class="course__icons">%s</div>
         <div class="course__cta">
@@ -849,7 +947,7 @@ def build_program(f):
         </div>
     </article>''' % (selected, i, i, icon('clock'), E(c['time']), prices,
                      ''.join('<span>#%s</span>' % E(k) for k in c['kw']),
-                     E(c['rec']), E(c['desc']), steps,
+                     E(c['rec']), ''.join('<p>%s</p>' % E(paragraph) for paragraph in c['desc']), steps,
                      ''.join('<span>%s%s</span>' % (icon('check'), E(x)) for x in c['icons']),
                      SITE['booking'], icon('arrow'), SITE['kakao'])
 
@@ -870,7 +968,7 @@ def build_program(f):
     </div>
   </div>
 </section>''' % (d['headline'], E(d['lead']), note, selector_cards, tabs, courses)
-    return subpage(f, inner, '세레니끄 산본점 %s — %s' % (d['title'], d['short']))
+    return subpage(f, inner)
 
 
 def build_homecare(f):
@@ -901,7 +999,7 @@ def build_homecare(f):
     <p class="lead" style="font-size:14px;margin-top:40px">※ 회원가는 세레니끄 멤버십 회원에게 적용됩니다. 제품을 클릭하시면 정상가와 상세 효능을 확인하실 수 있습니다.</p>
   </div>
 </section>''' % (d['tag'].title(), d['headline'], E(d['lead']), SITE['store'], icon('arrow'), cards)
-    return subpage(f, inner, '세레니끄 홈케어 화장품 %s' % d['title'])
+    return subpage(f, inner)
 
 
 def build_about():
@@ -912,7 +1010,7 @@ def build_about():
     inner = '''
 <section class="section">
   <div class="container story">
-    <div class="reveal"><img src="assets/img/hero2.webp" alt="세레니끄 스토리" style="object-position:75%% center"></div>
+    <div class="reveal"><img src="assets/img/hero2.webp" alt="관리사가 등과 어깨를 마사지하는 모습" style="object-position:75%% center"></div>
     <div class="reveal reveal-d2">
       <span class="eyebrow">Cellenique Story</span>
       <h2 class="title">건강하고 젊은 피부에 대한 약속<br>고품격 에스테틱 프랜차이즈 <em>세레니끄</em></h2>
@@ -941,7 +1039,7 @@ def build_about():
     <div class="steps">%s</div>
   </div>
 </section>''' % (icon('arrow'), feats, steps)
-    return subpage('about.html', inner, '고품격 에스테틱 프랜차이즈 세레니끄 — 브랜드 스토리, 특별함, 과학적 시스템')
+    return subpage('about.html', inner)
 
 
 def build_history():
@@ -958,7 +1056,7 @@ def build_history():
     <div class="timeline">%s</div>
   </div>
 </section>''' % tl
-    return subpage('history.html', inner, '세레니끄 연혁 — 1988 코리아나화장품 설립부터 퍼스트브랜드 9년 연속 1위까지')
+    return subpage('history.html', inner)
 
 
 def build_location():
@@ -971,16 +1069,16 @@ def build_location():
     </div>
     <div class="map-wrap reveal"><iframe src="%s" loading="lazy" title="세레니끄 산본점 지도" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
     <div class="loc-cards">
-      <div class="loc-card reveal">%s<h3>매장 위치</h3><p>%s</p><p style="font-size:14px">%s</p></div>
+      <div class="loc-card reveal">%s<h3>매장 위치</h3><p>%s</p></div>
       <div class="loc-card reveal reveal-d1">%s<h3>운영 시간</h3><ul>%s</ul><p style="font-size:14px">%s</p></div>
       <div class="loc-card reveal reveal-d2">%s<h3>연락처</h3><ul><li><b>전화</b><a href="tel:%s">%s</a></li><li><b>이메일</b><a href="mailto:%s">%s</a></li></ul></div>
     </div>
     <div class="reveal" style="margin-top:50px">%s</div>
   </div>
-</section>''' % (icon('arrow'), SITE['map'], icon('location'), E(SITE['addr']), E(SITE['addr2']),
+</section>''' % (icon('arrow'), SITE['map'], icon('location'), E(SITE['addr']),
                  icon('clock'), ''.join('<li><b>%s</b>%s</li>' % (E(a), E(b)) for a, b in SITE['hours']), E(SITE['parking']),
                  icon('phone'), SITE['tel'], SITE['tel'], SITE['email'], SITE['email'], channel_btns())
-    return subpage('location.html', inner, '세레니끄 산본점 오시는 길 — 군포시 산본천로 43-6 한숲스포츠센터')
+    return subpage('location.html', inner)
 
 
 def membership_tables_html():
@@ -1013,7 +1111,7 @@ def build_faq():
         if extra == 'membership':
             ex = membership_tables_html()
         elif extra == 'prices':
-            ex = ptable() + '<p style="font-size:14px"><a class="text-link" href="#" data-lightbox="assets/img/faq-2.jpg">원본 가격표 이미지 보기 %s</a></p>' % icon('zoom')
+            ex = ptable() + '<p style="font-size:14px"><a class="text-link" href="programs.html">프로그램별 상세 안내 %s</a></p>' % icon('arrow')
         items += '''
       <div class="acc__item" data-faq-topic="%s">
         <button class="acc__q" type="button" aria-expanded="false"><span class="q">Q%02d</span><span>%s</span><span class="pm"></span></button>
@@ -1070,29 +1168,114 @@ def build_faq():
                  SITE['booking'], icon('calendar'), icon('arrow'),
                  icon('phone'), SITE['tel'], SITE['tel'], icon('arrow'),
                  items)
-    return subpage('faq.html', inner, '세레니끄 산본점 문의사항 — 1:1 상담, 예약 안내 및 자주 묻는 질문')
+    return subpage('faq.html', inner)
 
 
-def build_sns():
+# Each image contains two equally sized panels, before on the left and after on the right.
+SKIN_EXAMPLES = [
+    ('dry', '건조함과 각질', '세안 뒤 입가가 당기고 화장이 들뜬다면, 입술 옆의 잔각질과 볼의 윤기를 살펴보세요.'),
+    ('pores', '피지와 모공', '코 주변이 번들거릴 때 눈에 띄는 피지와 콧방울 옆 피부결을 비교해 보세요.'),
+    ('tone', '고르지 않은 피부 톤', '광대 위에 작은 잡티가 모여 보일 때, 주변 피부와의 색 차이를 살펴보세요.'),
+    ('lines', '눈가 잔주름', '건조한 날 더 도드라져 보이는 눈꼬리 주변의 가는 선과 피부결을 비교해 보세요.'),
+    ('redness', '볼의 붉은기', '온도 변화에 볼이 쉽게 붉어질 때, 광대 주변의 붉은 기가 도는 범위와 색을 비교해 보세요.'),
+    ('blemishes', '턱 주변 트러블', '턱선에 작은 트러블이 올라왔을 때 보이는 붉은 자국과 피부 표면을 살펴보세요.'),
+]
+
+
+SLIM_EXAMPLES = [
+    ('waist', '복부와 허리', '옆모습에서 허리선과 아랫배를 따라 티셔츠가 어떻게 떨어지는지 살펴보세요.'),
+    ('arms', '팔뚝과 등', '팔을 편하게 내린 뒷모습에서 어깨부터 팔꿈치까지 이어지는 선과 등 쪽 옷의 주름을 비교해 보세요.'),
+    ('legs', '허벅지와 종아리', '정면에서 허벅지 바깥쪽부터 무릎을 지나 종아리로 이어지는 다리 라인을 살펴보세요.'),
+]
+
+
+def gallery_cards(group, items):
+    before, after = ('슬리밍 전', '슬리밍 후') if group == 'slim' else ('관리 전', '관리 후')
+    return ''.join(f'''
+      <figure class="skin-card">
+        <button type="button" class="skin-pair" aria-haspopup="dialog" aria-labelledby="{group}-{key} skin-zoom">
+          <img src="assets/img/{group}-{key}.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="{E(label)}">
+          {icon('zoom')}
+          <span class="skin-labels"><span>{before}</span><span>{after}</span></span>
+        </button>
+        <figcaption><h3 id="{group}-{key}">{E(label)}</h3><p>{E(detail)}</p></figcaption>
+      </figure>''' for key, label, detail in items)
+
+
+def comparison_gallery(preview=False):
+    title = 'Before- after 갤러리' if preview else '피부 고민별 관리 전후 예시'
+    cards = gallery_cards('skin', SKIN_EXAMPLES[:2] if preview else SKIN_EXAMPLES)
+    if preview:
+        cards += gallery_cards('slim', SLIM_EXAMPLES[:1])
+    more = ('<a href="sns.html#skin-gallery" class="text-link">갤러리 전체 보기 %s</a>'
+            % icon('arrow')) if preview else ''
+    sections = f'''
+<section class="skin-gallery" id="skin-gallery" aria-labelledby="gallery-title">
+  <div class="container">
+    <div class="skin-heading">
+      <h2 class="title" id="gallery-title">{title}</h2>{more}
+    </div>
+    <span id="skin-zoom" hidden>사진 확대</span>
+    <div class="skin-grid">{cards}
+    </div>
+  </div>
+</section>'''
+    if not preview:
+        sections += f'''
+<section class="skin-gallery" id="slim-gallery" aria-labelledby="slim-title">
+  <div class="container">
+    <div class="skin-heading">
+      <h2 class="title" id="slim-title">부위별 슬리밍 전후 예시</h2>
+      <a href="program-slim.html" class="text-link">슬리밍 프로그램 보기 {icon('arrow')}</a>
+    </div>
+    <div class="skin-grid">{gallery_cards('slim', SLIM_EXAMPLES)}
+    </div>
+  </div>
+</section>'''
+    return sections + f'''
+    <dialog class="skin-viewer" aria-labelledby="skin-title">
+      <div class="skin-toolbar">
+        <button type="button" data-dir="-1" aria-label="이전 사진">{icon('left')}</button>
+        <span class="skin-index"></span>
+        <button type="button" data-dir="1" aria-label="다음 사진">{icon('right')}</button>
+        <button type="button" class="overlay__close" aria-label="닫기" autofocus></button>
+      </div>
+      <div class="skin-mode">
+        <button type="button" data-view="pair" aria-pressed="true">함께 보기</button>
+        <button type="button" data-view="before" aria-pressed="false">관리 전</button>
+        <button type="button" data-view="after" aria-pressed="false">관리 후</button>
+      </div>
+      <div class="skin-photo" data-view="pair">
+        <img alt="">
+        <span class="skin-labels"><span>관리 전</span><span>관리 후</span></span>
+      </div>
+      <div class="skin-caption" aria-live="polite">
+        <h3 id="skin-title"></h3><p></p>
+      </div>
+    </dialog>'''
+
+
+def build_gallery():
     cards = [
-        ('sns-blog.jpg', '블로그 채널', 'Naver Blog', '관리 후기와 피부 정보를 전해드립니다.', SITE['blog']),
-        ('sns-youtube.jpg', '유튜브 채널', 'YouTube', '셀크리닉TV에서 관리 영상을 만나보세요.', SITE['youtube']),
-        ('sns-insta.jpg', '인스타그램', 'Instagram', '산본점의 일상과 이벤트 소식', SITE['insta']),
+        ('channel-blog.png', '블로그 채널', 'Naver Blog', '관리 후기와 피부 정보를 전해드립니다.', SITE['blog']),
+        ('channel-youtube.svg', '유튜브 채널', 'YouTube', '셀크리닉TV에서 관리 영상을 만나보세요.', SITE['youtube']),
+        ('channel-instagram.png', '인스타그램', 'Instagram', '산본점의 일상과 이벤트 소식', SITE['insta']),
     ]
     html_cards = ''.join('<a class="sns-card reveal reveal-d%d" href="%s" target="_blank" rel="noopener"><img src="assets/img/%s" alt=""><h3>%s</h3><p class="en">%s</p><p>%s</p><span class="text-link">채널 바로가기 %s</span></a>'
                          % (i + 1, u, img, E(t), en, E(d), icon('arrow')) for i, (img, t, en, d, u) in enumerate(cards))
-    html_cards += '<a class="sns-card reveal reveal-d4" href="%s" target="_blank" rel="noopener"><span class="ico"><img src="assets/img/btn-kakao.png" alt=""></span><h3>카카오톡 채널</h3><p class="en">Kakao Channel</p><p>1:1 상담 및 예약 문의</p><span class="text-link">상담 시작하기 %s</span></a>' % (SITE['kakao'], icon('arrow'))
-    inner = '''
-<section class="section">
+    html_cards += '<a class="sns-card reveal reveal-d4" href="%s" target="_blank" rel="noopener"><img src="assets/img/channel-kakao.png" alt=""><h3>카카오톡 채널</h3><p class="en">Kakao Channel</p><p>1:1 상담 및 예약 문의</p><span class="text-link">상담 시작하기 %s</span></a>' % (SITE['kakao'], icon('arrow'))
+    inner = comparison_gallery() + '''
+<section class="section--tight" id="channels">
   <div class="container">
     <div class="sec-head sec-head--center reveal">
       <span class="eyebrow eyebrow--center">Follow Us</span>
-      <h2 class="title">세레니끄 산본점의<br>새로운 소식을 <em>SNS</em>에서 만나보세요</h2>
+      <h2 class="title">세레니끄 산본점 공식 채널</h2>
     </div>
     <div class="sns-grid">%s</div>
   </div>
 </section>''' % html_cards
-    return subpage('sns.html', inner, '세레니끄 산본점 SNS — 블로그, 유튜브, 인스타그램, 카카오톡 채널')
+    # Preserve links to the former social channels page.
+    return subpage('sns.html', inner)
 
 
 def build_event():
@@ -1131,7 +1314,7 @@ def build_event():
 </section>''' % (SITE['kakao'], SITE['insta'], icon('insta'),
                  icon('check'), icon('check'), icon('check'), icon('check'), icon('check'), icon('check'),
                  membership_tables_html())
-    return subpage('event.html', inner, '세레니끄 산본점 이벤트 및 멤버십 상시 혜택')
+    return subpage('event.html', inner)
 
 
 # =========================================================
@@ -1145,13 +1328,14 @@ def main():
         'history.html': build_history(),
         'location.html': build_location(),
         'faq.html': build_faq(),
-        'sns.html': build_sns(),
+        'sns.html': build_gallery(),
         'event.html': build_event(),
     }
     for f in PROGRAMS:
         out[f] = build_program(f)
     for f in HOMECARE:
         out[f] = build_homecare(f)
+    seo.write_discovery(ROOT, out)
     for name, src in out.items():
         with open(os.path.join(ROOT, name), 'w', encoding='utf-8') as fp:
             fp.write(src)
