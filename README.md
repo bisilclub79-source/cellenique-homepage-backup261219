@@ -4,6 +4,7 @@
 
 ## 폴더 구조
 
+- `AGENTS.md`: 새 지점 홈페이지 복제(Remix) 시 AI가 참고하는 지점 커스터마이징·다국어·멀티 사이트 배포 규칙서
 - `build.py`: 모든 HTML 페이지(`index.html` 및 하위 18개 페이지)를 생성하는 빌드 스크립트
 - `assets/css/style.css`: 전체 스타일시트
 - `assets/js/main.js`: 슬라이더, 탭, 모달, 아코디언 등 인터랙션 스크립트
