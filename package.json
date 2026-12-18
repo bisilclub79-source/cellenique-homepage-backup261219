@@ -6,8 +6,10 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
-    "build": "node --check server.js && python3 build.py",
-    "lint": "node --check server.js"
+    "build": "node --check server.js && node scripts/build-hosting.js",
+    "build:hosting": "node scripts/build-hosting.js",
+    "deploy:hosting": "npx firebase-tools deploy --only hosting",
+    "lint": "node --check server.js && node --check scripts/build-hosting.js && node --check assets/js/main.js"
   },
   "dependencies": {
     "express": "^4.21.2"

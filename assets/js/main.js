@@ -71,6 +71,7 @@
   }
 
   var flags = document.getElementById('flags');
+  var picker = language.closest('.dock__language');
   function setFlags(open) {
     flags.hidden = !open;
     language.setAttribute('aria-expanded', open);
@@ -105,17 +106,10 @@
   var header = document.querySelector('.header');
   var topBtn = document.querySelector('.dock__top');
   var desktopHeader = window.matchMedia('(min-width: 961px)');
-  // Move the same picker so the selected language survives viewport changes.
-  var picker = language.closest('.dock__language');
-  var mobileSlot = picker.nextElementSibling;
-  var desktopSlot = header.querySelector('.header__map');
-  function placeLanguage() {
+  desktopHeader.addEventListener('change', function () {
     setFlags(false);
-    (desktopHeader.matches ? desktopSlot : mobileSlot).before(picker);
-  }
-  placeLanguage();
-  desktopHeader.addEventListener('change', placeLanguage);
-  desktopHeader.addEventListener('change', onScroll);
+    onScroll();
+  });
   if (header) {
     header.addEventListener('focusin', onScroll);
     header.addEventListener('focusout', function () { requestAnimationFrame(onScroll); });
