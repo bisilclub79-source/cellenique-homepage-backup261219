@@ -56,7 +56,13 @@
     messages = next;
     locale = code;
     document.documentElement.lang = code === 'zh' ? 'zh-Hans' : code;
-    language.previousElementSibling.textContent = code.toUpperCase();
+    flags.querySelectorAll('button').forEach(function (option) {
+      option.setAttribute('aria-pressed', option.value === code);
+      if (option.value === code) {
+        language.querySelector('img').src = option.querySelector('img').src;
+        language.setAttribute('aria-label', '언어 선택 / Language · ' + option.getAttribute('aria-label'));
+      }
+    });
     localize(body);
     var play = document.querySelector('[data-play]');
     if (play) play.setAttribute('aria-label', translate(play.closest('.is-paused') ? '슬라이드 재생' : '슬라이드 일시정지'));
@@ -64,7 +70,28 @@
     try { localStorage.setItem('cellenique-language', code); } catch (_) {}
   }
 
-  language.addEventListener('change', function () { changeLanguage(language.value); });
+  var flags = document.getElementById('flags');
+  function setFlags(open) {
+    flags.hidden = !open;
+    language.setAttribute('aria-expanded', open);
+  }
+  language.addEventListener('click', function () { setFlags(flags.hidden); });
+  flags.addEventListener('click', function (event) {
+    var option = event.target.closest('button');
+    if (!option) return;
+    setFlags(false);
+    language.focus({ preventScroll: true });
+    changeLanguage(option.value);
+  });
+  document.addEventListener('click', function (event) {
+    if (!flags.hidden && !picker.contains(event.target)) setFlags(false);
+  });
+  document.addEventListener('keydown', function (event) {
+    if (!flags.hidden && event.key === 'Escape') {
+      setFlags(false);
+      language.focus();
+    }
+  });
   function restoreLanguage() {
     var code = 'ko';
     try { code = localStorage.getItem('cellenique-language') || 'ko'; } catch (_) {}
@@ -83,6 +110,7 @@
   var mobileSlot = picker.nextElementSibling;
   var desktopSlot = header.querySelector('.header__map');
   function placeLanguage() {
+    setFlags(false);
     (desktopHeader.matches ? desktopSlot : mobileSlot).before(picker);
   }
   placeLanguage();
@@ -93,8 +121,9 @@
     header.addEventListener('focusout', function () { requestAnimationFrame(onScroll); });
   }
 
-  function onScroll() {
+  function onScroll(event) {
     var y = window.scrollY;
+    if (!flags.hidden && event && event.type === 'scroll') setFlags(false);
     if (header) {
       header.classList.toggle('is-solid', y > 40);
       // Keep keyboard navigation visible while the header has focus.

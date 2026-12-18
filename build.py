@@ -568,17 +568,16 @@ def dock():
     return '''
 <nav class="dock" aria-label="빠른 문의 및 예약">
   <button class="dock__btn dock__btn--quick" type="button" data-open-overlay data-tip="바로가기" aria-label="전체 메뉴 바로가기">%s</button>
-  <label class="dock__btn dock__language" lang="en">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></svg>
-    <span aria-hidden="true">KO</span>
-    <select id="language" aria-label="언어 선택 / Language">
-      <option lang="ko" value="ko">한국어</option>
-      <option lang="en" value="en">English</option>
-      <option lang="ja" value="ja">日本語</option>
-      <option lang="zh-Hans" value="zh">简体中文</option>
-      <option lang="es" value="es">Español</option>
-    </select>
-  </label>
+  <div class="dock__language">
+    <button type="button" id="language" value="ko" aria-expanded="false" aria-controls="flags" aria-label="언어 선택 / Language · 한국어"><img src="assets/img/flags/kr.png" alt=""></button>
+    <div id="flags" hidden>
+      <button type="button" value="ko" lang="ko" aria-label="한국어" aria-pressed="true"><img src="assets/img/flags/kr.png" alt=""></button>
+      <button type="button" value="en" lang="en" aria-label="English" aria-pressed="false"><img src="assets/img/flags/us.png" alt=""></button>
+      <button type="button" value="ja" lang="ja" aria-label="日本語" aria-pressed="false"><img src="assets/img/flags/jp.png" alt=""></button>
+      <button type="button" value="zh" lang="zh" aria-label="简体中文" aria-pressed="false"><img src="assets/img/flags/cn.png" alt=""></button>
+      <button type="button" value="es" lang="es" aria-label="Español" aria-pressed="false"><img src="assets/img/flags/es.png" alt=""></button>
+    </div>
+  </div>
   <a class="dock__btn dock__btn--tel" href="tel:%s" data-tip="전화 문의" aria-label="전화 문의">%s<span>전화 문의</span></a>
   <a class="dock__btn dock__btn--kakao" href="%s" target="_blank" rel="noopener" data-tip="카카오톡 상담" aria-label="카카오톡 상담"><img src="assets/img/btn-kakao.png" alt=""><span>카톡 상담</span></a>
   <a class="dock__btn dock__btn--naver" href="%s" target="_blank" rel="noopener" data-tip="네이버 예약" aria-label="네이버 예약">
