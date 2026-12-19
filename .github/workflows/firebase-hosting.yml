@@ -14,8 +14,11 @@ jobs:
   build_and_deploy:
     runs-on: ubuntu-latest
     env:
-      SITE_URL: ${{ vars.SITE_URL || 'https://cellenique-sanbon.web.app' }}
+      SITE_URL: ${{ vars.SITE_URL || 'https://www.celleniquesanbon.com' }}
+      BASE_URL: ${{ vars.SITE_URL || 'https://www.celleniquesanbon.com' }}
       GA4_ID: ${{ vars.GA4_ID }}
+      GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+      NAVER_SITE_VERIFICATION: ${{ vars.NAVER_SITE_VERIFICATION }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4

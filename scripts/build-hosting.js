@@ -30,10 +30,15 @@ function runPythonBuild() {
 }
 
 function build404Html(indexHtml) {
-  if (/<meta\s+name=["']robots["']/i.test(indexHtml)) {
-    return indexHtml;
+  let out = indexHtml
+    .replace(/<link[^>]*\brel=["']canonical["'][^>]*>\s*/gi, '')
+    .replace(/<title>[\s\S]*?<\/title>/i, '<title>페이지를 찾을 수 없습니다 | 세레니끄 산본점</title>');
+  if (/<meta[^>]*\bname=["']robots["'][^>]*>/i.test(out)) {
+    out = out.replace(/<meta[^>]*\bname=["']robots["'][^>]*>/gi, '<meta name="robots" content="noindex, nofollow">');
+  } else {
+    out = out.replace('</head>', '<meta name="robots" content="noindex, nofollow">\n</head>');
   }
-  return indexHtml.replace('</head>', '<meta name="robots" content="noindex">\n</head>');
+  return out;
 }
 
 function main() {

@@ -531,7 +531,7 @@ def overlay():
       <div class="overlay__contact">
         <a class="ch-btn ch-btn--store" href="tel:%s">%s %s</a>
         <a class="ch-btn ch-btn--naver" href="%s" target="_blank" rel="noopener">%s 네이버 예약</a>
-        <a class="ch-btn ch-btn--kakao" href="%s" target="_blank" rel="noopener"><img src="assets/img/btn-kakao.png" alt=""> 카카오톡 상담</a>
+        <a class="ch-btn ch-btn--kakao" href="%s" target="_blank" rel="noopener"><img src="assets/img/btn-kakao.png" width="82" height="82" decoding="async" alt=""> 카카오톡 상담</a>
       </div>
     </div>
   </div>
@@ -569,17 +569,17 @@ def dock():
 <nav class="dock" aria-label="빠른 문의 및 예약">
   <button class="dock__btn dock__btn--quick" type="button" data-open-overlay data-tip="바로가기" aria-label="전체 메뉴 바로가기">%s</button>
   <div class="dock__language">
-    <button type="button" id="language" value="ko" aria-expanded="false" aria-controls="flags" aria-label="언어 선택 / Language · 한국어"><img src="assets/img/flags/kr.png" alt=""></button>
+    <button type="button" id="language" value="ko" aria-expanded="false" aria-controls="flags" aria-label="언어 선택 / Language · 한국어"><img src="assets/img/flags/kr.png" width="160" height="107" alt=""></button>
     <div id="flags" hidden>
-      <button type="button" value="ko" lang="ko" aria-label="한국어" aria-pressed="true"><img src="assets/img/flags/kr.png" alt=""></button>
-      <button type="button" value="en" lang="en" aria-label="English" aria-pressed="false"><img src="assets/img/flags/us.png" alt=""></button>
-      <button type="button" value="ja" lang="ja" aria-label="日本語" aria-pressed="false"><img src="assets/img/flags/jp.png" alt=""></button>
-      <button type="button" value="zh" lang="zh" aria-label="简体中文" aria-pressed="false"><img src="assets/img/flags/cn.png" alt=""></button>
-      <button type="button" value="es" lang="es" aria-label="Español" aria-pressed="false"><img src="assets/img/flags/es.png" alt=""></button>
+      <button type="button" value="ko" lang="ko" aria-label="한국어" aria-pressed="true"><img src="assets/img/flags/kr.png" width="160" height="107" loading="lazy" decoding="async" alt=""></button>
+      <button type="button" value="en" lang="en" aria-label="English" aria-pressed="false"><img src="assets/img/flags/us.png" width="160" height="84" loading="lazy" decoding="async" alt=""></button>
+      <button type="button" value="ja" lang="ja" aria-label="日本語" aria-pressed="false"><img src="assets/img/flags/jp.png" width="160" height="107" loading="lazy" decoding="async" alt=""></button>
+      <button type="button" value="zh" lang="zh" aria-label="简体中文" aria-pressed="false"><img src="assets/img/flags/cn.png" width="160" height="107" loading="lazy" decoding="async" alt=""></button>
+      <button type="button" value="es" lang="es" aria-label="Español" aria-pressed="false"><img src="assets/img/flags/es.png" width="160" height="107" loading="lazy" decoding="async" alt=""></button>
     </div>
   </div>
   <a class="dock__btn dock__btn--tel" href="tel:%s" data-tip="전화 문의" aria-label="전화 문의">%s<span>전화 문의</span></a>
-  <a class="dock__btn dock__btn--kakao" href="%s" target="_blank" rel="noopener" data-tip="카카오톡 상담" aria-label="카카오톡 상담"><img src="assets/img/btn-kakao.png" alt=""><span>카톡 상담</span></a>
+  <a class="dock__btn dock__btn--kakao" href="%s" target="_blank" rel="noopener" data-tip="카카오톡 상담" aria-label="카카오톡 상담"><img src="assets/img/btn-kakao.png" width="82" height="82" decoding="async" alt=""><span>카톡 상담</span></a>
   <a class="dock__btn dock__btn--naver" href="%s" target="_blank" rel="noopener" data-tip="네이버 예약" aria-label="네이버 예약">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path fill-rule="evenodd" d="M5 3V1h2v2h10V1h2v2h3v19H2V3zM4.5 8v11.5h15V8z"/>
@@ -597,11 +597,61 @@ def store_button(classes, label, *, bag=False):
     return f'<a class="{classes}" href="{E(SITE["store"])}" target="_blank" rel="noopener">{content}</a>'
 
 
+IMG_DIM = {
+    'hero1.webp': (1536, 1024),
+    'hero2.webp': (1590, 859),
+    'hero3.webp': (1590, 859),
+    'hero4.webp': (1590, 859),
+    'prog-face.webp': (1254, 1254),
+    'prog-body.webp': (1254, 1254),
+    'prog-total.webp': (1254, 1254),
+    'prog-slim.webp': (1254, 1254),
+    'prog-maternity.webp': (1254, 1254),
+    'prog-wedding.webp': (1254, 1254),
+    'prog2-face.webp': (1537, 1023),
+    'prog2-body.webp': (1536, 1024),
+    'prog2-total.webp': (1537, 1023),
+    'prog2-slim.webp': (1545, 1018),
+    'prog2-maternity.webp': (1537, 1023),
+    'prog2-wedding.webp': (1537, 1023),
+    'event-bg.webp': (1920, 1080),
+    'channel-blog.png': (97, 97),
+    'channel-youtube.svg': (160, 110),
+    'channel-instagram.png': (180, 180),
+    'channel-kakao.png': (48, 48),
+}
+
+
+def img_wh(filename):
+    w, h = IMG_DIM[filename]
+    return f'width="{w}" height="{h}"'
+
+
+def breadcrumbs_for(cur):
+    if cur == 'index.html' or cur not in PAGE_INFO:
+        return None
+    info = PAGE_INFO[cur]
+    cat = CAT[info['cat']]
+    if info['is_hub']:
+        return [('홈', 'index.html'), (info['ko'], cur)]
+    return [('홈', 'index.html'), (cat[2], cat[1]), (info['ko'], cur)]
+
+
 def layout(cur, content, is_home=False):
     title, desc = seo.PAGES[cur[:-5]]
     title += ' | ' + SITE['name']
     image = 'hero1.webp' if is_home else PAGE_INFO[cur]['hero']
-    social = seo.metadata(cur, SITE, title, desc, image)
+    social = seo.metadata(
+        cur,
+        SITE,
+        title,
+        desc,
+        image,
+        image_alt=PHOTO_ALT.get(image),
+        breadcrumbs=breadcrumbs_for(cur),
+        program=PROGRAMS.get(cur),
+        faqs=FAQ if cur == 'faq.html' else None,
+    )
     return '''<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -611,6 +661,7 @@ def layout(cur, content, is_home=False):
 <meta name="description" content="%s">
 %s
 <link rel="icon" href="assets/img/favicon.webp">
+<link rel="preload" as="image" href="assets/img/%s" fetchpriority="high">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -645,25 +696,25 @@ def layout(cur, content, is_home=False):
     </div>
   </div>
 </div>
-<script src="assets/js/analytics.js"></script>
-<script src="assets/js/main.js"></script>
+<script defer src="assets/js/analytics.js"></script>
+<script defer src="assets/js/main.js"></script>
 </body>
 </html>
-''' % (E(title), E(desc), social, 'is-home' if is_home else 'is-sub', header(cur), content, footer(), dock(), overlay(),
+''' % (E(title), E(desc), social, image, 'is-home' if is_home else 'is-sub', header(cur), content, footer(), dock(), overlay(),
        store_button('btn btn--wine btn--sm', '스마트스토어 구매'), SITE['kakao'])
 
 
 PHOTO_ALT = {
-    'hero1.webp': '손으로 볼을 감싼 여성',
-    'hero2.webp': '관리사가 등과 어깨를 마사지하는 모습',
-    'hero3.webp': '함께 책을 살펴보는 두 사람',
-    'hero4.webp': '옆으로 누워 어깨 관리를 받는 모습',
-    'prog2-face.webp': '얼굴선을 따라 양손으로 마사지하는 모습',
-    'prog2-body.webp': '종아리와 발목을 풀어주는 아로마 바디관리',
-    'prog2-total.webp': '전신 관리 침대에서 받는 하체 관리',
-    'prog2-slim.webp': '줄자로 허리둘레를 측정하는 모습',
-    'prog2-wedding.webp': '부케를 든 웨딩드레스 차림의 신부',
-    'prog2-maternity.webp': '옆으로 누워 편안하게 등 관리를 받는 모습',
+    'hero1.webp': '세레니끄 산본점 맞춤 피부관리를 상징하는 깨끗한 피부 결의 여성',
+    'hero2.webp': '전문 관리사가 아로마 오일로 등과 어깨를 이완 관리하는 모습',
+    'hero3.webp': '웨딩케어 상담 북을 함께 살펴보는 예비 신부와 신랑',
+    'hero4.webp': '옆으로 누워 편안하게 어깨와 등 관리를 받는 고객',
+    'prog2-face.webp': '얼굴 윤곽선을 따라 양손으로 섬세하게 페이스 마사지하는 모습',
+    'prog2-body.webp': '아로마 오일로 종아리와 발목을 부드럽게 풀어주는 바디 순환관리',
+    'prog2-total.webp': '관리 침대에서 편안하게 얼굴·바디 종합관리를 받는 모습',
+    'prog2-slim.webp': '줄자로 허리 라인을 확인하는 슬림바디관리 상담 모습',
+    'prog2-wedding.webp': '웨딩드레스와 부케 차림으로 예식을 준비하는 신부',
+    'prog2-maternity.webp': '임산부가 옆으로 누워 안전하고 편안하게 등 관리를 받는 모습',
 }
 
 
@@ -677,13 +728,13 @@ def page_hero(cur, title=None):
             icon('home'), cat[1], E(cat[2]), E(info['ko']))
     return '''
 <section class="phero">
-  <div class="phero__bg"><img src="assets/img/%s" alt="%s" fetchpriority="high"></div>
+  <div class="phero__bg"><img src="assets/img/%s" %s alt="%s" fetchpriority="high" decoding="async"></div>
   <div class="container phero__content">
     <nav class="crumb" aria-label="현재 위치">%s</nav>
     <h1 class="phero__title">%s</h1>
     <p class="phero__en">%s</p>
   </div>
-</section>''' % (info['hero'], E(PHOTO_ALT[info['hero']]), crumb, E(title or info['ko']), info['en'])
+</section>''' % (info['hero'], img_wh(info['hero']), E(PHOTO_ALT[info['hero']]), crumb, E(title or info['ko']), info['en'])
 
 
 def subnav(cur):
@@ -734,7 +785,7 @@ def back_strip(cur):
 
 def channel_btns():
     return '''<div class="channel-btns">
-  <a class="ch-btn ch-btn--kakao" href="%s" target="_blank" rel="noopener"><img src="assets/img/btn-kakao.png" alt="">카카오톡 상담</a>
+  <a class="ch-btn ch-btn--kakao" href="%s" target="_blank" rel="noopener"><img src="assets/img/btn-kakao.png" width="82" height="82" decoding="async" alt="">카카오톡 상담</a>
   <a class="ch-btn ch-btn--naver" href="%s" target="_blank" rel="noopener">%s네이버 예약</a>
 %s
 </div>''' % (SITE['kakao'], SITE['booking'], icon('calendar'), store_button('ch-btn ch-btn--store', '스마트스토어', bag=True))
@@ -749,8 +800,17 @@ def subpage(cur, inner, title=None):
 # STEP 1 : HOME
 # =========================================================
 def build_home():
-    slides = ''.join('<div class="hero__slide%s"><img src="assets/img/hero%d.webp" alt="%s"%s></div>'
-                     % (' is-active' if i == 1 else '', i, E(PHOTO_ALT['hero%d.webp' % i]), ' fetchpriority="high"' if i == 1 else ' loading="lazy" fetchpriority="low"') for i in range(1, 5))
+    slides = ''.join(
+        '<div class="hero__slide%s"><img src="assets/img/hero%d.webp" %s alt="%s"%s></div>'
+        % (
+            ' is-active' if i == 1 else '',
+            i,
+            img_wh('hero%d.webp' % i),
+            E(PHOTO_ALT['hero%d.webp' % i]),
+            ' fetchpriority="high" decoding="async"' if i == 1 else ' loading="lazy" decoding="async" fetchpriority="low"',
+        )
+        for i in range(1, 5)
+    )
 
     cards = ''
     for idx, (key, hub, ko, en, ic, hero, desc, hint) in enumerate(CATEGORIES, 1):
@@ -819,14 +879,14 @@ def build_brand_hub():
     for n, (href, img, en, ko, desc) in enumerate(items, 1):
         cards += '''
       <a class="pcard reveal reveal-d%d" href="%s">
-        <div class="pcard__img"><img src="assets/img/%s" alt="%s" loading="lazy"><span class="pcard__num">0%d</span></div>
+        <div class="pcard__img"><img src="assets/img/%s" %s alt="%s" loading="lazy" decoding="async"><span class="pcard__num">0%d</span></div>
         <div class="pcard__body">
           <p class="pcard__en">%s</p>
           <h2 class="pcard__name">%s</h2>
           <p class="pcard__desc">%s</p>
           <div class="pcard__meta"><span>자세히 보기</span><span class="pcard__go">%s</span></div>
         </div>
-      </a>''' % (n, href, img, E(ko), n, en, E(ko), E(desc), icon('arrow'))
+      </a>''' % (n, href, img, img_wh(img), E('세레니끄 산본점 ' + ko), n, en, E(ko), E(desc), icon('arrow'))
     inner = '''
 <section class="section">
   <div class="container">
@@ -848,14 +908,14 @@ def build_programs_hub():
         d = PROGRAMS[f]
         pcards += '''
       <a class="pcard reveal reveal-d%d" href="%s">
-        <div class="pcard__img"><img src="assets/img/%s" alt="%s" loading="lazy"><span class="pcard__num">0%d</span></div>
+        <div class="pcard__img"><img src="assets/img/%s" %s alt="%s" loading="lazy" decoding="async"><span class="pcard__num">0%d</span></div>
         <div class="pcard__body">
           <p class="pcard__en">%s</p>
           <h2 class="pcard__name">%s</h2>
           <p class="pcard__desc">%s</p>
           <div class="pcard__meta"><span>%d개 코스 · <b>%s</b></span><span class="pcard__go">%s</span></div>
         </div>
-      </a>''' % ((n - 1) % 3 + 1, f, d['card'], E(d['title']), n, d['en'], E(d['menu']), E(d['short']), len(d['courses']), E(d['from']), icon('arrow'))
+      </a>''' % ((n - 1) % 3 + 1, f, d['card'], img_wh(d['card']), E('세레니끄 산본점 ' + d['title']), n, d['en'], E(d['menu']), E(d['short']), len(d['courses']), E(d['from']), icon('arrow'))
     inner = '''
 <section class="section">
   <div class="container">
@@ -875,7 +935,7 @@ def build_homecare_hub():
     lines = ''
     for i, f in enumerate(['homecare-basic.html', 'homecare-functional.html', 'homecare-premium.html']):
         d = HOMECARE[f]
-        imgs = ''.join('<img src="assets/img/prod-%s-%d.jpg" alt="%s" loading="lazy">' % (d['img'], k, E(d['items'][k-1][0])) for k in (1, 2, 3))
+        imgs = ''.join('<img src="assets/img/prod-%s-%d.jpg" width="300" height="300" alt="세레니끄 %s" loading="lazy" decoding="async">' % (d['img'], k, E(d['items'][k-1][0])) for k in (1, 2, 3))
         lines += '''
       <a class="line-card reveal reveal-d%d" href="%s">
         <span class="line-card__tag">%s</span>
@@ -920,13 +980,14 @@ def build_program(f):
         selected = ' is-on' if i == 0 else ''
         active = 'true' if i == 0 else 'false'
         main_price = ('회원 ' if has_membership else '4회 ') + c['price'][1]
+        sub_label = '1회 '
         selector_cards += '''
-      <button class="csel%s" type="button" data-course="%d" aria-pressed="%s" aria-controls="course-%d">
+      <li class="csel">
         <strong class="csel__name">%s</strong>
         <span class="csel__time">%s</span>
         <span class="csel__rec">%s</span>
-        <span class="csel__price"><b>%s</b> <small>1회 %s</small></span>
-      </button>''' % (selected, i, active, i, E(c['name']), E(c['time']), E(c['rec']), E(main_price), E(c['price'][0]))
+        <span class="csel__price"><b>%s</b> <small>%s%s</small></span>
+      </li>''' % (E(c['name']), E(c['time']), E(c['rec']), E(main_price), sub_label, E(c['price'][0]))
         tabs += '''
       <button type="button" role="tab" id="tab-%d" data-course="%d" class="course-tab%s"
               aria-controls="course-%d" aria-selected="%s" tabindex="%d">%s</button>''' % (
@@ -968,8 +1029,8 @@ def build_program(f):
       <p class="lead">%s</p>
 %s
     </div>
-    <div class="csel-grid" role="group" aria-label="코스별 시간과 가격">%s
-    </div>
+    <ul class="csel-grid" aria-label="코스별 시간과 가격">%s
+    </ul>
     <div id="courses">
       <div class="course-tabs" role="tablist" aria-label="코스 상세 보기">%s
       </div>
@@ -989,14 +1050,14 @@ def build_homecare(f):
       <button class="prod prod--btn reveal reveal-d%d" type="button"
         data-pmodal-name="%s" data-pmodal-vol="%s" data-pmodal-m="%s원" data-pmodal-n="정상가 %s원"
         data-pmodal-desc="%s" data-pmodal-img="%s">
-        <div class="prod__img"><span class="prod__vol">%s</span><img src="%s" alt="세레니끄 %s" loading="lazy"></div>
+        <div class="prod__img"><span class="prod__vol">%s</span><img src="%s" width="300" height="300" alt="세레니끄 %s (%s)" loading="lazy" decoding="async"></div>
         <div class="prod__body">
           <h3>%s</h3>
           <p>%s</p>
           <div class="prod__price"><span class="m"><small>회원가</small>%s원</span><span class="prod__more">상세보기 %s</span></div>
         </div>
       </button>''' % ((i - 1) % 3 + 1, E(name), E(vol), E(m), E(n), E(summary + " " + desc), img_src,
-                      E(vol), img_src, E(name), E(name), E(summary), E(m), icon('arrow'))
+                      E(vol), img_src, E(name), E(vol), E(name), E(summary), E(m), icon('arrow'))
     inner = '''
 <section class="section">
   <div class="container">
@@ -1020,7 +1081,7 @@ def build_about():
     inner = '''
 <section class="section">
   <div class="container story">
-    <div class="reveal"><img src="assets/img/hero2.webp" alt="관리사가 등과 어깨를 마사지하는 모습" style="object-position:75%% center"></div>
+    <div class="reveal"><img src="assets/img/hero2.webp" width="1590" height="859" alt="전문 관리사가 아로마 오일로 등과 어깨를 이완 관리하는 모습" loading="lazy" decoding="async" style="object-position:75%% center"></div>
     <div class="reveal reveal-d2">
       <span class="eyebrow">Cellenique Story</span>
       <h2 class="title">건강하고 젊은 피부에 대한 약속<br>고품격 에스테틱 프랜차이즈 <em>세레니끄</em></h2>
@@ -1201,10 +1262,11 @@ SLIM_EXAMPLES = [
 
 def gallery_cards(group, items):
     before, after = ('슬리밍 전', '슬리밍 후') if group == 'slim' else ('관리 전', '관리 후')
+    kind = '슬리밍 전후 비교 예시 이미지' if group == 'slim' else '피부관리 전후 비교 예시 이미지'
     return ''.join(f'''
       <figure class="skin-card">
         <button type="button" class="skin-pair" aria-haspopup="dialog" aria-labelledby="{group}-{key} skin-zoom">
-          <img src="assets/img/{group}-{key}.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="{E(label)}">
+          <img src="assets/img/{group}-{key}.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="{E(label)} {kind}">
           {icon('zoom')}
           <span class="skin-labels"><span>{before}</span><span>{after}</span></span>
         </button>
@@ -1271,9 +1333,9 @@ def build_gallery():
         ('channel-youtube.svg', '유튜브 채널', 'YouTube', '셀크리닉TV에서 관리 영상을 만나보세요.', SITE['youtube']),
         ('channel-instagram.png', '인스타그램', 'Instagram', '산본점의 일상과 이벤트 소식', SITE['insta']),
     ]
-    html_cards = ''.join('<a class="sns-card reveal reveal-d%d" href="%s" target="_blank" rel="noopener"><img src="assets/img/%s" alt=""><h3>%s</h3><p class="en">%s</p><p>%s</p><span class="text-link">채널 바로가기 %s</span></a>'
-                         % (i + 1, u, img, E(t), en, E(d), icon('arrow')) for i, (img, t, en, d, u) in enumerate(cards))
-    html_cards += '<a class="sns-card reveal reveal-d4" href="%s" target="_blank" rel="noopener"><img src="assets/img/channel-kakao.png" alt=""><h3>카카오톡 채널</h3><p class="en">Kakao Channel</p><p>1:1 상담 및 예약 문의</p><span class="text-link">상담 시작하기 %s</span></a>' % (SITE['kakao'], icon('arrow'))
+    html_cards = ''.join('<a class="sns-card reveal reveal-d%d" href="%s" target="_blank" rel="noopener"><img src="assets/img/%s" %s loading="lazy" decoding="async" alt=""><h3>%s</h3><p class="en">%s</p><p>%s</p><span class="text-link">채널 바로가기 %s</span></a>'
+                         % (i + 1, u, img, img_wh(img), E(t), en, E(d), icon('arrow')) for i, (img, t, en, d, u) in enumerate(cards))
+    html_cards += '<a class="sns-card reveal reveal-d4" href="%s" target="_blank" rel="noopener"><img src="assets/img/channel-kakao.png" %s loading="lazy" decoding="async" alt=""><h3>카카오톡 채널</h3><p class="en">Kakao Channel</p><p>1:1 상담 및 예약 문의</p><span class="text-link">상담 시작하기 %s</span></a>' % (SITE['kakao'], img_wh('channel-kakao.png'), icon('arrow'))
     inner = comparison_gallery() + '''
 <section class="section--tight" id="channels">
   <div class="container">
@@ -1293,19 +1355,20 @@ def build_event():
 <section class="section" id="monthly-event">
   <div class="container">
     <div class="event-hero reveal">
-      <img src="assets/img/event-bg.webp" alt="이달의 이벤트">
+      <img src="assets/img/event-bg.webp" %s alt="세레니끄 산본점 이달의 이벤트 안내 이미지" decoding="async">
       <div class="event-hero__body">
         <span class="eyebrow">Monthly Event</span>
         <h2 class="title">이달의 <em>이벤트</em></h2>
         <p class="lead">매월 새롭게 준비되는 세레니끄 산본점만의 특별한 혜택을 만나보세요. 진행 중인 이벤트는 카카오톡 채널과 인스타그램에서 가장 빠르게 안내해 드립니다.</p>
         <div class="channel-btns">
-          <a class="ch-btn ch-btn--kakao" href="%s" target="_blank" rel="noopener"><img src="assets/img/btn-kakao.png" alt="">이벤트 문의</a>
+          <a class="ch-btn ch-btn--kakao" href="%s" target="_blank" rel="noopener"><img src="assets/img/btn-kakao.png" width="82" height="82" decoding="async" alt="">이벤트 문의</a>
           <a class="ch-btn ch-btn--store" href="%s" target="_blank" rel="noopener">%s인스타그램</a>
         </div>
       </div>
     </div>
   </div>
-</section>
+</section>''' % (img_wh('event-bg.webp'), SITE['kakao'], SITE['insta'], icon('insta'))
+    inner += '''
 <section class="section bg-cream" id="membership-benefit">
   <div class="container">
     <div class="sec-head sec-head--center reveal"><span class="eyebrow eyebrow--center">Membership Benefit</span><h2 class="title">멤버십 회원 <em>상시 혜택</em></h2></div>
@@ -1321,8 +1384,7 @@ def build_event():
       </div>
     </div>
   </div>
-</section>''' % (SITE['kakao'], SITE['insta'], icon('insta'),
-                 icon('check'), icon('check'), icon('check'), icon('check'), icon('check'), icon('check'),
+</section>''' % (icon('check'), icon('check'), icon('check'), icon('check'), icon('check'), icon('check'),
                  membership_tables_html())
     return subpage('event.html', inner)
 

@@ -630,20 +630,17 @@ body.is-home .header:not(.is-solid) { background: var(--white); }
 .price-table tr { transition: background .3s; cursor: pointer; }
 .price-table tbody tr:hover { background: var(--cream); }
 
-/* The comparison buttons and detail tabs share one selection. */
+/* Read-only course price overview above the interactive detail tabs. */
 .program-detail { padding: 56px 0 72px; }
 .program-detail .sec-head { margin-bottom: 32px; }
 .program-detail .title { margin-top: 0; }
-.csel-grid { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 14px; }
+.csel-grid { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; border: 1px solid var(--line); background: var(--white); }
 .csel {
   display: flex; flex-direction: column; align-items: flex-start; text-align: left;
-  padding: 20px; gap: 6px; border: 1px solid var(--line);
-  transition: border-color .25s, background .25s;
+  padding: 20px; gap: 6px;
 }
-.csel:hover { border-color: var(--gold); }
-.csel.is-on { background: var(--blush); border-color: var(--wine); }
 .csel__name { font: 500 20px/1.4 var(--serif-ko); letter-spacing: -.04em; }
-.csel.is-on .csel__name, .csel__price b { color: var(--wine); }
+.csel__price b { color: var(--wine); }
 .csel__time, .csel__price small { font-size: 13px; color: var(--ink-soft); white-space: nowrap; }
 .csel__rec { font-size: 14px; color: var(--ink-soft); line-height: 1.55; margin-bottom: 10px; }
 .csel__price { width: 100%; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); }
@@ -1116,16 +1113,20 @@ main:has(#slim-gallery:target, #channels:target) #skin-gallery { display: none; 
 
   /* A light, compact course comparison with a persistent detail selector. */
   .program-detail .sec-head { margin-bottom: 20px; }
-  .csel-grid { gap: 8px; }
+  .csel-grid { gap: 0; }
   .csel {
-    display: grid; grid-template-columns: 1fr auto auto; align-items: center;
-    padding: 8px 12px; gap: 6px; min-height: 50px; line-height: 1.35;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center;
+    padding: 8px 14px; gap: 8px; min-height: 40px; line-height: 1.35;
   }
-  .csel__name { font: 500 16px/1.4 var(--sans); }
-  .csel__time { font-size: 12.5px; }
+  .csel__name { font: 500 clamp(13px, 3.6vw, 16px)/1.35 var(--sans); white-space: nowrap; }
+  .csel__time { font-size: clamp(11px, 3vw, 12.5px); }
   .csel__rec { display: none; }
-  .csel__price { padding: 0; border: 0; margin: 0; text-align: right; font-size: 14px; min-width: 78px; }
-  .csel__price small { display: block; margin: 2px 0 0; font-size: 12px; }
+  .csel__price {
+    display: inline-flex; align-items: baseline; justify-content: flex-end; gap: 5px;
+    width: auto; padding: 0; border: 0; margin: 0; text-align: right;
+    font-size: clamp(12px, 3.3vw, 14px); white-space: nowrap;
+  }
+  .csel__price small { display: inline; margin: 0; font-size: clamp(10.5px, 2.8vw, 12px); }
   #courses { margin-top: 24px; }
   .course-tab { font-size: 14px; min-height: 46px; letter-spacing: -.04em; }
   .course { padding-top: 18px; }
@@ -1167,8 +1168,8 @@ main:has(#slim-gallery:target, #channels:target) #skin-gallery { display: none; 
   .line-card__foot { flex-wrap: wrap; gap: 8px; }
   .loc-card .text-link { font-size: 13px; gap: 4px; }
   .csel { display: flex; gap: 4px; padding: 12px 6px; text-align: center; }
-  .csel__price { margin-top: auto; text-align: center; }
-  .csel__price small { display: inline-block; margin-left: 4px; }
+  .csel__price { margin-top: auto; width: 100%; justify-content: center; text-align: center; }
+  .csel__price small { display: inline; margin-left: 0; }
 }
 
 @media (max-width: 640px) {
@@ -1264,9 +1265,9 @@ main:has(#slim-gallery:target, #channels:target) #skin-gallery { display: none; 
   .sns-card .text-link { margin: 4px 0 0; justify-self: start; font-size: 12px; color: var(--wine); padding: 0; border: 0; }
 
   .program-detail .title { font-size: clamp(17px, 4.95vw, 22px); }
-  .csel-grid { grid-auto-flow: row; gap: 6px; }
-  .csel { padding-block: 6px; min-height: 48px; }
-  .csel__price { min-width: 84px; }
+  .csel-grid { grid-auto-flow: row; gap: 0; padding-block: 6px; }
+  .csel { padding: 7px 12px; gap: 6px; min-height: 36px; }
+  .csel__price { min-width: 0; }
   .course-tab { font-size: clamp(12px, 3.55vw, 15px); padding-inline: 1px; }
   .course__summary, .course__prices { font-size: clamp(12.5px, 3.6vw, 15px); gap: 5px 10px; }
   .course__summary { justify-content: space-between; }
@@ -1333,8 +1334,10 @@ main:has(#slim-gallery:target, #channels:target) #skin-gallery { display: none; 
   .ch-btn { font-size: 12.5px; }
   .hero__bar { display: none; }
   .csel { padding-inline: 8px; gap: 4px; }
-  .csel__name { font-size: 14px; }
-  .csel__price { min-width: 72px; font-size: 13px; }
+  .csel__name { font-size: 12px; }
+  .csel__time { font-size: 10.5px; }
+  .csel__price { min-width: 0; font-size: 11.5px; gap: 3px; }
+  .csel__price small { font-size: 10px; }
   .course__prices, .course__summary { column-gap: 6px; }
   .prod__body { padding: 9px; }
   .prod__more { display: none; }
@@ -1344,11 +1347,11 @@ main:has(#slim-gallery:target, #channels:target) #skin-gallery { display: none; 
 @media (max-height: 480px) and (orientation: landscape) and (max-width: 960px) {
   :root { --header-h: 48px; --bar-h: 48px; --nav-h: 44px; }
   .course-tabs { position: static; }
-  .csel-grid { grid-auto-flow: column; grid-template-columns: none; }
-  .csel { display: flex; padding: 8px 2px; gap: 2px; text-align: center; }
+  .csel-grid { grid-auto-flow: column; grid-template-columns: none; padding-block: 0; }
+  .csel { display: flex; padding: 8px 6px; gap: 2px; text-align: center; }
   .csel__name { font-size: 14px; }
-  .csel__price { text-align: center; margin-top: auto; }
-  .csel__price small { display: inline-block; margin-left: 4px; }
+  .csel__price { width: 100%; justify-content: center; text-align: center; margin-top: auto; }
+  .csel__price small { display: inline; margin-left: 0; }
   .hero--compact { padding-block: 16px 8px; gap: 6px; }
   .hero--compact .hero__title { margin-top: 6px; font-size: 28px; }
   .hero--compact .hero__sub { margin-top: 8px; font-size: 14px; }
@@ -1407,7 +1410,8 @@ html:not(:lang(ko)) .gnb__link { padding-inline: 9px; }
   html:not(:lang(ko)) .course__prices { flex: auto; justify-content: flex-start; }
   html:not(:lang(ko)) .course__prices > div { gap: 2px 5px; }
   html:not(:lang(ko)) .course-tab { text-wrap: balance; }
-  html:not(:lang(ko)) .csel__price small { display: block; margin-left: 0; }
+  html:not(:lang(ko)) .csel__price { flex-wrap: wrap; row-gap: 1px; }
+  html:not(:lang(ko)) .csel__price small { margin-left: 0; }
   html:not(:lang(ko)) .price-table--membership { table-layout: fixed; }
   html:not(:lang(ko)) .price-table--membership td { font-size: 12px; }
 }
@@ -1415,10 +1419,10 @@ html:not(:lang(ko)) .gnb__link { padding-inline: 9px; }
   html:not(:lang(ko)) .hero__title { font-size: clamp(19px, 5.65vw, 30px); }
   html:not(:lang(ko)) .hero__sub { font-size: clamp(12px, 3.2vw, 15px); }
   html:not(:lang(ko)) .cat-card__title { font-size: clamp(12px, 3.6vw, 16px); }
-  html:not(:lang(ko)) .csel { grid-template-columns: minmax(0,1fr) auto 40%; padding-inline: 8px; gap: 4px; }
+  html:not(:lang(ko)) .csel { grid-template-columns: minmax(0,1fr) auto minmax(0, 44%); padding-inline: 10px; gap: 6px; }
   html:not(:lang(ko)) .csel__price { font-size: 12px; min-width: 0; }
-  html:not(:lang(ko)) .csel__price small { font-size: 11.5px; }
-  html:not(:lang(ko)) .csel__name { font-size: 14px; }
+  html:not(:lang(ko)) .csel__price small { font-size: 11px; }
+  html:not(:lang(ko)) .csel__name { font-size: 13.5px; }
   html:not(:lang(ko)) .course-tab { font-size: clamp(11.5px, 3.3vw, 14px); padding-inline: 3px; }
   html:not(:lang(ko)) .pcard__meta { flex-wrap: wrap; }
   html:not(:lang(ko)) .price-table .packages span { white-space: normal; }

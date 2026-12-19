@@ -305,17 +305,13 @@
   }
   initGallery();
 
-  /* Course buttons and the compact detail tabs control the same panels. */
+  /* Only the horizontal detail tabs control the course panels. */
   function showCourse(i) {
-    document.querySelectorAll('[data-course]').forEach(function (b) {
+    document.querySelectorAll('.course-tabs [role="tab"]').forEach(function (b) {
       var on = Number(b.dataset.course) === i;
       b.classList.toggle('is-on', on);
-      if (b.getAttribute('role') === 'tab') {
-        b.setAttribute('aria-selected', String(on));
-        b.tabIndex = on ? 0 : -1;
-      } else {
-        b.setAttribute('aria-pressed', String(on));
-      }
+      b.setAttribute('aria-selected', String(on));
+      b.tabIndex = on ? 0 : -1;
     });
     document.querySelectorAll('.course').forEach(function (c, k) {
       c.classList.toggle('is-on', k === i);
@@ -534,7 +530,7 @@
       return;
     }
 
-    var cBtn = e.target.closest('[data-course]');
+    var cBtn = e.target.closest('.course-tabs [data-course]');
     if (cBtn) {
       showCourse(Number(cBtn.dataset.course));
       return;
