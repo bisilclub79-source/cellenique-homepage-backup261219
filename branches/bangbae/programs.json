@@ -1,0 +1,18 @@
+{
+  "face": {
+    "courses": {
+      "small-face": {
+        "enabled": false
+      }
+    }
+  },
+  "body": {
+    "courses": {
+      "aroma-focus": {
+        "name": "아로마기초 60",
+        "en": "Aroma Basic 60",
+        "time": "1시간"
+      }
+    }
+  }
+}

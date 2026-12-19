@@ -1,0 +1,81 @@
+{
+  "branchId": "bangbae",
+  "name": "세레니끄 방배사당점",
+  "shortName": "방배사당점",
+  "enName": "CELLENIQUE BANGBAESADANG",
+  "logoBranch": "BANGBAESADANG",
+  "heroBadge": "Bangbaesadang",
+  "heroSubHtml": "서초 방배에서 만나는 <br>맞춤 피부관리와 바디케어",
+  "brandHubEyebrow": "Cellenique Bangbaesadang",
+  "locationHubDesc": "서초구 동광로 1길 112 롯데캐슬헤론상가 매장 위치와 운영시간, 3시간 무료 주차 안내입니다.",
+  "domain": "https://www.celleniquebangbae.com",
+  "firebaseProjectId": "cellenique-sanbon",
+  "hostingSiteId": "cellenique-bangbaesadang",
+  "tel": "02-582-1580",
+  "internationalTel": "+82-2-582-1580",
+  "email": "cellclinic1@naver.com",
+  "address": {
+    "full": "서울시 서초구 동광로 1길 112 롯데캐슬헤론상가 216호",
+    "region": "서울특별시",
+    "locality": "서초구",
+    "street": "동광로 1길 112 롯데캐슬헤론상가 216호",
+    "postalCode": "06551"
+  },
+  "geo": {
+    "latitude": 37.4969635,
+    "longitude": 126.9847511
+  },
+  "hours": [
+    [
+      "평 일",
+      "오전 11:00 – 오후 9:00"
+    ],
+    [
+      "토요일 · 공휴일",
+      "오전 10:00 – 오후 7:00"
+    ]
+  ],
+  "hoursSummary": "평일 11:00–21:00 · 토/공휴일 10:00–19:00",
+  "openingHoursSpec": [
+    {
+      "days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "11:00",
+      "closes": "21:00"
+    },
+    {
+      "days": [
+        "Saturday",
+        "PublicHolidays"
+      ],
+      "opens": "10:00",
+      "closes": "19:00"
+    }
+  ],
+  "parking": "건물 전용 주차장 · 관리 시간 동안 3시간 무료 주차",
+  "landmarks": [
+    "방배동",
+    "사당동",
+    "롯데캐슬헤론상가 216호"
+  ],
+  "links": {
+    "booking": "https://booking.naver.com/booking/13/bizes/58069",
+    "kakao": "https://pf.kakao.com/_WNVmK/chat",
+    "store": "https://smartstore.naver.com/beauticlinic",
+    "blog": "https://blog.naver.com/bisilclub",
+    "youtube": "https://www.youtube.com/@셀크리닉tv",
+    "insta": "https://www.instagram.com/cellenique_bangbaesadang/",
+    "googleMapEmbed": "https://maps.google.com/maps?q=%EC%84%B8%EB%A0%88%EB%8B%88%EB%81%84%EB%B0%A9%EB%B0%B0&t=m&z=16&output=embed&iwloc=near",
+    "naverMapSearch": "https://map.naver.com/p/search/%EC%84%B8%EB%A0%88%EB%8B%88%EB%81%84%20%EB%B0%A9%EB%B0%B0%EC%82%AC%EB%8B%B9%EC%A0%90"
+  },
+  "analytics": {
+    "ga4Id": "",
+    "googleSiteVerification": "",
+    "naverSiteVerification": ""
+  }
+}

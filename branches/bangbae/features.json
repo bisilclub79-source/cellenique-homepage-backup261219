@@ -1,0 +1,14 @@
+{
+  "smartStore": false,
+  "gallery": true,
+  "events": true,
+  "homecare": true,
+  "weddingCare": true,
+  "maternityCare": true,
+  "slimmingCare": true,
+  "multiLanguage": true,
+  "naverBooking": true,
+  "kakaoConsultation": true,
+  "phoneConsultation": true,
+  "popup": false
+}

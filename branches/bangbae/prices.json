@@ -1,0 +1,147 @@
+{
+  "priceTableNormalLabel": "정상가",
+  "programs": {
+    "face": {
+      "from": "회원 7만원~",
+      "cols": [
+        "정상가",
+        "회원가"
+      ],
+      "subLabel": "정상가 ",
+      "courses": {
+        "basic-care": {
+          "normalPrice": "12만원",
+          "memberPrice": "7만원"
+        },
+        "custom-solution": {
+          "normalPrice": "15만원",
+          "memberPrice": "9만원"
+        },
+        "contour-special": {
+          "normalPrice": "18만원",
+          "memberPrice": "13만원"
+        }
+      }
+    },
+    "body": {
+      "from": "회원 11만원~",
+      "cols": [
+        "정상가",
+        "회원가"
+      ],
+      "subLabel": "정상가 ",
+      "courses": {
+        "aroma-focus": {
+          "normalPrice": "18만원",
+          "memberPrice": "11만원"
+        },
+        "aroma-full-90": {
+          "normalPrice": "30만원",
+          "memberPrice": "17만원"
+        },
+        "aroma-full-120": {
+          "normalPrice": "44만원",
+          "memberPrice": "22만원"
+        }
+      }
+    },
+    "total": {
+      "from": "회원 10만원~",
+      "cols": [
+        "정상가",
+        "회원가"
+      ],
+      "subLabel": "정상가 ",
+      "courses": {
+        "healing-package": {
+          "normalPrice": "20만원",
+          "memberPrice": "10만원"
+        },
+        "special-face": {
+          "normalPrice": "30만원",
+          "memberPrice": "15만원"
+        },
+        "special-body": {
+          "normalPrice": "40만원",
+          "memberPrice": "22만원"
+        }
+      }
+    },
+    "slim": {
+      "from": "회원 13만원~",
+      "cols": [
+        "정상가",
+        "회원가"
+      ],
+      "subLabel": "정상가 ",
+      "courses": {
+        "slim-focus-60": {
+          "normalPrice": "26만원",
+          "memberPrice": "13만원"
+        },
+        "slim-full-90": {
+          "normalPrice": "36만원",
+          "memberPrice": "19.5만원"
+        },
+        "slim-full-120": {
+          "normalPrice": "48만원",
+          "memberPrice": "26만원"
+        }
+      }
+    },
+    "maternity": {
+      "from": "회원 18만원~",
+      "cols": [
+        "정상가",
+        "회원가"
+      ],
+      "subLabel": "정상가 ",
+      "courses": {
+        "prenatal-care": {
+          "normalPrice": "30만원",
+          "memberPrice": "18만원"
+        },
+        "postnatal-care": {
+          "normalPrice": "30만원",
+          "memberPrice": "18만원"
+        }
+      }
+    },
+    "wedding": {
+      "from": "4회 88만원~",
+      "cols": [
+        "체험가",
+        "4회",
+        "8회",
+        "10회"
+      ],
+      "subLabel": "체험 ",
+      "courses": {
+        "wedding-face-fit": {
+          "prices": [
+            "22만원",
+            "88만원",
+            "168만원",
+            "195만원"
+          ]
+        },
+        "wedding-dress-fit": {
+          "prices": [
+            "22만원",
+            "88만원",
+            "168만원",
+            "195만원"
+          ]
+        },
+        "wedding-total-care": {
+          "prices": [
+            "28만원",
+            "112만원",
+            "216만원",
+            "260만원"
+          ]
+        }
+      }
+    }
+  }
+}

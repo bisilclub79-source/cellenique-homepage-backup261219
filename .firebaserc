@@ -1,5 +1,17 @@
 {
   "projects": {
     "default": "cellenique-sanbon"
+  },
+  "targets": {
+    "cellenique-sanbon": {
+      "hosting": {
+        "sanbon": [
+          "cellenique-sanbon"
+        ],
+        "bangbae": [
+          "cellenique-bangbaesadang"
+        ]
+      }
+    }
   }
 }

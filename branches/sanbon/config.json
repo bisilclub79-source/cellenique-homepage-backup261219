@@ -1,0 +1,81 @@
+{
+  "branchId": "sanbon",
+  "name": "세레니끄 산본점",
+  "shortName": "산본점",
+  "enName": "CELLENIQUE SANBON",
+  "logoBranch": "SANBON",
+  "heroBadge": "Sanbon",
+  "heroSubHtml": "군포 산본에서 만나는 <br>맞춤 피부관리와 바디케어",
+  "brandHubEyebrow": "Cellenique Sanbon",
+  "locationHubDesc": "군포시 산본천로 43-6 한숲스포츠센터 매장 위치와 운영시간, 3시간 무료 주차 안내입니다.",
+  "domain": "https://www.celleniquesanbon.com",
+  "firebaseProjectId": "cellenique-sanbon",
+  "hostingSiteId": "cellenique-sanbon",
+  "tel": "031-395-1580",
+  "internationalTel": "+82-31-395-1580",
+  "email": "cellclinic7@naver.com",
+  "address": {
+    "full": "경기도 군포시 산본천로 43-6 한숲스포츠센터 B1",
+    "region": "경기도",
+    "locality": "군포시",
+    "street": "산본천로 43-6 한숲스포츠센터 B1",
+    "postalCode": "15825"
+  },
+  "geo": {
+    "latitude": 37.3606698,
+    "longitude": 126.9282026
+  },
+  "hours": [
+    [
+      "평 일",
+      "오전 11:00 – 오후 9:00"
+    ],
+    [
+      "토요일 · 공휴일",
+      "오전 10:00 – 오후 7:00"
+    ]
+  ],
+  "hoursSummary": "평일 11:00–21:00 · 토/공휴일 10:00–19:00",
+  "openingHoursSpec": [
+    {
+      "days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "11:00",
+      "closes": "21:00"
+    },
+    {
+      "days": [
+        "Saturday",
+        "PublicHolidays"
+      ],
+      "opens": "10:00",
+      "closes": "19:00"
+    }
+  ],
+  "parking": "건물 전용 주차장 · 관리 시간 동안 3시간 무료 주차",
+  "landmarks": [
+    "산본역",
+    "한숲스포츠센터",
+    "군포시청 인근"
+  ],
+  "links": {
+    "booking": "https://booking.naver.com/booking/13/bizes/191576",
+    "kakao": "https://pf.kakao.com/_lnxkKxb/chat",
+    "store": "https://smartstore.naver.com/beauticlinic",
+    "blog": "https://blog.naver.com/bisilclub",
+    "youtube": "https://www.youtube.com/@셀크리닉tv",
+    "insta": "https://www.instagram.com/cellenique_sanbon/",
+    "googleMapEmbed": "https://maps.google.com/maps?q=%EC%84%B8%EB%A0%88%EB%8B%88%EB%81%84%EC%82%B0%EB%B3%B8%EC%A0%90&t=m&z=16&output=embed&iwloc=near",
+    "naverMapSearch": "https://map.naver.com/p/search/%EC%84%B8%EB%A0%88%EB%8B%88%EB%81%84%20%EC%82%B0%EB%B3%B8%EC%A0%90"
+  },
+  "analytics": {
+    "ga4Id": "",
+    "googleSiteVerification": "",
+    "naverSiteVerification": ""
+  }
+}

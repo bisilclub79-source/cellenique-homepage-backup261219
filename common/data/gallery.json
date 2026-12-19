@@ -1,0 +1,79 @@
+{
+  "disclaimer": "피부 고민별 관리와 부위별 슬리밍 이해를 돕는 비교 예시 이미지입니다.",
+  "skin": [
+    {
+      "id": "skin-dry",
+      "key": "dry",
+      "image": "skin-dry.webp",
+      "label": "건조함과 각질",
+      "detail": "세안 뒤 입가가 당기고 화장이 들뜬다면, 입술 옆의 잔각질과 볼의 윤기를 살펴보세요.",
+      "enabled": true
+    },
+    {
+      "id": "skin-pores",
+      "key": "pores",
+      "image": "skin-pores.webp",
+      "label": "피지와 모공",
+      "detail": "코 주변이 번들거릴 때 눈에 띄는 피지와 콧방울 옆 피부결을 비교해 보세요.",
+      "enabled": true
+    },
+    {
+      "id": "skin-tone",
+      "key": "tone",
+      "image": "skin-tone.webp",
+      "label": "고르지 않은 피부 톤",
+      "detail": "광대 위에 작은 잡티가 모여 보일 때, 주변 피부와의 색 차이를 살펴보세요.",
+      "enabled": true
+    },
+    {
+      "id": "skin-lines",
+      "key": "lines",
+      "image": "skin-lines.webp",
+      "label": "눈가 잔주름",
+      "detail": "건조한 날 더 도드라져 보이는 눈꼬리 주변의 가는 선과 피부결을 비교해 보세요.",
+      "enabled": true
+    },
+    {
+      "id": "skin-redness",
+      "key": "redness",
+      "image": "skin-redness.webp",
+      "label": "볼의 붉은기",
+      "detail": "온도 변화에 볼이 쉽게 붉어질 때, 광대 주변의 붉은 기가 도는 범위와 색을 비교해 보세요.",
+      "enabled": true
+    },
+    {
+      "id": "skin-blemishes",
+      "key": "blemishes",
+      "image": "skin-blemishes.webp",
+      "label": "턱 주변 트러블",
+      "detail": "턱선에 작은 트러블이 올라왔을 때 보이는 붉은 자국과 피부 표면을 살펴보세요.",
+      "enabled": true
+    }
+  ],
+  "slim": [
+    {
+      "id": "slim-waist",
+      "key": "waist",
+      "image": "slim-waist.webp",
+      "label": "복부와 허리",
+      "detail": "옆모습에서 허리선과 아랫배를 따라 티셔츠가 어떻게 떨어지는지 살펴보세요.",
+      "enabled": true
+    },
+    {
+      "id": "slim-arms",
+      "key": "arms",
+      "image": "slim-arms.webp",
+      "label": "팔뚝과 등",
+      "detail": "팔을 편하게 내린 뒷모습에서 어깨부터 팔꿈치까지 이어지는 선과 등 쪽 옷의 주름을 비교해 보세요.",
+      "enabled": true
+    },
+    {
+      "id": "slim-legs",
+      "key": "legs",
+      "image": "slim-legs.webp",
+      "label": "허벅지와 종아리",
+      "detail": "정면에서 허벅지 바깥쪽부터 무릎을 지나 종아리로 이어지는 다리 라인을 살펴보세요.",
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,470 @@
+{
+  "brandName": "CELLENIQUE",
+  "tagline": "Everyday Esthetic",
+  "heroTitleHtml": "아름다움과 균형이<br><strong>머무는 공간</strong>",
+  "heroSlides": [
+    {
+      "id": "hero-1",
+      "image": "hero1.webp",
+      "alt": "{siteName} 맞춤 피부관리를 상징하는 깨끗한 피부 결의 여성"
+    },
+    {
+      "id": "hero-2",
+      "image": "hero2.webp",
+      "alt": "전문 관리사가 아로마 오일로 등과 어깨를 이완 관리하는 모습"
+    },
+    {
+      "id": "hero-3",
+      "image": "hero3.webp",
+      "alt": "웨딩케어 상담 북을 함께 살펴보는 예비 신부와 신랑"
+    },
+    {
+      "id": "hero-4",
+      "image": "hero4.webp",
+      "alt": "옆으로 누워 편안하게 어깨와 등 관리를 받는 고객"
+    }
+  ],
+  "photoAlt": {
+    "hero1.webp": "{siteName} 맞춤 피부관리를 상징하는 깨끗한 피부 결의 여성",
+    "hero2.webp": "전문 관리사가 아로마 오일로 등과 어깨를 이완 관리하는 모습",
+    "hero3.webp": "웨딩케어 상담 북을 함께 살펴보는 예비 신부와 신랑",
+    "hero4.webp": "옆으로 누워 편안하게 어깨와 등 관리를 받는 고객",
+    "prog-face.webp": "{siteName} 얼굴관리",
+    "prog-body.webp": "{siteName} 바디순환관리",
+    "prog-total.webp": "{siteName} 얼굴·바디 종합관리",
+    "prog-slim.webp": "{siteName} 슬림바디관리",
+    "prog-maternity.webp": "{siteName} 산전·산후관리",
+    "prog-wedding.webp": "{siteName} 스페셜 웨딩케어",
+    "prog2-face.webp": "얼굴 윤곽선을 따라 양손으로 섬세하게 페이스 마사지하는 모습",
+    "prog2-body.webp": "아로마 오일로 종아리와 발목을 부드럽게 풀어주는 바디 순환관리",
+    "prog2-total.webp": "관리 침대에서 편안하게 얼굴·바디 종합관리를 받는 모습",
+    "prog2-slim.webp": "줄자로 허리 라인을 확인하는 슬림바디관리 상담 모습",
+    "prog2-wedding.webp": "웨딩드레스와 부케 차림으로 예식을 준비하는 신부",
+    "prog2-maternity.webp": "임산부가 옆으로 누워 안전하고 편안하게 등 관리를 받는 모습"
+  },
+  "imageDimensions": {
+    "hero1.webp": [
+      1536,
+      1024
+    ],
+    "hero2.webp": [
+      1590,
+      859
+    ],
+    "hero3.webp": [
+      1590,
+      859
+    ],
+    "hero4.webp": [
+      1590,
+      859
+    ],
+    "prog-face.webp": [
+      1254,
+      1254
+    ],
+    "prog-body.webp": [
+      1254,
+      1254
+    ],
+    "prog-total.webp": [
+      1254,
+      1254
+    ],
+    "prog-slim.webp": [
+      1254,
+      1254
+    ],
+    "prog-maternity.webp": [
+      1254,
+      1254
+    ],
+    "prog-wedding.webp": [
+      1254,
+      1254
+    ],
+    "prog2-face.webp": [
+      1537,
+      1023
+    ],
+    "prog2-body.webp": [
+      1536,
+      1024
+    ],
+    "prog2-total.webp": [
+      1537,
+      1023
+    ],
+    "prog2-slim.webp": [
+      1545,
+      1018
+    ],
+    "prog2-maternity.webp": [
+      1537,
+      1023
+    ],
+    "prog2-wedding.webp": [
+      1537,
+      1023
+    ],
+    "event-bg.webp": [
+      1920,
+      1080
+    ],
+    "channel-blog.png": [
+      97,
+      97
+    ],
+    "channel-youtube.svg": [
+      160,
+      110
+    ],
+    "channel-instagram.png": [
+      180,
+      180
+    ],
+    "channel-kakao.png": [
+      48,
+      48
+    ]
+  },
+  "categories": [
+    {
+      "id": "brand",
+      "file": "brand.html",
+      "ko": "세레니끄 소개",
+      "en": "About Cellenique",
+      "icon": "story",
+      "hero": "hero1.webp",
+      "homeDesc": "코리아나 30년 피부과학 노하우와 {siteName}을 소개합니다.",
+      "homeHint": "브랜드 스토리 · 연혁 · 오시는 길",
+      "featureFlag": null
+    },
+    {
+      "id": "program",
+      "file": "programs.html",
+      "ko": "관리 프로그램",
+      "en": "Care Programs",
+      "icon": "face",
+      "hero": "prog2-face.webp",
+      "homeDesc": "피부와 바디 컨디션에 맞춘 1:1 에스테틱 프로그램을 안내합니다.",
+      "homeHint": "얼굴 · 바디 · 종합 · 슬리밍 · 산전산후 · 웨딩",
+      "featureFlag": null
+    },
+    {
+      "id": "homecare",
+      "file": "homecare.html",
+      "ko": "홈케어 화장품",
+      "en": "Homecare Cosmetics",
+      "icon": "premium",
+      "hero": "prog2-face.webp",
+      "homeDesc": "관리 효과를 일상에서도 이어가는 에스테틱 전용 화장품입니다.",
+      "homeHint": "베이직 · 고기능성 · 프리미엄 라인",
+      "featureFlag": "homecare"
+    },
+    {
+      "id": "event",
+      "file": "event.html",
+      "ko": "이벤트",
+      "en": "Monthly Event",
+      "icon": "event",
+      "hero": "hero3.webp",
+      "homeDesc": "매월 준비되는 {shortName} 특별 프로모션과 멤버십 혜택을 확인하세요.",
+      "homeHint": "이달의 프로모션 · 멤버십 상시 혜택",
+      "featureFlag": "events"
+    },
+    {
+      "id": "gallery",
+      "file": "sns.html",
+      "ko": "갤러리",
+      "en": "Gallery",
+      "icon": "gallery",
+      "hero": "hero3.webp",
+      "homeDesc": "피부 고민별 관리와 슬리밍 전후의 모습을 비교해 보세요.",
+      "homeHint": "피부 관리 · 슬리밍",
+      "featureFlag": "gallery"
+    },
+    {
+      "id": "inquiry",
+      "file": "faq.html",
+      "ko": "문의사항",
+      "en": "Inquiry & FAQ",
+      "icon": "faq",
+      "hero": "hero2.webp",
+      "homeDesc": "1:1 상담 및 예약 방법과 고객님들이 자주 묻는 질문을 모았습니다.",
+      "homeHint": "1:1 상담 · 예약 안내 · 자주 묻는 질문",
+      "featureFlag": null
+    }
+  ],
+  "subpages": [
+    {
+      "id": "about",
+      "file": "about.html",
+      "category": "brand",
+      "ko": "브랜드 스토리",
+      "en": "Brand Story",
+      "icon": "story",
+      "hero": "hero1.webp",
+      "featureFlag": null
+    },
+    {
+      "id": "history",
+      "file": "history.html",
+      "category": "brand",
+      "ko": "연혁",
+      "en": "History",
+      "icon": "history",
+      "hero": "prog2-total.webp",
+      "featureFlag": null
+    },
+    {
+      "id": "location",
+      "file": "location.html",
+      "category": "brand",
+      "ko": "오시는 길",
+      "en": "Location",
+      "icon": "location",
+      "hero": "hero2.webp",
+      "featureFlag": null
+    },
+    {
+      "id": "program-face",
+      "file": "program-face.html",
+      "category": "program",
+      "ko": "얼굴관리",
+      "en": "Facial Care",
+      "icon": "face",
+      "hero": "prog2-face.webp",
+      "featureFlag": null
+    },
+    {
+      "id": "program-body",
+      "file": "program-body.html",
+      "category": "program",
+      "ko": "바디순환관리",
+      "en": "Aroma Body",
+      "icon": "body",
+      "hero": "prog2-body.webp",
+      "featureFlag": null
+    },
+    {
+      "id": "program-total",
+      "file": "program-total.html",
+      "category": "program",
+      "ko": "얼굴·바디 종합관리",
+      "en": "Face & Body",
+      "icon": "total",
+      "hero": "prog2-total.webp",
+      "featureFlag": null
+    },
+    {
+      "id": "program-slim",
+      "file": "program-slim.html",
+      "category": "program",
+      "ko": "슬림바디관리",
+      "en": "Slimming",
+      "icon": "slim",
+      "hero": "prog2-slim.webp",
+      "featureFlag": "slimmingCare"
+    },
+    {
+      "id": "program-maternity",
+      "file": "program-maternity.html",
+      "category": "program",
+      "ko": "산전·산후관리",
+      "en": "Maternity Care",
+      "icon": "maternity",
+      "hero": "prog2-maternity.webp",
+      "featureFlag": "maternityCare"
+    },
+    {
+      "id": "program-wedding",
+      "file": "program-wedding.html",
+      "category": "program",
+      "ko": "스페셜 웨딩케어",
+      "en": "Wedding Care",
+      "icon": "wedding",
+      "hero": "prog2-wedding.webp",
+      "featureFlag": "weddingCare"
+    },
+    {
+      "id": "homecare-basic",
+      "file": "homecare-basic.html",
+      "category": "homecare",
+      "ko": "베이직 라인",
+      "en": "Basic Line",
+      "icon": "basic",
+      "hero": "prog2-face.webp",
+      "featureFlag": "homecare"
+    },
+    {
+      "id": "homecare-functional",
+      "file": "homecare-functional.html",
+      "category": "homecare",
+      "ko": "고기능성 라인",
+      "en": "Functional Line",
+      "icon": "functional",
+      "hero": "prog2-face.webp",
+      "featureFlag": "homecare"
+    },
+    {
+      "id": "homecare-premium",
+      "file": "homecare-premium.html",
+      "category": "homecare",
+      "ko": "프리미엄 라인",
+      "en": "Premium Line",
+      "icon": "premium",
+      "hero": "prog2-face.webp",
+      "featureFlag": "homecare"
+    }
+  ],
+  "features": [
+    {
+      "id": "point-01",
+      "num": "01",
+      "titleHtml": "코리아나에서 개발한<br>믿을 수 있는 제품",
+      "items": [
+        "코리아나 송파 연구소에서 연구, 개발한 에스테틱 전용 제품",
+        "피부 고민과 피부 타입에 꼭 맞는 제품",
+        "믿을 수 있는 제품"
+      ]
+    },
+    {
+      "id": "point-02",
+      "num": "02",
+      "titleHtml": "과학적인 System을 이용한<br>맞춤형 프로그램",
+      "items": [
+        "과학적이고 체계적인 피부 분석과 진단",
+        "개인별 피부 고민 특성에 맞는 전문 프로그램",
+        "변화된 피부에 맞춰 새로운 프로그램 제안"
+      ]
+    },
+    {
+      "id": "point-03",
+      "num": "03",
+      "titleHtml": "수준이 다른<br>에스테티션의 전문 관리",
+      "items": [
+        "코리아나 뷰티 인스티튜트의 전문가 교육과정을 이수한 전문 에스테티션",
+        "철저한 교육을 통한 표준화된 관리",
+        "제품, 피부지식, 고객 응대 매너까지 교육받은 피부관리 전문가"
+      ]
+    }
+  ],
+  "system": [
+    {
+      "id": "step-01",
+      "num": "01",
+      "title": "과학적 피부진단",
+      "items": [
+        "전문 피부관리 과정을 이수한 경험 많은 컨설턴트의 피부 진단 서비스",
+        "디지털 피부측정 장비, 피부 사진 촬영 등 과학적이고 체계적인 피부 분석과 개선 방향 컨설팅"
+      ]
+    },
+    {
+      "id": "step-02",
+      "num": "02",
+      "title": "맞춤형 프로그램",
+      "items": [
+        "개인별 피부 고민 특성에 맞는 에스테틱 전문 프로그램 제안",
+        "확실한 피부 개선 및 증진을 위한 맞춤형 홈케어 컨설팅 서비스 제공"
+      ]
+    },
+    {
+      "id": "step-03",
+      "num": "03",
+      "title": "시스템 사후관리",
+      "items": [
+        "단계별 테크닉 전후의 피부 상태를 촬영, 측정하여 본인의 피부 개선 정보를 제공",
+        "분석된 피부 개선 데이터를 기반으로 새로운 프로그램 제안"
+      ]
+    }
+  ],
+  "history": [
+    {
+      "id": "year-1988",
+      "year": "1988",
+      "title": "코리아나화장품 설립",
+      "summary": "피부과학 기반의 기능성 화장품 개발 시작"
+    },
+    {
+      "id": "year-1993",
+      "year": "1993",
+      "title": "코리아나 미용아카데미 운영 (강남 신사동)",
+      "summary": "미용 전문가 양성 시스템 구축"
+    },
+    {
+      "id": "year-2007",
+      "year": "2007",
+      "title": "에스테틱 프랜차이즈 '세레니끄' 론칭",
+      "summary": "'피부 본연의 건강한 아름다움' 실현 목표"
+    },
+    {
+      "id": "year-2009",
+      "year": "2009",
+      "title": "세레니끄 천녀목란 성분 프랑스 수출",
+      "summary": "세계적으로 인정받은 독보적인 기술력"
+    },
+    {
+      "id": "year-2017",
+      "year": "2017",
+      "title": "전국 77호점 운영",
+      "summary": "개인 맞춤형 관리 시스템으로 고객 신뢰도 상승"
+    },
+    {
+      "id": "year-2019",
+      "year": "2019",
+      "title": "웨딩케어 & 산전케어 전문 프로그램 리뉴얼",
+      "summary": "생애 전반을 케어하는 뷰티 브랜드로 확장"
+    },
+    {
+      "id": "year-2020",
+      "year": "2020",
+      "title": "피부 측정기 기반 분석 시스템 운영",
+      "summary": "체계적이고 정확한 고객 분석 시스템 운영"
+    },
+    {
+      "id": "year-2025",
+      "year": "2025",
+      "title": "퍼스트브랜드 9년 연속 1위",
+      "summary": "소비자가 직접 뽑는 퍼스트브랜드 에스테틱 부문"
+    }
+  ],
+  "icons": {
+    "story": "<path d=\"M12 19c-3.6-3.7-4.1-8.5 0-15 4.1 6.5 3.6 11.3 0 15ZM8.6 9.7A11 11 0 0 0 4.5 7c-.1 5.2 1.5 9.5 7.5 12 6-2.5 7.6-6.8 7.5-12a11 11 0 0 0-4.1 2.7\"/><path d=\"M5.1 12.1 1.5 11c1 5.7 4.2 8.4 10.5 8 6.3.4 9.5-2.3 10.5-8l-3.6 1.1\"/><path class=\"accent\" d=\"M5.5 21h13M12 1v.6\"/>",
+    "history": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5V12l3 2\"/>",
+    "location": "<path d=\"M12 21s-6.5-6.2-6.5-11.2A6.5 6.5 0 0 1 12 3.3a6.5 6.5 0 0 1 6.5 6.5C18.5 14.8 12 21 12 21z\"/><circle cx=\"12\" cy=\"9.8\" r=\"2.4\"/>",
+    "face": "<path d=\"M5.4 11.4C5.2 5.7 8.7 2.5 13 2.5c3.4 0 6 2.3 6 5.3 0 1.4-.7 2.9 1.2 5.3l-1.8.7-.5 2.2c-.2 1.9-.8 2.3-4 1.6-.6 1.3-.6 2.5 0 4M16.4 6c-1.5 2-5.6 1.9-6.8 4.9M15.8 10.9q.7.6 1.5.1M4 21.5c4.8-1.6 5.5-3.7 5.5-5.8\"/><path class=\"accent\" d=\"M6.1 12c0 2.3-.9 3.2-3.3 3.6 2.4.5 3.3 1.4 3.3 3.6 0-2.2.9-3.1 3.3-3.6C7 15.2 6.1 14.3 6.1 12Z\"/>",
+    "body": "<path d=\"M10 3h4v3h-4zM9 6h6l1 3v10a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V9z\"/><path d=\"M12 12.3c-1 1.2-1.6 2.1-1.6 2.8a1.6 1.6 0 0 0 3.2 0c0-.7-.6-1.6-1.6-2.8z\"/>",
+    "total": "<path d=\"M12 3l9 5-9 5-9-5 9-5z\"/><path d=\"M3 12.5l9 5 9-5\"/><path d=\"M3 16.5l9 5 9-5\"/>",
+    "slim": "<path d=\"M7 3c0 4 3 5.5 3 9s-3 5-3 9M17 3c0 4-3 5.5-3 9s3 5 3 9\"/><path d=\"M4.5 12h3M16.5 12h3\"/>",
+    "maternity": "<path d=\"M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z\"/><path d=\"M9.5 12.5c1.3 1.4 3.7 1.4 5 0\"/>",
+    "wedding": "<circle cx=\"9\" cy=\"14.5\" r=\"5\"/><circle cx=\"15\" cy=\"14.5\" r=\"5\"/><path d=\"M10.2 5.8L12 3.2l1.8 2.6L12 7.6z\"/>",
+    "basic": "<path d=\"M12 3.5c-3.5 4.3-5.5 7.4-5.5 10a5.5 5.5 0 0 0 11 0c0-2.6-2-5.7-5.5-10z\"/><path d=\"M9.6 14.2a2.5 2.5 0 0 0 2.4 2.3\"/>",
+    "functional": "<path d=\"M9.5 3h5M10.5 3v5.5L5.5 18a2 2 0 0 0 1.8 3h9.4a2 2 0 0 0 1.8-3l-5-9.5V3\"/><path d=\"M7.6 14.5h8.8\"/>",
+    "premium": "<path d=\"M11.5 12V9.6c0-1.4-1.8-1.7-1.8-3.4h-5c0 1.7-1.8 2-1.8 3.4V20a1 1 0 0 0 1 1h4.6M4.7 6.2V4.5h5v1.7m-2.5-2V2h5v1M10.5 14h11v2.5h-11zM11 16.5V20a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-3.5\"/><path class=\"accent\" d=\"M3 11h8.4M3 17.8h5.3M17.7 4.4c-1 1.9-2.2 3.2-2.2 4.4a2.2 2.2 0 0 0 4.4 0c0-1.2-1.2-2.5-2.2-4.4Z\"/>",
+    "faq": "<path d=\"M10.3 3.3c-4.6 0-8.1 2.8-8.1 6.5 0 2.2 1.2 4 3.3 5.2l-.9 3.5 4.1-2.4 1.6.1c4.7 0 8.1-2.9 8.1-6.4 0-3.7-3.4-6.5-8.1-6.5Z\"/><path d=\"M20.5 11.6a4.8 4.8 0 0 1-1 7l.7 2.9-3.5-1.9c-2.7.4-5-.1-6.4-1.6\"/><path class=\"accent\" stroke-width=\"1.6\" d=\"M6.8 9.9h.1m3.4 0h.1m3.4 0h.1\"/>",
+    "gallery": "<rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/><path d=\"m2 16 5-5 4 4 5-6 6 7\"/><circle class=\"accent\" cx=\"10.5\" cy=\"8.5\" r=\"1.5\"/>",
+    "event": "<path d=\"M2.8 8.4h18.4v3.5H2.8zM4.4 12v9h15.2v-9M12 8.4c0-6.7-6.8-7.8-6.8-3.5C5.2 7.5 9 8 12 8.4Zm0 0c0-6.7 6.8-7.8 6.8-3.5 0 2.6-3.8 3.1-6.8 3.5Z\"/><path class=\"accent\" d=\"M10.6 8.6V21m2.8-12.4V21\"/>",
+    "arrow": "<path d=\"M5 12h14M13 6l6 6-6 6\"/>",
+    "pause": "<path stroke-width=\"2.8\" d=\"M8 6v12M16 6v12\"/>",
+    "play": "<path fill=\"currentColor\" d=\"M7 5l11 7-11 7z\"/>",
+    "left": "<path d=\"M15 5l-7 7 7 7\"/>",
+    "right": "<path d=\"M9 5l7 7-7 7\"/>",
+    "down": "<path d=\"M6 9l6 6 6-6\"/>",
+    "phone": "<path d=\"M5 3.5h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.6 6.6l1.4-2.3 4.5 1.8V19a1.5 1.5 0 0 1-1.5 1.5A16.5 16.5 0 0 1 3.5 5 1.5 1.5 0 0 1 5 3.5z\"/>",
+    "grid": "<rect x=\"3.5\" y=\"3.5\" width=\"7\" height=\"7\"/><rect x=\"13.5\" y=\"3.5\" width=\"7\" height=\"7\"/><rect x=\"3.5\" y=\"13.5\" width=\"7\" height=\"7\"/><rect x=\"13.5\" y=\"13.5\" width=\"7\" height=\"7\"/>",
+    "home": "<path d=\"M3.5 11L12 4l8.5 7M6 9.5V20h12V9.5\"/>",
+    "zoom": "<circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"M16 16l4.5 4.5M11 8v6M8 11h6\"/>",
+    "check": "<path d=\"M4.5 12.5l4.5 4.5 10-10\"/>",
+    "up": "<path d=\"M12 19V5M6 11l6-6 6 6\"/>",
+    "clock": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5V12l3 2\"/>",
+    "mail": "<rect x=\"3\" y=\"5.5\" width=\"18\" height=\"13\"/><path d=\"M3 6l9 7 9-7\"/>",
+    "car": "<path d=\"M5 16.5V11l2-5h10l2 5v5.5M5 16.5h14M5 16.5V19h2.5v-2.5M16.5 16.5V19H19v-2.5M3.5 10.5H5M19 10.5h1.5\"/><circle cx=\"8\" cy=\"13.5\" r=\".8\"/><circle cx=\"16\" cy=\"13.5\" r=\".8\"/>",
+    "calendar": "<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15.5\"/><path d=\"M3.5 10h17M8 3v4M16 3v4\"/>",
+    "chat": "<path d=\"M12 4.5c-4.7 0-8.5 3-8.5 6.7 0 2.4 1.6 4.5 4 5.7l-1 3.6 4.1-2.7c.5.1.9.1 1.4.1 4.7 0 8.5-3 8.5-6.7S16.7 4.5 12 4.5z\"/>",
+    "insta": "<rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><circle cx=\"17.2\" cy=\"6.8\" r=\".6\"/>",
+    "youtube": "<rect x=\"2.5\" y=\"5.5\" width=\"19\" height=\"13\" rx=\"3.5\"/><path d=\"M10 9v6l5-3z\"/>",
+    "blog": "<path d=\"M4 4h16v16H4z\"/><path d=\"M8.5 15.5v-7l7 7v-7\"/>",
+    "bag": "<path d=\"M5 8h14l-1 12.5H6z\"/><path d=\"M9 8V6.5a3 3 0 0 1 6 0V8\"/>"
+  }
+}

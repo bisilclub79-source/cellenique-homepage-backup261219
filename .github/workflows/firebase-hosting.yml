@@ -1,27 +1,45 @@
-name: Deploy to Firebase Hosting
+name: Deploy to Firebase Hosting (Multi-Branch)
 
+# 초기 통합 전환 기간에는 실수로 운영 홈페이지가 덮어써지는 일을 막기 위해
+# GitHub Actions 탭에서 수동 실행(workflow_dispatch)으로만 배포되도록 설정되어 있습니다.
+# 두 지점 모두 정상 배포를 확인하신 뒤 자동 배포를 원하시면 아래 push 주석을 해제하세요.
 on:
-  push:
-    branches:
-      - main
-      - master
   workflow_dispatch:
+    inputs:
+      target:
+        description: '배포할 지점을 선택하세요 (both: 두 지점 모두 / sanbon: 산본점만 / bangbae: 방배사당점만)'
+        required: true
+        default: 'both'
+        type: choice
+        options:
+          - both
+          - sanbon
+          - bangbae
+  # push:
+  #   branches:
+  #     - main
+  #     - master
 
 permissions:
   contents: read
 
 jobs:
-  build_and_deploy:
+  build_validate_and_deploy:
     runs-on: ubuntu-latest
     env:
-      SITE_URL: ${{ vars.SITE_URL || 'https://www.celleniquesanbon.com' }}
-      BASE_URL: ${{ vars.SITE_URL || 'https://www.celleniquesanbon.com' }}
-      GA4_ID: ${{ vars.GA4_ID }}
-      GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
-      NAVER_SITE_VERIFICATION: ${{ vars.NAVER_SITE_VERIFICATION }}
+      SANBON_SITE_URL: ${{ vars.SANBON_SITE_URL || 'https://www.celleniquesanbon.com' }}
+      BANGBAE_SITE_URL: ${{ vars.BANGBAE_SITE_URL || 'https://www.celleniquebangbae.com' }}
+      SANBON_GA4_ID: ${{ vars.SANBON_GA4_ID }}
+      BANGBAE_GA4_ID: ${{ vars.BANGBAE_GA4_ID }}
+      SANBON_GOOGLE_SITE_VERIFICATION: ${{ vars.SANBON_GOOGLE_SITE_VERIFICATION }}
+      BANGBAE_GOOGLE_SITE_VERIFICATION: ${{ vars.BANGBAE_GOOGLE_SITE_VERIFICATION }}
+      SANBON_NAVER_SITE_VERIFICATION: ${{ vars.SANBON_NAVER_SITE_VERIFICATION }}
+      BANGBAE_NAVER_SITE_VERIFICATION: ${{ vars.BANGBAE_NAVER_SITE_VERIFICATION }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -33,13 +51,61 @@ jobs:
         with:
           python-version: '3.x'
 
-      - name: Verify and build hosting files
-        run: npm run build
+      - name: Resolve deployment target(s)
+        id: resolve
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            CHOICE="${{ inputs.target }}"
+          else
+            # push 트리거 활성화 시 변경 파일 경로 기반 자동 판별
+            CHANGED="$(git diff --name-only HEAD~1 HEAD 2>/dev/null || echo 'all')"
+            if echo "$CHANGED" | grep -qE '^(common/|templates/|scripts/|build\.py|firebase\.json|\.firebaserc|package\.json)'; then
+              CHOICE="both"
+            else
+              HAS_SANBON=0
+              HAS_BANGBAE=0
+              echo "$CHANGED" | grep -qE '^branches/sanbon/' && HAS_SANBON=1 || true
+              echo "$CHANGED" | grep -qE '^branches/bangbae/' && HAS_BANGBAE=1 || true
+              if [ "$HAS_SANBON" = "1" ] && [ "$HAS_BANGBAE" = "0" ]; then
+                CHOICE="sanbon"
+              elif [ "$HAS_BANGBAE" = "1" ] && [ "$HAS_SANBON" = "0" ]; then
+                CHOICE="bangbae"
+              else
+                CHOICE="both"
+              fi
+            fi
+          fi
 
-      - name: Deploy to Firebase Hosting
-        uses: FirebaseExtended/action-hosting-deploy@v0
-        with:
-          repoToken: ${{ secrets.GITHUB_TOKEN }}
-          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-          channelId: live
-          projectId: cellenique-sanbon
+          case "$CHOICE" in
+            sanbon)
+              echo "branch_mode=sanbon" >> "$GITHUB_OUTPUT"
+              echo "firebase_only=hosting:sanbon" >> "$GITHUB_OUTPUT"
+              ;;
+            bangbae)
+              echo "branch_mode=bangbae" >> "$GITHUB_OUTPUT"
+              echo "firebase_only=hosting:bangbae" >> "$GITHUB_OUTPUT"
+              ;;
+            *)
+              echo "branch_mode=both" >> "$GITHUB_OUTPUT"
+              echo "firebase_only=hosting:sanbon,hosting:bangbae" >> "$GITHUB_OUTPUT"
+              ;;
+          esac
+
+      - name: Lint, build, and validate static outputs
+        run: |
+          npm run lint
+          npm run build
+
+      - name: Deploy selected Hosting target(s) to Firebase
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ -z "$FIREBASE_SERVICE_ACCOUNT_JSON" ]; then
+            echo "::error::GitHub Secret FIREBASE_SERVICE_ACCOUNT 가 설정되어 있지 않습니다. docs/배포가이드.md 를 참고해 등록해 주세요."
+            exit 1
+          fi
+          CRED_FILE="$(mktemp)"
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT_JSON" > "$CRED_FILE"
+          export GOOGLE_APPLICATION_CREDENTIALS="$CRED_FILE"
+          trap 'rm -f "$CRED_FILE"' EXIT
+          npx --yes firebase-tools deploy --only "${{ steps.resolve.outputs.firebase_only }}" --project cellenique-sanbon
